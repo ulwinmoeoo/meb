@@ -53,6 +53,7 @@ input:focus,select:focus{outline:0;border-color:var(--p)}
 .st{margin-top:12px;padding:12px;border-radius:12px;background:var(--s);border:1px solid var(--line)}.st p{margin:6px 0}.st img{max-width:100%;border-radius:10px;margin-top:6px}
 .ver{text-align:center;color:var(--mut);font-size:.7rem;margin:12px 0 0}
 .amt+.amt{margin-top:8px}.rcv input{color:var(--p)}
+.ghost#ralert{margin:8px 2px 0;font-size:.82rem}
 .rules{margin:8px 2px 0;font-size:.8rem;color:var(--mut)}.rules summary{cursor:pointer;color:var(--p);font-weight:600}.rules ul{margin:6px 0 0;padding-left:18px}.rules li{margin:3px 0}.stale{color:#b7791f}
 .qrw{text-align:center;margin-top:10px}.qrw img{width:min(230px,70%);border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}.qrw small{display:block;color:var(--mut);font-size:.72rem;margin-top:4px}
 .swal2-popup{font-family:var(--f)}.no{font:800 1.6rem var(--f);letter-spacing:1px;margin:6px 0}
@@ -65,6 +66,7 @@ input:focus,select:focus{outline:0;border-color:var(--p)}
 <div class="rates"><div><small data-t="r1"></small><b id="r1">–</b></div><div><small data-t="r2"></small><b id="r2">–</b></div></div>
 <p class="sub" id="minnote"></p>
 <p class="sub" id="upd"></p>
+<button class="ghost" id="ralert" hidden></button>
 <details class="rules"><summary data-t="rulesT"></summary><ul id="rl"></ul></details>
 <nav class="tabs" id="tabs"><button data-p="p1" class="on" data-t="tab1"></button><button data-p="p2" data-t="tab2"></button></nav>
 
@@ -89,7 +91,7 @@ input:focus,select:focus{outline:0;border-color:var(--p)}
  <div class="row2"><input id="ono" placeholder="TM-XXXXXX" style="text-transform:uppercase"><button class="btn" id="chk" data-t="checkbtn"></button></div>
  <div id="status"></div>
 </section>
-<p class="ver">v16</p>
+<p class="ver">v18</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
@@ -101,10 +103,10 @@ const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSess
 const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const S=Swal.mixin({confirmButtonColor:'#0b5d55',heightAuto:false,background:dark?'#15221f':'#fff',color:dark?'#e9f3f1':'#14201e'});
 const T={
-my:{title:'ဘတ် ⇄ ကျပ် ငွေလွှဲ',r1:'ဘတ်ပေးရင်',r2:'ဘတ်ပြန်ယူရင်',per:'ကျပ် ၁ သိန်းလျှင် ဘတ်',border:'နယ်စပ်',minnote:'အနည်းဆုံး',min:'ကျပ်',tab1:'ငွေလွှဲမယ်',tab2:'Order စစ်မယ်',amt:'ပေးပို့မယ့် ပမာဏ',get:'သင်ရမယ့်ငွေ',payto:'ဒီအကောင့်ကို အရင်လွှဲပါ',copy:'ကူးယူ',copied:'ကူးပြီးပါပြီ',name:'အမည်',phone:'ဖုန်းနံပါတ်',recv:'ငွေလက်ခံမယ့်နေရာ',acc:'အကောင့်/နံပါတ်',pick:'ငွေလွှဲ slip ဓာတ်ပုံ ရွေးရန်',submit:'Order တင်မယ်',checkbtn:'စစ်မယ်',fill:'အချက်အလက်အားလုံး ဖြည့်ပြီး slip တင်ပါ',ok:'Order တင်ပြီးပါပြီ',keep:'ဒီနံပါတ်ကို မှတ်ထားပါ',pending:'စောင့်ဆိုင်းနေသည်',done:'ပြီးစီးပါပြီ',rejected:'ပယ်ချခံရသည်',nf:'Order မတွေ့ပါ',fail:'မအောင်မြင်ပါ၊ ပြန်ကြိုးစားပါ',minerr:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်',payout:'ငွေပြန်လွှဲ slip',norate:'Rate မရသေးပါ၊ page ကို refresh လုပ်ပါ',wait:'တင်နေသည်...',s1:'၁။ ငွေလွှဲ slip',s2:'၂။ ငွေလက်ခံမယ့် ဘဏ် QR / အကောင့်',qrpick:'လက်ခံမယ့် ဘဏ် QR ဓာတ်ပုံ ရွေးရန်',needAcc:'လက်ခံမယ့် အကောင့်နံပါတ် (သို့) QR ဓာတ်ပုံ တစ်ခုခု ထည့်ပါ',saveqr:'QR ကို သိမ်းရန်',tapqr:'နှိပ်ရင် ပုံကြီးကြည့်ပြီး သိမ်းလို့ရပါတယ်',upd:'Rate နောက်ဆုံးပြင်ချိန်',old:'၂၄ နာရီကျော်',rulesT:'စည်းမျဉ်းနှင့် ဝန်ဆောင်ခ',rMin:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်။',rLock:'Order တင်တဲ့အချိန်မှာ မြင်ရတဲ့ Rate အတိုင်း တွက်ပေးပါမယ်။',rHow:'ပေးထားတဲ့ အကောင့်ကို အရင်လွှဲပြီး slip ဓာတ်ပုံနဲ့ လက်ခံမယ့် အကောင့်/QR ကို တင်ပါ။',rTrack:'Order နံပါတ်နဲ့ "Order စစ်မယ်" မှာ အခြေအနေကြည့်ပါ။ ပြီးစီးရင် ငွေပြန်လွှဲ slip ပါ မြင်ရပါမယ်။',badimg:'ဒီပုံဖိုင်ကို ဖွင့်မရပါ။ JPG (သို့) PNG ပုံ ရွေးပါ၊ ဒါမှမဟုတ် screenshot ယူပြီး တင်ပါ',dup:'ဒီ order ကို တင်ပြီးသားပါ။ "Order စစ်မယ်" မှာ စစ်ကြည့်ပါ (မိနစ်အနည်းငယ်ကြာမှ အတူတူကို ထပ်တင်လို့ရပါမယ်)',nOn:'Noti ဖွင့်ထားပြီ',nOff:'Noti ပိတ်ထားသည်',nBlocked:'Browser က noti ကို ပိတ်ထားတယ်။ ဆိုက်ဆက်တင်မှာ ခွင့်ပြုပေးပါ',nUns:'ဒီ browser မှာ noti မရပါ',nDone:'Order ပြီးစီးပါပြီ',nRej:'Order ပယ်ချခံရသည်',nAsk:'Order အခြေအနေ ပြောင်းရင် noti ပို့ပေးမလား? (ဒီ page ကို ဖွင့်ထားချိန်မှာသာ အလုပ်လုပ်ပါတယ်)',nYes:'Noti ဖွင့်မယ်'},
-en:{title:'THB ⇄ MMK Transfer',r1:'You give THB',r2:'You take THB',per:'THB per MMK 100,000',border:'Border',minnote:'Min',min:'MMK',tab1:'Transfer',tab2:'Check order',amt:'Amount to send',get:'You receive',payto:'Send your money to this account first',copy:'Copy',copied:'Copied',name:'Name',phone:'Phone',recv:'Receive to',acc:'Account / number',pick:'Choose payment slip photo',submit:'Place order',checkbtn:'Check',fill:'Fill in everything and attach the slip',ok:'Order placed',keep:'Keep this number',pending:'Pending',done:'Completed',rejected:'Rejected',nf:'Order not found',fail:'Failed, please try again',minerr:'Minimum is MMK {n}',payout:'Payout slip',norate:'Rates not loaded, please refresh',wait:'Uploading...',s1:'1. Payment slip',s2:'2. Receiving bank QR / account',qrpick:'Choose receiving bank QR photo',needAcc:'Enter the receiving account number or upload its QR',saveqr:'Save QR',tapqr:'Tap to enlarge and save',upd:'Rates updated',old:'over 24h ago',rulesT:'Rules & fees',rMin:'Minimum transfer: MMK {n}.',rLock:'Your order uses the rate shown when you place it.',rHow:'Send money to the account shown, then upload your slip and the receiving account or QR.',rTrack:'Check status with your order number; the payout slip appears there when completed.',badimg:'This image cannot be read. Choose a JPG or PNG photo, or take a screenshot.',dup:'This order was already placed. Check it under "Check order" (the same order can be placed again after a few minutes).',nOn:'Notifications on',nOff:'Notifications off',nBlocked:'Notifications are blocked. Allow them in your browser site settings.',nUns:'This browser does not support notifications',nDone:'Order completed',nRej:'Order rejected',nAsk:'Get a notification when your order status changes? (works only while this page stays open)',nYes:'Enable'},
-th:{title:'โอนเงิน บาท ⇄ จ๊าต',r1:'เมื่อคุณให้บาท',r2:'เมื่อคุณรับบาท',per:'บาทต่อ 100,000 จ๊าต',border:'ชายแดน',minnote:'ขั้นต่ำ',min:'จ๊าต',tab1:'โอนเงิน',tab2:'ตรวจสอบออเดอร์',amt:'จำนวนเงินที่ต้องการโอน',get:'คุณจะได้รับ',payto:'โอนเงินมาที่บัญชีนี้ก่อน',copy:'คัดลอก',copied:'คัดลอกแล้ว',name:'ชื่อ',phone:'เบอร์โทร',recv:'รับเงินที่',acc:'บัญชี / เบอร์',pick:'เลือกรูปสลิปการโอนเงิน',submit:'สั่งโอนเงิน',checkbtn:'ตรวจสอบ',fill:'กรอกข้อมูลให้ครบและแนบสลิป',ok:'สร้างออเดอร์แล้ว',keep:'กรุณาจดหมายเลขนี้ไว้',pending:'รอดำเนินการ',done:'เสร็จสิ้น',rejected:'ถูกปฏิเสธ',nf:'ไม่พบออเดอร์',fail:'ไม่สำเร็จ กรุณาลองใหม่',minerr:'ขั้นต่ำ {n} จ๊าต',payout:'สลิปการโอนคืน',norate:'ยังไม่ได้โหลดเรท กรุณารีเฟรชหน้า',wait:'กำลังอัปโหลด...',s1:'1. สลิปการโอนเงิน',s2:'2. QR / บัญชีที่รับเงิน',qrpick:'เลือกรูป QR บัญชีที่รับเงิน',needAcc:'กรอกเลขบัญชีที่รับเงิน หรืออัปโหลด QR',saveqr:'บันทึก QR',tapqr:'แตะเพื่อขยายและบันทึก',upd:'อัปเดตเรทล่าสุด',old:'เกิน 24 ชม.',rulesT:'กฎและค่าธรรมเนียม',rMin:'ขั้นต่ำ {n} จ๊าต',rLock:'ออเดอร์ใช้เรทที่แสดงตอนสั่งโอน',rHow:'โอนเงินเข้าบัญชีที่แสดง แล้วอัปโหลดสลิปและบัญชี/QR ที่รับเงิน',rTrack:'ตรวจสอบสถานะด้วยเลขออเดอร์ เมื่อเสร็จสิ้นจะเห็นสลิปการโอนคืน',badimg:'ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาเลือกภาพ JPG หรือ PNG หรือแคปหน้าจอ',dup:'ออเดอร์นี้ถูกสร้างแล้ว ตรวจสอบได้ที่ "ตรวจสอบออเดอร์" (สั่งซ้ำได้อีกครั้งหลังผ่านไปสักครู่)',nOn:'เปิดการแจ้งเตือนแล้ว',nOff:'ปิดการแจ้งเตือน',nBlocked:'การแจ้งเตือนถูกบล็อก โปรดอนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์',nUns:'เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน',nDone:'ออเดอร์เสร็จสิ้น',nRej:'ออเดอร์ถูกปฏิเสธ',nAsk:'ต้องการรับการแจ้งเตือนเมื่อสถานะออเดอร์เปลี่ยนหรือไม่ (ใช้ได้เฉพาะตอนที่เปิดหน้านี้ค้างไว้)',nYes:'เปิดการแจ้งเตือน'},
-zh:{title:'泰铢 ⇄ 缅币 汇款',r1:'您付泰铢时',r2:'您收泰铢时',per:'每 100,000 缅币对应泰铢',border:'边境',minnote:'最低',min:'缅币',tab1:'汇款',tab2:'查询订单',amt:'汇款金额',get:'您将收到',payto:'请先转账到此账户',copy:'复制',copied:'已复制',name:'姓名',phone:'电话',recv:'收款方式',acc:'账号 / 号码',pick:'选择转账凭证图片',submit:'提交订单',checkbtn:'查询',fill:'请填写全部信息并上传凭证',ok:'订单已提交',keep:'请记住此订单号',pending:'待处理',done:'已完成',rejected:'已拒绝',nf:'未找到订单',fail:'失败，请重试',minerr:'最低 {n} 缅币起',payout:'打款凭证',norate:'汇率未加载，请刷新页面',wait:'上传中...',s1:'1. 转账凭证',s2:'2. 收款银行二维码 / 账号',qrpick:'选择收款银行二维码图片',needAcc:'请填写收款账号或上传二维码',saveqr:'保存二维码',tapqr:'点击放大并保存',upd:'汇率更新于',old:'超过24小时',rulesT:'规则与费用',rMin:'最低汇款金额：{n} 缅币。',rLock:'订单按下单时显示的汇率计算。',rHow:'先转账到所示账户，再上传转账凭证和收款账号/二维码。',rTrack:'用订单号查询状态；完成后可在此查看打款凭证。',badimg:'无法读取此图片。请选择 JPG 或 PNG 图片，或截图后上传。',dup:'此订单已提交。请在“查询订单”中查看（几分钟后可再提交相同订单）。',nOn:'通知已开启',nOff:'通知已关闭',nBlocked:'通知已被屏蔽，请在浏览器的网站设置中允许',nUns:'此浏览器不支持通知',nDone:'订单已完成',nRej:'订单被拒绝',nAsk:'订单状态变化时是否通知您？（仅在此页面保持打开时有效）',nYes:'开启通知'}};
+my:{title:'ဘတ် ⇄ ကျပ် ငွေလွှဲ',r1:'ဘတ်ပေးရင်',r2:'ဘတ်ပြန်ယူရင်',per:'ကျပ် ၁ သိန်းလျှင် ဘတ်',border:'နယ်စပ်',minnote:'အနည်းဆုံး',min:'ကျပ်',tab1:'ငွေလွှဲမယ်',tab2:'Order စစ်မယ်',amt:'ပေးပို့မယ့် ပမာဏ',get:'သင်ရမယ့်ငွေ',payto:'ဒီအကောင့်ကို အရင်လွှဲပါ',copy:'ကူးယူ',copied:'ကူးပြီးပါပြီ',name:'အမည်',phone:'ဖုန်းနံပါတ်',recv:'ငွေလက်ခံမယ့်နေရာ',acc:'အကောင့်/နံပါတ်',pick:'ငွေလွှဲ slip ဓာတ်ပုံ ရွေးရန်',submit:'Order တင်မယ်',checkbtn:'စစ်မယ်',fill:'အချက်အလက်အားလုံး ဖြည့်ပြီး slip တင်ပါ',ok:'Order တင်ပြီးပါပြီ',keep:'ဒီနံပါတ်ကို မှတ်ထားပါ',pending:'စောင့်ဆိုင်းနေသည်',done:'ပြီးစီးပါပြီ',rejected:'ပယ်ချခံရသည်',nf:'Order မတွေ့ပါ',fail:'မအောင်မြင်ပါ၊ ပြန်ကြိုးစားပါ',minerr:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်',payout:'ငွေပြန်လွှဲ slip',norate:'Rate မရသေးပါ၊ page ကို refresh လုပ်ပါ',wait:'တင်နေသည်...',s1:'၁။ ငွေလွှဲ slip',s2:'၂။ ငွေလက်ခံမယ့် ဘဏ် QR / အကောင့်',qrpick:'လက်ခံမယ့် ဘဏ် QR ဓာတ်ပုံ ရွေးရန်',needAcc:'လက်ခံမယ့် အကောင့်နံပါတ် (သို့) QR ဓာတ်ပုံ တစ်ခုခု ထည့်ပါ',saveqr:'QR ကို သိမ်းရန်',tapqr:'နှိပ်ရင် ပုံကြီးကြည့်ပြီး သိမ်းလို့ရပါတယ်',upd:'Rate နောက်ဆုံးပြင်ချိန်',old:'၂၄ နာရီကျော်',rulesT:'စည်းမျဉ်းနှင့် ဝန်ဆောင်ခ',rMin:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်။',rLock:'Order တင်တဲ့အချိန်မှာ မြင်ရတဲ့ Rate အတိုင်း တွက်ပေးပါမယ်။',rHow:'ပေးထားတဲ့ အကောင့်ကို အရင်လွှဲပြီး slip ဓာတ်ပုံနဲ့ လက်ခံမယ့် အကောင့်/QR ကို တင်ပါ။',rTrack:'Order နံပါတ်နဲ့ "Order စစ်မယ်" မှာ အခြေအနေကြည့်ပါ။ ပြီးစီးရင် ငွေပြန်လွှဲ slip ပါ မြင်ရပါမယ်။',badimg:'ဒီပုံဖိုင်ကို ဖွင့်မရပါ။ JPG (သို့) PNG ပုံ ရွေးပါ၊ ဒါမှမဟုတ် screenshot ယူပြီး တင်ပါ',dup:'ဒီ order ကို တင်ပြီးသားပါ။ "Order စစ်မယ်" မှာ စစ်ကြည့်ပါ (မိနစ်အနည်းငယ်ကြာမှ အတူတူကို ထပ်တင်လို့ရပါမယ်)',nOn:'Noti ဖွင့်ထားပြီ',nOff:'Noti ပိတ်ထားသည်',nBlocked:'Browser က noti ကို ပိတ်ထားတယ်။ ဆိုက်ဆက်တင်မှာ ခွင့်ပြုပေးပါ',nUns:'ဒီ browser မှာ noti မရပါ',rOn:'🔔 Rate ပြောင်းရင် အသိပေးမယ်',rOff:'🔕 Rate အသိပေးချက် ရပ်မယ်',rOnMsg:'Rate ပြောင်းရင် အသိပေးပါမယ် (browser ပိတ်ထားလည်း ရပါတယ်)',rOffMsg:'Rate အသိပေးချက် ရပ်လိုက်ပါပြီ',rNA:'Rate အသိပေးချက်ကို အခု မသုံးနိုင်သေးပါ',nDone:'Order ပြီးစီးပါပြီ',nRej:'Order ပယ်ချခံရသည်',nAsk:'Order အခြေအနေ ပြောင်းရင် noti ပို့ပေးမလား? (ဒီ page ကို ဖွင့်ထားချိန်မှာသာ အလုပ်လုပ်ပါတယ်)',nYes:'Noti ဖွင့်မယ်'},
+en:{title:'THB ⇄ MMK Transfer',r1:'You give THB',r2:'You take THB',per:'THB per MMK 100,000',border:'Border',minnote:'Min',min:'MMK',tab1:'Transfer',tab2:'Check order',amt:'Amount to send',get:'You receive',payto:'Send your money to this account first',copy:'Copy',copied:'Copied',name:'Name',phone:'Phone',recv:'Receive to',acc:'Account / number',pick:'Choose payment slip photo',submit:'Place order',checkbtn:'Check',fill:'Fill in everything and attach the slip',ok:'Order placed',keep:'Keep this number',pending:'Pending',done:'Completed',rejected:'Rejected',nf:'Order not found',fail:'Failed, please try again',minerr:'Minimum is MMK {n}',payout:'Payout slip',norate:'Rates not loaded, please refresh',wait:'Uploading...',s1:'1. Payment slip',s2:'2. Receiving bank QR / account',qrpick:'Choose receiving bank QR photo',needAcc:'Enter the receiving account number or upload its QR',saveqr:'Save QR',tapqr:'Tap to enlarge and save',upd:'Rates updated',old:'over 24h ago',rulesT:'Rules & fees',rMin:'Minimum transfer: MMK {n}.',rLock:'Your order uses the rate shown when you place it.',rHow:'Send money to the account shown, then upload your slip and the receiving account or QR.',rTrack:'Check status with your order number; the payout slip appears there when completed.',badimg:'This image cannot be read. Choose a JPG or PNG photo, or take a screenshot.',dup:'This order was already placed. Check it under "Check order" (the same order can be placed again after a few minutes).',nOn:'Notifications on',nOff:'Notifications off',nBlocked:'Notifications are blocked. Allow them in your browser site settings.',nUns:'This browser does not support notifications',rOn:'🔔 Alert me when rates change',rOff:'🔕 Stop rate alerts',rOnMsg:'We will alert you when rates change (works even when the browser is closed)',rOffMsg:'Rate alerts turned off',rNA:'Rate alerts are not available yet',nDone:'Order completed',nRej:'Order rejected',nAsk:'Get a notification when your order status changes? (works only while this page stays open)',nYes:'Enable'},
+th:{title:'โอนเงิน บาท ⇄ จ๊าต',r1:'เมื่อคุณให้บาท',r2:'เมื่อคุณรับบาท',per:'บาทต่อ 100,000 จ๊าต',border:'ชายแดน',minnote:'ขั้นต่ำ',min:'จ๊าต',tab1:'โอนเงิน',tab2:'ตรวจสอบออเดอร์',amt:'จำนวนเงินที่ต้องการโอน',get:'คุณจะได้รับ',payto:'โอนเงินมาที่บัญชีนี้ก่อน',copy:'คัดลอก',copied:'คัดลอกแล้ว',name:'ชื่อ',phone:'เบอร์โทร',recv:'รับเงินที่',acc:'บัญชี / เบอร์',pick:'เลือกรูปสลิปการโอนเงิน',submit:'สั่งโอนเงิน',checkbtn:'ตรวจสอบ',fill:'กรอกข้อมูลให้ครบและแนบสลิป',ok:'สร้างออเดอร์แล้ว',keep:'กรุณาจดหมายเลขนี้ไว้',pending:'รอดำเนินการ',done:'เสร็จสิ้น',rejected:'ถูกปฏิเสธ',nf:'ไม่พบออเดอร์',fail:'ไม่สำเร็จ กรุณาลองใหม่',minerr:'ขั้นต่ำ {n} จ๊าต',payout:'สลิปการโอนคืน',norate:'ยังไม่ได้โหลดเรท กรุณารีเฟรชหน้า',wait:'กำลังอัปโหลด...',s1:'1. สลิปการโอนเงิน',s2:'2. QR / บัญชีที่รับเงิน',qrpick:'เลือกรูป QR บัญชีที่รับเงิน',needAcc:'กรอกเลขบัญชีที่รับเงิน หรืออัปโหลด QR',saveqr:'บันทึก QR',tapqr:'แตะเพื่อขยายและบันทึก',upd:'อัปเดตเรทล่าสุด',old:'เกิน 24 ชม.',rulesT:'กฎและค่าธรรมเนียม',rMin:'ขั้นต่ำ {n} จ๊าต',rLock:'ออเดอร์ใช้เรทที่แสดงตอนสั่งโอน',rHow:'โอนเงินเข้าบัญชีที่แสดง แล้วอัปโหลดสลิปและบัญชี/QR ที่รับเงิน',rTrack:'ตรวจสอบสถานะด้วยเลขออเดอร์ เมื่อเสร็จสิ้นจะเห็นสลิปการโอนคืน',badimg:'ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาเลือกภาพ JPG หรือ PNG หรือแคปหน้าจอ',dup:'ออเดอร์นี้ถูกสร้างแล้ว ตรวจสอบได้ที่ "ตรวจสอบออเดอร์" (สั่งซ้ำได้อีกครั้งหลังผ่านไปสักครู่)',nOn:'เปิดการแจ้งเตือนแล้ว',nOff:'ปิดการแจ้งเตือน',nBlocked:'การแจ้งเตือนถูกบล็อก โปรดอนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์',nUns:'เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน',rOn:'🔔 แจ้งเตือนเมื่อเรทเปลี่ยน',rOff:'🔕 หยุดแจ้งเตือนเรท',rOnMsg:'จะแจ้งเตือนเมื่อเรทเปลี่ยน (ใช้ได้แม้ปิดเบราว์เซอร์)',rOffMsg:'ปิดการแจ้งเตือนเรทแล้ว',rNA:'ยังไม่สามารถใช้การแจ้งเตือนเรทได้',nDone:'ออเดอร์เสร็จสิ้น',nRej:'ออเดอร์ถูกปฏิเสธ',nAsk:'ต้องการรับการแจ้งเตือนเมื่อสถานะออเดอร์เปลี่ยนหรือไม่ (ใช้ได้เฉพาะตอนที่เปิดหน้านี้ค้างไว้)',nYes:'เปิดการแจ้งเตือน'},
+zh:{title:'泰铢 ⇄ 缅币 汇款',r1:'您付泰铢时',r2:'您收泰铢时',per:'每 100,000 缅币对应泰铢',border:'边境',minnote:'最低',min:'缅币',tab1:'汇款',tab2:'查询订单',amt:'汇款金额',get:'您将收到',payto:'请先转账到此账户',copy:'复制',copied:'已复制',name:'姓名',phone:'电话',recv:'收款方式',acc:'账号 / 号码',pick:'选择转账凭证图片',submit:'提交订单',checkbtn:'查询',fill:'请填写全部信息并上传凭证',ok:'订单已提交',keep:'请记住此订单号',pending:'待处理',done:'已完成',rejected:'已拒绝',nf:'未找到订单',fail:'失败，请重试',minerr:'最低 {n} 缅币起',payout:'打款凭证',norate:'汇率未加载，请刷新页面',wait:'上传中...',s1:'1. 转账凭证',s2:'2. 收款银行二维码 / 账号',qrpick:'选择收款银行二维码图片',needAcc:'请填写收款账号或上传二维码',saveqr:'保存二维码',tapqr:'点击放大并保存',upd:'汇率更新于',old:'超过24小时',rulesT:'规则与费用',rMin:'最低汇款金额：{n} 缅币。',rLock:'订单按下单时显示的汇率计算。',rHow:'先转账到所示账户，再上传转账凭证和收款账号/二维码。',rTrack:'用订单号查询状态；完成后可在此查看打款凭证。',badimg:'无法读取此图片。请选择 JPG 或 PNG 图片，或截图后上传。',dup:'此订单已提交。请在“查询订单”中查看（几分钟后可再提交相同订单）。',nOn:'通知已开启',nOff:'通知已关闭',nBlocked:'通知已被屏蔽，请在浏览器的网站设置中允许',nUns:'此浏览器不支持通知',rOn:'🔔 汇率变动时提醒我',rOff:'🔕 关闭汇率提醒',rOnMsg:'汇率变动时将提醒您（关闭浏览器也有效）',rOffMsg:'已关闭汇率提醒',rNA:'暂时无法使用汇率提醒',nDone:'订单已完成',nRej:'订单被拒绝',nAsk:'订单状态变化时是否通知您？（仅在此页面保持打开时有效）',nYes:'开启通知'}};
 const M={THB_MMK:['KPay','Wave Pay','AYA Pay','Bank'],MMK_THB:['PromptPay','Thai bank account']};
 const LG={my:{f:'🇲🇲',n:'မြန်မာ'},en:{f:'🇬🇧',n:'English'},th:{f:'🇹🇭',n:'ไทย'},zh:{f:'🇨🇳',n:'中文'}};
 let L='my',R=null,D='THB_MMK',SRC='s';try{const s=localStorage.getItem('lang');if(LG[s])L=s}catch(e){}
@@ -118,7 +120,7 @@ function mountLang(){
   b.innerHTML=`<button class="lgb" type="button"><span class="fl"></span><span>▾</span></button><div class="lgm" hidden>${Object.entries(LG).map(([k,v])=>`<button type="button" data-l="${k}"><span class="fl">${v.f}</span>${v.n}</button>`).join('')}</div>`;
   const m=b.querySelector('.lgm');
   b.firstElementChild.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};
-  m.onclick=e=>{const x=e.target.closest('[data-l]');if(x)setLang(x.dataset.l)};
+  m.onclick=e=>{const x=e.target.closest('[data-l]');if(x){setLang(x.dataset.l);if(rateFlag()&&nSupported()&&Notification.permission==='granted')rateSave().catch(()=>{})}};
  });
  document.addEventListener('click',()=>qa('.lgm').forEach(m=>m.hidden=true));
 }
@@ -126,7 +128,7 @@ function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}
  document.documentElement.lang=l;qa('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
  qa('[data-ph]').forEach(e=>e.placeholder=T[l][e.dataset.ph]);
  qa('.lgbox>button .fl').forEach(e=>e.textContent=LG[l].f);qa('.lgm').forEach(m=>m.hidden=true);
- lbl('slip','fn');lbl('qr','qn');note();calc();if($('status').innerHTML&&$('ono').value)checkOrder()}
+ lbl('slip','fn');lbl('qr','qn');if(typeof rateUi==='function')rateUi();note();calc();if($('status').innerHTML&&$('ono').value)checkOrder()}
 const LOC={my:'en-GB',en:'en-GB',th:'th-TH',zh:'zh-CN'};
 function note(){if(!R)return;$('minnote').textContent=`${T[L].per} · ${T[L].border} ${fmt(R.border_rate)} · ${T[L].minnote} ${fmt(R.min_mmk)} ${T[L].min}`;info()}
 function info(){const t=T[L],d=R.rate_updated_at||R.updated_at,u=$('upd');
@@ -219,6 +221,22 @@ async function shareImg(u,name){
   if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:name})}catch(e){}}
 /* ---------- browser notifications (Order အခြေအနေ ပြောင်းရင်) ---------- */
 const NK='unotif',WK='watch';
+const VAPID_PUBLIC='BHctnZc0axDmW-Vc0E3RCFSL3mbrsxWT58PXrznkCcHOo5cZ-CPDsj5wjkzeksgmyqw8S0ovb7cyHSAXG_COE4s';
+const pushReady=()=>!/^__/.test(VAPID_PUBLIC)&&'PushManager' in window;
+const b64u=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const sameKey=(a,b)=>{a=new Uint8Array(a);return a.length===b.length&&a.every((x,i)=>x===b[i])};
+async function pushSubscribe(){
+ await swReg();const r=await navigator.serviceWorker.ready,key=b64u(VAPID_PUBLIC);
+ let sub=await r.pushManager.getSubscription();
+ if(sub&&sub.options&&sub.options.applicationServerKey&&!sameKey(sub.options.applicationServerKey,key)){await sub.unsubscribe();sub=null}
+ return sub||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}
+async function pushWatched(){
+ const list=getW();if(!pushReady()||!nOn()||!list.length)return false;
+ try{const j=(await pushSubscribe()).toJSON();
+  for(const no of list){const {error}=await db.from('push_subs').insert({role:'user',order_no:no,lang:L,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
+   if(error&&error.code!=='23505')console.warn('push',error.message)}
+  return true}catch(e){console.warn('push',e&&e.message||e);return false}}
+async function pushStop(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}}
 const nOn=()=>{try{return nSupported()&&localStorage.getItem(NK)==='1'&&Notification.permission==='granted'}catch(e){return false}};
 const nSupported=()=>'Notification' in window&&'serviceWorker' in navigator;
 async function swReg(){try{return await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js')}catch(e){return null}}
@@ -226,15 +244,33 @@ async function notify(title,body,tag){
  if(!nOn())return;
  try{if(await swReg()){const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,tag,renotify:true,vibrate:[200,100,200],data:{url:location.href}});return}}catch(e){}
  try{new Notification(title,{body,tag})}catch(e){}}
+/* ---------- Rate alert (Rate ပြောင်းရင် Web Push) ---------- */
+const RK='ralert';
+const rateFlag=()=>{try{return localStorage.getItem(RK)==='1'}catch(e){return false}};
+function rateUi(){const b=$('ralert');b.hidden=!(pushReady()&&nSupported());if(b.hidden)return;
+ b.textContent=T[L][rateFlag()&&Notification.permission==='granted'?'rOff':'rOn']}
+async function rateSave(){const j=(await pushSubscribe()).toJSON();
+ await db.rpc('unsubscribe_rate',{p_endpoint:j.endpoint});
+ const {error}=await db.from('push_subs').insert({role:'rate',lang:L,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
+ if(error&&error.code!=='23505')throw error}
+async function rateToggle(){
+ const t=T[L];
+ if(rateFlag()&&Notification.permission==='granted'){
+  try{const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();if(s)await db.rpc('unsubscribe_rate',{p_endpoint:s.endpoint})}catch(e){}
+  try{localStorage.setItem(RK,'0')}catch(e){}rateUi();return toast('info',t.rOffMsg)}
+ let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+ if(p!=='granted')return S.fire({icon:'warning',text:t.nBlocked});
+ try{await swReg();await rateSave();try{localStorage.setItem(RK,'1')}catch(e){}rateUi();toast('success',t.rOnMsg)}
+ catch(e){S.fire({icon:'error',text:t.rNA})}}
 function bellUi(){const on=nOn();$('bell').textContent=on?'🔔':'🔕';$('bell').classList.toggle('on',on)}
 async function enableNotif(){
  const t=T[L];if(!nSupported())return S.fire({icon:'info',text:t.nUns});
  let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
  if(p!=='granted')return S.fire({icon:'warning',text:t.nBlocked});
- try{localStorage.setItem(NK,'1')}catch(e){}await swReg();bellUi();toast('success',t.nOn)}
+ try{localStorage.setItem(NK,'1')}catch(e){}await swReg();const pushed=await pushWatched();bellUi();toast('success',pushed?t.nOnPush:t.nOn)}
 const getW=()=>{try{return JSON.parse(localStorage.getItem(WK)||'[]')}catch(e){return[]}};
 const setW=a=>{try{localStorage.setItem(WK,JSON.stringify(a.slice(-10)))}catch(e){}};
-function addWatch(no){setW(getW().filter(x=>x!==no).concat(no))}
+function addWatch(no){setW(getW().filter(x=>x!==no).concat(no));pushWatched()}
 async function pollWatch(){
  for(const no of getW()){
   const {data}=await db.rpc('get_order_status',{p_order_no:no}),o=data&&data[0];if(!o||o.status==='pending')continue;
@@ -260,13 +296,14 @@ function tab(p){qa('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.
 qa('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.p));
 qa('#seg button').forEach(b=>b.onclick=()=>{D=b.dataset.d;qa('#seg button').forEach(x=>x.classList.toggle('on',x===b));fillMethods();calc()});
 $('qrimg').onclick=async()=>{const u=$('qrimg').src,r=await S.fire({imageUrl:u,imageAlt:'QR',showCloseButton:true,confirmButtonText:'💾 '+T[L].saveqr});if(r.isConfirmed)saveImg(u,'qr')};
-$('bell').onclick=()=>nOn()?(()=>{try{localStorage.setItem(NK,'0')}catch(e){}bellUi();toast('info',T[L].nOff)})():enableNotif();
+$('bell').onclick=()=>nOn()?(()=>{try{localStorage.setItem(NK,'0')}catch(e){}pushStop();bellUi();toast('info',T[L].nOff)})():enableNotif();
 const pos=e=>{if(parseFloat(e.target.value)<0)e.target.value=''};
 $('amt').oninput=e=>{pos(e);SRC='s';calc()};$('rcv').oninput=e=>{pos(e);SRC='r';calc()};$('submit').onclick=submitOrder;$('chk').onclick=checkOrder;
 $('cp').onclick=()=>{navigator.clipboard?.writeText($('payt').textContent);toast('success',T[L].copied)};
 $('qr').onchange=()=>pick('qr','qprev','qn');
 $('slip').onchange=()=>pick('slip','prev','fn');
-mountLang();fillMethods();setLang(L);load();bellUi();pollWatch();
+$('ralert').onclick=rateToggle;
+mountLang();fillMethods();setLang(L);load();bellUi();rateUi();pollWatch();
 try{const s=localStorage.getItem('lo');if(s)$('ono').value=s}catch(e){}
 </script>
 </body>
