@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://cegxxtfwphzpxeqsufqr.supabase.co; connect-src https://cegxxtfwphzpxeqsufqr.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://cegxxtfwphzpxeqsufqr.supabase.co; connect-src https://cegxxtfwphzpxeqsufqr.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +69,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p)}
  <label>Email</label><input id="em" type="email" autocomplete="username">
  <label>Password</label><input id="pw" type="password" autocomplete="current-password">
  <button class="btn full" id="lb" data-i="loginBtn"></button>
+ <button class="ghost" id="fb" type="button" style="display:none;width:100%;margin-top:10px;padding:12px"></button>
 </div></div></div>
 
 <div id="app" class="hide">
@@ -112,11 +113,14 @@ input:focus,textarea:focus{outline:0;border-color:var(--p)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<script src="finger.js"></script>
 <script>
 if(window.top!==window.self){document.documentElement.innerHTML='';throw new Error('framed')}
 const SUPABASE_URL='https://cegxxtfwphzpxeqsufqr.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlZ3h4dGZ3cGh6cHhlcXN1ZnFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MDI4NDcsImV4cCI6MjExMDk3ODg0N30.xi7bK0WbkkE1AX4l6czbnTozTjvUZTwqixMZ-b6Z0q8';
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const finger=Finger({url:SUPABASE_URL,key:SUPABASE_ANON_KEY,sb:db,app:'meb',lang:()=>L});
+const fingerBtn=()=>finger.button($('fb'),m=>m?S.fire({icon:'info',title:t('loginFail'),text:m}):gate());
 const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const S=Swal.mixin({confirmButtonColor:'#0b5d55',cancelButtonColor:'#6b7f7c',heightAuto:false,background:dark?'#15221f':'#fff',color:dark?'#e9f3f1':'#14201e'});
 
@@ -169,6 +173,7 @@ function mountLang(){
 }
 function setLang(l){L=l;try{localStorage.setItem('alang',l)}catch(e){}
  document.documentElement.lang=l;qa('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ fingerBtn();
  qa('.lgbox>button .fl').forEach(e=>e.textContent=LG[l].f);qa('.lgm').forEach(m=>m.hidden=true);
  if(RT)showQrPrev(RT);
  if(!$('app').classList.contains('hide')){loadOrders();loadSummary()}}
@@ -201,13 +206,13 @@ async function login(){
 }
 async function gate(){
  const {data:s}=await db.auth.getSession();if(!s.session)return;
- const {data:a}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
- if(a.currentLevel!=='aal2'){
+ if(!await finger.strong()){
   const {data:f}=await db.auth.mfa.listFactors(),tf=(f.totp||[])[0];
   const ok=tf?await ask(tf.id,'',t('tfa')):await enroll(f);
   if(!ok)return;
  }
  start();
+ finger.offer();
 }
 async function ask(factorId,html,title,onOpen){
  for(;;){
