@@ -24,6 +24,11 @@
             </intent-filter>
         </activity>
 
+        <!-- Without this one androidbrowserhelper 2.8.0 crashes at every start -->
+        <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity">
+            <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="https://meb.burmanext.asia/admin.html" />
+        </activity>
+
         <!-- Chrome hands the site's notifications to this service, which checks the caller itself -->
         <service android:name=".OrderService" android:exported="true" tools:ignore="ExportedService">
             <meta-data android:name="android.support.customtabs.trusted.SMALL_ICON" android:resource="@drawable/ic_note" />
