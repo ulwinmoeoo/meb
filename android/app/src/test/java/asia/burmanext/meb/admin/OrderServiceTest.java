@@ -38,4 +38,9 @@ public class OrderServiceTest {
         assertTrue(s.onNotifyNotificationWithChannel("p#https://meb.burmanext.asia#1rate", -1, fromChrome(), "Notifications"));
         assertNotEquals(Orders.ID, m.getActiveNotifications()[0].getNotification().getChannelId());
     }
+
+    /** androidbrowserhelper 2.8.0 crashes at every start when the app does not declare this one. */
+    @Test public void declaresWhatTheLibraryNeeds() throws Exception {
+        s.getPackageManager().getActivityInfo(new android.content.ComponentName(s, com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity.class), 0);
+    }
 }
