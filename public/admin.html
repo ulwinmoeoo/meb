@@ -80,6 +80,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 .oc .flow{margin-bottom:0}.oc .in{margin-top:12px}
 .card>summary{display:flex;align-items:center;gap:12px;min-height:44px;margin:-6px 0}.card>summary span{flex:none}.card>summary em{flex:1;min-width:0;text-align:right;font-style:normal;color:var(--mut);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card>summary .chev{margin:0}.card[open]>summary{margin-bottom:12px}.card[open]>summary em{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.ph{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px;justify-content:center}.ph span{position:relative;width:64px;height:64px}.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}.ph button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;min-height:0;padding:0;border:2px solid var(--s);border-radius:50%;background:var(--bad);color:#fff;font:700 1.1rem/1 var(--f);cursor:pointer}.vis img{display:block;max-width:100%;margin:0 auto 12px;border-radius:10px}
 .qrrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.qrrow img{height:110px;border-radius:12px;background:#fff}.qrrow small{color:var(--mut)}.qrrow .ghost{margin:0;color:var(--ink)}
 @media(min-width:760px){#pr{max-width:620px}}
 .dupb{background:#ffe0b8;color:#7a4300}
@@ -99,7 +100,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v28</small></span></div>
+ <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v29</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -140,6 +141,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 <script src="sweetalert2.js"></script>
 <script src="finger.js"></script>
 <script src="promptpay.js"></script>
+<script src="photos.js"></script>
 <script>
 if(window.top!==window.self){document.documentElement.innerHTML='';throw new Error('framed')}
 const finger=Finger({app:'meb',lang:()=>L});
@@ -161,7 +163,7 @@ minmmk:['အနည်းဆုံး ကျပ်','Minimum MMK','ขั้น�
 sTotal:['Order စုစုပေါင်း','Total orders','ออเดอร์ทั้งหมด','订单总数'],rxTHB:['လက်ခံရ THB','THB received','รับ THB','收到泰铢'],payMMK:['ပေးချေ MMK','MMK paid out','จ่าย MMK','支付缅币'],rxMMK:['လက်ခံရ MMK','MMK received','รับ MMK','收到缅币'],payTHB:['ပေးချေ THB','THB paid out','จ่าย THB','支付泰铢'],
 shNote:['ပြီးစီးပြီးသား order များ','completed orders','ออเดอร์ที่เสร็จสิ้น','已完成订单'],first1000:['(ပထမ ၁၀၀၀ ခုသာ)','(first 1,000 only)','(แสดง 1,000 รายการแรก)','（仅前1000条）'],
 colDate:['ရက်စွဲ','Date','วันที่','日期'],colOrders:['Order','Orders','ออเดอร์','订单'],thbIn:['THB ဝင်','THB in','THB เข้า','泰铢收入'],mmkOut:['MMK ထွက်','MMK out','MMK ออก','缅币支出'],mmkIn:['MMK ဝင်','MMK in','MMK เข้า','缅币收入'],thbOut:['THB ထွက်','THB out','THB ออก','泰铢支出'],
-notifyCust:['Rate ပြောင်းရင် customer တွေကို noti ပို့မယ်','Notify customers about this rate change','แจ้งเตือนลูกค้าเมื่อเปลี่ยนเรท','汇率变动时通知客户'],copy:['ကူး','Copy','คัดลอก','复制'],qrBtn:['လက်ခံမယ့် QR','Receiver QR','QR ผู้รับเงิน','收款二维码'],rulesLbl:['စည်းမျဉ်း / ဝန်ဆောင်ခ (customer ကို ပြမယ်၊ တစ်လိုင်းကို တစ်ချက်)','Rules / fees (shown to customers, one per line)','กฎ / ค่าธรรมเนียม (แสดงให้ลูกค้า บรรทัดละข้อ)','规则 / 费用（客户可见，每行一条）'],badimg:['ဒီပုံဖိုင်ကို ဖွင့်မရပါ။ JPG (သို့) PNG ပုံ ရွေးပါ၊ ဒါမှမဟုတ် screenshot ယူပြီး တင်ပါ','This image cannot be read. Choose a JPG or PNG photo, or take a screenshot.','ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาเลือกภาพ JPG หรือ PNG หรือแคปหน้าจอ','无法读取此图片。请选择 JPG 或 PNG 图片，或截图后上传。'],dupB:['ထပ်နေနိုင်','Possible duplicate','อาจซ้ำ','可能重复'],shareImg:['မျှဝေ','Share','แชร์','分享'],newOrderT:['Order အသစ်','New order','ออเดอร์ใหม่','新订单'],notifOn:['Noti ဖွင့်ထားပြီ','Notifications on','เปิดการแจ้งเตือนแล้ว','通知已开启'],notifOff:['Noti ပိတ်ထားသည်','Notifications off','ปิดการแจ้งเตือน','通知已关闭'],notifBlocked:['Browser က noti ကို ပိတ်ထားတယ်။ ဆိုက်ဆက်တင်မှာ ခွင့်ပြုပေးပါ','Notifications are blocked. Allow them in your browser site settings.','การแจ้งเตือนถูกบล็อก โปรดอนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์','通知已被屏蔽，请在浏览器的网站设置中允许'],notifUns:['ဒီ browser မှာ noti မရပါ','This browser does not support notifications','เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน','此浏览器不支持通知'],notifKeep:['Noti ဖွင့်ထားရင် auto-logout ကို ၄ နာရီအထိ ရှည်ထားပါတယ်။ ဒီ page ကို ဖွင့်ထားရပါမယ်','With notifications on, auto-logout is extended to 4 hours. Keep this page open.','เมื่อเปิดการแจ้งเตือน ระบบจะออกจากระบบอัตโนมัติหลัง 4 ชั่วโมง ต้องเปิดหน้านี้ค้างไว้','开启通知后，自动退出延长至4小时。请保持此页面打开。'],saveImg:['ဓာတ်ပုံ သိမ်းမယ်','Save image','บันทึกรูป','保存图片'],bellOn:['Order အသစ်ဝင်ရင် အသိပေးပါမယ်','You will be notified of new orders','จะแจ้งเตือนเมื่อมีออเดอร์ใหม่','有新订单时将通知您'],bellNote:['ဒီ page ကို ဖွင့်ထားစဉ် (tab နောက်ခံမှာလည်း ရ) အလုပ်လုပ်ပါတယ်','Works while this page is open (a background tab is fine)','ทำงานขณะเปิดหน้านี้ไว้ (แท็บพื้นหลังก็ได้)','页面保持打开时有效（后台标签页也可）'],bellOff:['အသိပေးချက် ပိတ်လိုက်ပါပြီ','Notifications turned off','ปิดการแจ้งเตือนแล้ว','通知已关闭'],bellDenied:['Browser က notification ကို ပိတ်ထားပါတယ်။ Browser ရဲ့ site settings (🔒) မှာ ခွင့်ပြုပေးပါ','Notifications are blocked. Allow them in the browser site settings (the 🔒 icon).','เบราว์เซอร์บล็อกการแจ้งเตือน โปรดอนุญาตในการตั้งค่าเว็บไซต์ (ไอคอน 🔒)','浏览器已阻止通知，请在网站设置（🔒）中允许。'],bellUnsup:['ဒီ browser မှာ notification မရပါ','This browser does not support notifications','เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน','此浏览器不支持通知'],newOrder:['Order အသစ်','New order','ออเดอร์ใหม่','新订单'],newMany:['Order အသစ် {n} ခု','{n} new orders','ออเดอร์ใหม่ {n} รายการ','{n} 个新订单'],pushOn:['Push ဖွင့်ပြီး — browser ပိတ်ထားလည်း noti ရပါမယ်','Push enabled — you will be notified even when the browser is closed','เปิด Push แล้ว จะได้รับแจ้งเตือนแม้ปิดเบราว์เซอร์','推送已开启，即使关闭浏览器也会收到通知'],pushFail:['Push ဖွင့်မရပါ၊ ဒီ page ဖွင့်ထားမှသာ noti ရပါမယ် (auto-logout ၄ နာရီ)','Could not enable push; notifications only work while this page is open (auto-logout 4 h)','เปิด Push ไม่สำเร็จ จะแจ้งเตือนเฉพาะตอนเปิดหน้านี้ (ออกจากระบบอัตโนมัติ 4 ชม.)','无法开启推送，仅在此页面打开时有通知（4小时后自动退出）'],rtUp:['Rate နောက်ဆုံးပြင်ချိန်','Rates last updated','อัปเดตเรทล่าสุด','汇率最后更新'],qrThb:['THB လက်ခံမယ့် QR (customer ဘတ်လွှဲရင် ပြမယ်)','QR for receiving THB (shown when customer sends THB)','QR รับเงินบาท (แสดงเมื่อลูกค้าโอนบาท)','泰铢收款二维码（客户汇泰铢时显示）'],qrMmk:['MMK လက်ခံမယ့် QR (customer ကျပ်လွှဲရင် ပြမယ်)','QR for receiving MMK (shown when customer sends MMK)','QR รับเงินจ๊าต (แสดงเมื่อลูกค้าโอนจ๊าต)','缅币收款二维码（客户汇缅币时显示）'],qrUp:['QR တင်/ပြောင်းရန်','Upload / change QR','อัปโหลด / เปลี่ยน QR','上传 / 更换二维码'],qrDefault:['မူလ QR သုံးနေသည်','Using the default QR','ใช้ QR เริ่มต้น','使用默认二维码'],qrDone:['QR အသစ် တင်ပြီးပါပြီ','QR updated','อัปเดต QR แล้ว','二维码已更新'],copied:['ကူးပြီးပါပြီ','Copied','คัดลอกแล้ว','已复制'],note:['Note','Note','หมายเหตุ','备注'],custSlip:['Customer slip','Customer slip','สลิปลูกค้า','客户转账凭证'],
+notifyCust:['Rate ပြောင်းရင် customer တွေကို noti ပို့မယ်','Notify customers about this rate change','แจ้งเตือนลูกค้าเมื่อเปลี่ยนเรท','汇率变动时通知客户'],copy:['ကူး','Copy','คัดลอก','复制'],qrBtn:['လက်ခံမယ့် QR','Receiver QR','QR ผู้รับเงิน','收款二维码'],rulesLbl:['စည်းမျဉ်း / ဝန်ဆောင်ခ (customer ကို ပြမယ်၊ တစ်လိုင်းကို တစ်ချက်)','Rules / fees (shown to customers, one per line)','กฎ / ค่าธรรมเนียม (แสดงให้ลูกค้า บรรทัดละข้อ)','规则 / 费用（客户可见，每行一条）'],badimg:['ဒီပုံဖိုင်ကို ဖွင့်မရပါ။ JPG (သို့) PNG ပုံ ရွေးပါ၊ ဒါမှမဟုတ် screenshot ယူပြီး တင်ပါ','This image cannot be read. Choose a JPG or PNG photo, or take a screenshot.','ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาเลือกภาพ JPG หรือ PNG หรือแคปหน้าจอ','无法读取此图片。请选择 JPG 或 PNG 图片，或截图后上传。'],dupB:['ထပ်နေနိုင်','Possible duplicate','อาจซ้ำ','可能重复'],shareImg:['မျှဝေ','Share','แชร์','分享'],newOrderT:['Order အသစ်','New order','ออเดอร์ใหม่','新订单'],notifOn:['Noti ဖွင့်ထားပြီ','Notifications on','เปิดการแจ้งเตือนแล้ว','通知已开启'],notifOff:['Noti ပိတ်ထားသည်','Notifications off','ปิดการแจ้งเตือน','通知已关闭'],notifBlocked:['Browser က noti ကို ပိတ်ထားတယ်။ ဆိုက်ဆက်တင်မှာ ခွင့်ပြုပေးပါ','Notifications are blocked. Allow them in your browser site settings.','การแจ้งเตือนถูกบล็อก โปรดอนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์','通知已被屏蔽，请在浏览器的网站设置中允许'],notifUns:['ဒီ browser မှာ noti မရပါ','This browser does not support notifications','เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน','此浏览器不支持通知'],notifKeep:['Noti ဖွင့်ထားရင် auto-logout ကို ၄ နာရီအထိ ရှည်ထားပါတယ်။ ဒီ page ကို ဖွင့်ထားရပါမယ်','With notifications on, auto-logout is extended to 4 hours. Keep this page open.','เมื่อเปิดการแจ้งเตือน ระบบจะออกจากระบบอัตโนมัติหลัง 4 ชั่วโมง ต้องเปิดหน้านี้ค้างไว้','开启通知后，自动退出延长至4小时。请保持此页面打开。'],saveImg:['ဓာတ်ပုံ သိမ်းမယ်','Save image','บันทึกรูป','保存图片'],bellOn:['Order အသစ်ဝင်ရင် အသိပေးပါမယ်','You will be notified of new orders','จะแจ้งเตือนเมื่อมีออเดอร์ใหม่','有新订单时将通知您'],bellNote:['ဒီ page ကို ဖွင့်ထားစဉ် (tab နောက်ခံမှာလည်း ရ) အလုပ်လုပ်ပါတယ်','Works while this page is open (a background tab is fine)','ทำงานขณะเปิดหน้านี้ไว้ (แท็บพื้นหลังก็ได้)','页面保持打开时有效（后台标签页也可）'],bellOff:['အသိပေးချက် ပိတ်လိုက်ပါပြီ','Notifications turned off','ปิดการแจ้งเตือนแล้ว','通知已关闭'],bellDenied:['Browser က notification ကို ပိတ်ထားပါတယ်။ Browser ရဲ့ site settings (🔒) မှာ ခွင့်ပြုပေးပါ','Notifications are blocked. Allow them in the browser site settings (the 🔒 icon).','เบราว์เซอร์บล็อกการแจ้งเตือน โปรดอนุญาตในการตั้งค่าเว็บไซต์ (ไอคอน 🔒)','浏览器已阻止通知，请在网站设置（🔒）中允许。'],bellUnsup:['ဒီ browser မှာ notification မရပါ','This browser does not support notifications','เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน','此浏览器不支持通知'],newOrder:['Order အသစ်','New order','ออเดอร์ใหม่','新订单'],newMany:['Order အသစ် {n} ခု','{n} new orders','ออเดอร์ใหม่ {n} รายการ','{n} 个新订单'],pushOn:['Push ဖွင့်ပြီး — browser ပိတ်ထားလည်း noti ရပါမယ်','Push enabled — you will be notified even when the browser is closed','เปิด Push แล้ว จะได้รับแจ้งเตือนแม้ปิดเบราว์เซอร์','推送已开启，即使关闭浏览器也会收到通知'],pushFail:['Push ဖွင့်မရပါ၊ ဒီ page ဖွင့်ထားမှသာ noti ရပါမယ် (auto-logout ၄ နာရီ)','Could not enable push; notifications only work while this page is open (auto-logout 4 h)','เปิด Push ไม่สำเร็จ จะแจ้งเตือนเฉพาะตอนเปิดหน้านี้ (ออกจากระบบอัตโนมัติ 4 ชม.)','无法开启推送，仅在此页面打开时有通知（4小时后自动退出）'],rtUp:['Rate နောက်ဆုံးပြင်ချိန်','Rates last updated','อัปเดตเรทล่าสุด','汇率最后更新'],qrThb:['THB လက်ခံမယ့် QR (customer ဘတ်လွှဲရင် ပြမယ်)','QR for receiving THB (shown when customer sends THB)','QR รับเงินบาท (แสดงเมื่อลูกค้าโอนบาท)','泰铢收款二维码（客户汇泰铢时显示）'],qrMmk:['MMK လက်ခံမယ့် QR (customer ကျပ်လွှဲရင် ပြမယ်)','QR for receiving MMK (shown when customer sends MMK)','QR รับเงินจ๊าต (แสดงเมื่อลูกค้าโอนจ๊าต)','缅币收款二维码（客户汇缅币时显示）'],qrUp:['QR တင်/ပြောင်းရန်','Upload / change QR','อัปโหลด / เปลี่ยน QR','上传 / 更换二维码'],qrDefault:['မူလ QR သုံးနေသည်','Using the default QR','ใช้ QR เริ่มต้น','使用默认二维码'],qrDone:['QR အသစ် တင်ပြီးပါပြီ','QR updated','อัปเดต QR แล้ว','二维码已更新'],copied:['ကူးပြီးပါပြီ','Copied','คัดลอกแล้ว','已复制'],note:['Note','Note','หมายเหตุ','备注'],pickS:['Slip ပုံ ရွေးမယ် (၁၀ ပုံအထိ)','Choose slip photos (up to 10)','เลือกรูปสลิป (สูงสุด 10 รูป)','选择凭证图片（最多10张）'],more:['နောက်ထပ်ပုံ ထည့်မယ် ({n}/10)','Add more photos ({n}/10)','เพิ่มรูปอีก ({n}/10)','继续添加图片（{n}/10）'],full:['ပုံ ၁၀ ပုံအထိပဲ ထည့်လို့ရပါတယ်','You can add up to 10 photos','เพิ่มได้สูงสุด 10 รูป','最多可添加 10 张图片'],nPics:['ပုံ {n} ပုံ','{n} photos','{n} รูป','{n} 张图片'],custSlip:['Customer slip','Customer slip','สลิปลูกค้า','客户转账凭证'],
 complete:['ငွေပြန်လွှဲပြီး slip ပို့မယ်','Paid out — send slip','โอนคืนแล้ว ส่งสลิป','已转账，发送凭证'],rejectBtn:['ပယ်ချ','Reject','ปฏิเสธ','拒绝'],noOrders:['Order မရှိပါ','No orders','ไม่มีออเดอร์','暂无订单'],slipNone:['Slip မရှိပါ။ ပုံတွေကို ၇ ရက်ပဲ သိမ်းပါတယ်','No slip. Photos are kept for 7 days','ไม่มีสลิป เก็บรูปไว้ 7 วัน','没有凭证，图片只保留 7 天'],
 loginFail:['Login မအောင်မြင်ပါ','Login failed','เข้าสู่ระบบไม่สำเร็จ','登录失败'],wrongCode:['Code မှားနေပါသည်','Wrong code','รหัสไม่ถูกต้อง','验证码错误'],
 tfa:['အဆင့်နှစ်ဆင့် အတည်ပြုခြင်း','2-step verification','การยืนยันสองขั้นตอน','两步验证'],tfaSetup:['2-step ဖွင့်ရန်','Set up 2-step verification','ตั้งค่าการยืนยันสองขั้นตอน','设置两步验证'],
@@ -205,23 +207,6 @@ function setLang(l){L=l;try{localStorage.setItem('alang',l)}catch(e){}
  if(RT)showQrPrev(RT);
  if(!$('app').classList.contains('hide')){loadOrders();loadSummary()}}
 
-async function compress(f,o={}){
- const m0=o.m||1600,q0=o.q||.8,tg=o.t||120*1024;let bm;
- try{bm=await createImageBitmap(f)}catch(e){
-  try{bm=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(0);i.src=u})}catch(e2){throw new Error('badimg')}}
- const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight;let best=null;
- for(let m=m0;m>=900;m=Math.round(m*.8)){
-  const k=Math.min(1,m/Math.max(w,h),m/2/Math.min(w,h)),c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
-  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);
-  for(let q=q0;q>=.499;q-=.1){
-   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
-   if(b&&(!best||b.size<best.size))best=b;
-   if(b&&b.size<=tg)return /^image\/(jpeg|png|webp)$/.test(f.type)&&f.size<=b.size?f:b;
-  }
- }
- if(!best)throw new Error('badimg');
- return /^image\/(jpeg|png|webp)$/.test(f.type)&&f.size<=best.size?f:best}
 
 /* ---------- login + 2-step ---------- */
 /* Password ကို ဖုန်းထဲမှာတင် ခက်ခက်ခဲခဲ ပြောင်းပြီးမှ ပို့တယ်၊ server က password အစစ်ကို ဘယ်တော့မှ မမြင်ရဘူး */
@@ -312,14 +297,20 @@ async function saveImg(u,name){
   const a=document.createElement('a');a.href=href;a.download=name+'.'+ext;document.body.appendChild(a);a.click();a.remove();
   if(!u.startsWith('data:'))setTimeout(()=>URL.revokeObjectURL(href),5000);
  }catch(e){window.open(u,'_blank')}}
-async function shareImg(u,name){
- try{const b=await(await fetch(u)).blob(),f=new File([b],name+'.'+(b.type.split('/')[1]||'jpg').replace('jpeg','jpg'),{type:b.type});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:name})}catch(e){}}
+async function shareImg(us,name){
+ try{const files=await Promise.all(us.map(async(u,i)=>{const b=await(await fetch(u)).blob();return new File([b],nth(name,i,us)+'.'+(b.type.split('/')[1]||'jpg').replace('jpeg','jpg'),{type:b.type})}));
+  if(navigator.canShare&&navigator.canShare({files}))await navigator.share({files,title:name})}catch(e){}}
+const nth=(name,i,all)=>all.length>1?name+'-'+(i+1):name;
+/* ပုံရွေးတဲ့ dialog တွေမှာ သုံးတယ်၊ ပုံအားလုံးကို PK ထဲ ထားတယ် */
+let PK=null;
+const pickHtml='<div class="ph" id="sph" hidden></div><label class="ghost" style="position:relative;margin-top:8px"><span id="spn"></span><input id="swf" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label>';
+const pickOn=()=>{const say=m=>Swal.showValidationMessage(m),ui=n=>{$('spn').textContent=n?t('more',n):t('pickS');Swal.resetValidationMessage()};
+ PK=Photos($('swf'),$('sph'),{change:ui,bad:()=>say(t('badimg')),full:()=>say(t('full'))});ui(0)};
 async function viewImg(bucket,path,name){
- if(!path)return toast('error',t('slipNone'));const u=fileUrl(bucket,path);
- const r=await S.fire({html:'<img id="vi" style="max-width:100%;border-radius:10px" alt="">',didOpen:()=>{$('vi').src=u},showCloseButton:true,
+ if(!path)return toast('error',t('slipNone'));const us=names(path).map(x=>fileUrl(bucket,x));
+ const r=await S.fire({title:us.length>1?t('nPics',us.length):'',html:`<div class="vis">${us.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>`,showCloseButton:true,
   confirmButtonText:t('saveImg'),showDenyButton:!!navigator.canShare,denyButtonText:t('shareImg'),denyButtonColor:'#6b7f7c'});
- if(r.isConfirmed){await saveImg(u,name||'image');toast('success',t('saved'))}else if(r.isDenied)shareImg(u,name||'image')}
+ if(r.isConfirmed){for(let i=0;i<us.length;i++)await saveImg(us[i],nth(name,i,us));toast('success',t('saved'))}else if(r.isDenied)shareImg(us,name)}
 
 /* ဖွင့်ထား၊ ခေါက်ထားတဲ့ card တွေကို စာရင်းပြန်ယူတဲ့အခါလည်း အတိုင်းထားတယ် */
 const OPEN=new Set(),SHUT=new Set();
@@ -332,15 +323,15 @@ async function loadOrders(){
   const [a,b]=o.direction==='THB_MMK'?['THB','MMK']:['MMK','THB'];
   const el=document.createElement('details');el.className='oc';el.open=OPEN.has(o.id)||(o.status==='pending'&&!SHUT.has(o.id)&&data.length<4);el.ontoggle=()=>{(el.open?OPEN:SHUT).add(o.id);(el.open?SHUT:OPEN).delete(o.id)};
   const tm=new Date(o.created_at).toLocaleString(LG[L].loc,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
-  const pu=o.payout_slip_path?fileUrl('payouts',o.payout_slip_path):'';
+  const pu=names(o.payout_slip_path).map(x=>fileUrl('payouts',x));
   const A=isAtm(o),at=atmOf(o);
   el.innerHTML=`<summary><div class="oh"><b>${esc(o.order_no)}</b><span class="badge ${o.status}">${t(o.status)}</span>${isDup(o)?`<span class="badge dupb">${t('dupB')}</span>`:''}<time>${tm}</time></div>
    <div class="flow"><span>${fmt(o.send_amount)} <i>${a}</i></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></em><span class="rx">${fmt(o.receive_amount)} <i>${b}</i></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div></summary><div class="in">
    <div class="pill"><span><small>${esc(o.receive_method)}</small><b>${esc(o.receive_account)||(A?at?`${esc(at.phone)} · ${esc(at.code)}`:'–':'QR')}</b></span>${o.receive_account?`<button class="mini" data-a="cp">${t('copy')}</button>`:o.recv_qr_path?`<button class="mini" data-a="qr">${t('qrBtn')}</button>`:''}</div>
    <p class="meta"><b>${esc(o.name)}</b> <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></p>
    ${o.note?`<p class="meta">${t('note')}: ${esc(o.note)}</p>`:''}
-   ${pu?`<div class="pt"><img src="${pu}" alt="payout slip" data-a="pv" loading="lazy" onerror="this.style.display='none'"></div>`:''}
-   <div class="acts"><button class="ghost" data-a="slip">${t('custSlip')}</button>${o.recv_qr_path&&o.receive_account?`<button class="ghost" data-a="qr">${t('qrBtn')}</button>`:''}
+   ${pu.length?`<div class="pt" data-a="pv">${pu.map(u=>`<img src="${u}" alt="payout slip" loading="lazy" onerror="this.style.display='none'">`).join(' ')}</div>`:''}
+   <div class="acts"><button class="ghost" data-a="slip">${t('custSlip')}${names(o.slip_path).length>1?` (${names(o.slip_path).length})`:''}</button>${o.recv_qr_path&&o.receive_account?`<button class="ghost" data-a="qr">${t('qrBtn')}</button>`:''}
    ${o.status==='pending'?`<hr><button class="btn wide" data-a="ok">${t(A?'atmT':'complete')}</button><button class="btn bad" data-a="no">${t('rejectBtn')}</button>`:A&&o.status==='done'?`<button class="ghost" data-a="ok">${t('atmNew')}</button>`:''}</div></div>`;
   if(at)LASTATM=LASTATM||at;
   const on=(k,fn)=>{const e=el.querySelector(`[data-a=${k}]`);if(e)e.onclick=fn};
@@ -354,15 +345,15 @@ const isAtm=o=>o.direction==='MMK_THB'&&o.receive_method==='ATM',atmOf=o=>{try{r
 async function giveAtm(o){
  let was=LASTATM;try{was=was||JSON.parse(localStorage.getItem('atm')||'null')}catch(e){}
  const {value:v}=await S.fire({title:t('atmT'),
-  html:`<p class="sw"><b>${fmt(Math.floor(o.receive_amount))} THB</b></p><div class="af"><label>${t('atmB')}<input id="ab" maxlength="40" placeholder="KBank" value="${esc(was?.bank||'')}"></label><label>${t('atmP')}<input id="ap" type="tel" maxlength="20" autocomplete="off" value="${esc(was?.phone||'')}"></label><label>${t('atmC')}<input id="ac" inputmode="numeric" maxlength="12" autocomplete="off"></label><label>${t('atmS')}<input id="as" type="file" accept="image/*"></label></div>`,
+  html:`<p class="sw"><b>${fmt(Math.floor(o.receive_amount))} THB</b></p><div class="af"><label>${t('atmB')}<input id="ab" maxlength="40" placeholder="KBank" value="${esc(was?.bank||'')}"></label><label>${t('atmP')}<input id="ap" type="tel" maxlength="20" autocomplete="off" value="${esc(was?.phone||'')}"></label><label>${t('atmC')}<input id="ac" inputmode="numeric" maxlength="12" autocomplete="off"></label></div><p class="sw" style="margin-top:14px">${t('atmS')}</p>${pickHtml}`,didOpen:pickOn,
   showCancelButton:true,confirmButtonText:t('atmOk'),cancelButtonText:t('cancel'),
   preConfirm:()=>{const d=i=>$(i).value.replace(/[ -]/g,''),phone=d('ap'),code=d('ac');
    if(!/^0\d{8,9}$/.test(phone)||!/^\d{4,12}$/.test(code)){Swal.showValidationMessage(t('atmNeed'));return false}
-   return {f:$('as').files[0],atm:{bank:$('ab').value.trim(),phone,code}}}});
+   return {atm:{bank:$('ab').value.trim(),phone,code}}}});
  if(!v)return;
  S.fire({title:t('uploading'),allowOutsideClick:false,showConfirmButton:false,didOpen:()=>Swal.showLoading()});
  try{
-  await adm(`orders/${o.id}/done`,{slip:v.f?await b64of(await compress(v.f)):null,note:o.note||'',atm:v.atm});
+  await adm(`orders/${o.id}/done`,{slips:await PK.data(),note:o.note||'',atm:v.atm});
   LASTATM=v.atm;try{localStorage.setItem('atm',JSON.stringify({bank:v.atm.bank,phone:v.atm.phone}))}catch(e){}
   await refresh();toast('success',t('doneToast'));
  }catch(e){S.fire({icon:'error',title:t('failed'),text:e.message==='badimg'?t('badimg'):why(e)})}
@@ -371,13 +362,13 @@ async function complete(o){
  if(isAtm(o))return giveAtm(o);
  const cur=o.direction==='THB_MMK'?'MMK':'THB';
  const {value:v}=await S.fire({title:t('cTitle'),
-  html:`<p class="sw">${esc(o.receive_method)} · <b>${esc(o.receive_account)||'QR'}</b><br><b>${fmt(o.receive_amount)} ${cur}</b> — ${t('cBody')}</p><input id="swf" type="file" accept="image/*" class="swal2-file"><textarea id="swn" class="swal2-textarea" placeholder="${esc(t('cNote'))}"></textarea>`,
+  html:`<p class="sw">${esc(o.receive_method)} · <b>${esc(o.receive_account)||'QR'}</b><br><b>${fmt(o.receive_amount)} ${cur}</b> — ${t('cBody')}</p>${pickHtml}<textarea id="swn" class="swal2-textarea" placeholder="${esc(t('cNote'))}"></textarea>`,didOpen:pickOn,
   showCancelButton:true,confirmButtonText:t('cOk'),cancelButtonText:t('cancel'),
-  preConfirm:()=>{const f=$('swf').files[0];if(!f){Swal.showValidationMessage(t('cNeed'));return false}return {f,n:$('swn').value.trim()}}});
+  preConfirm:()=>{if(!PK.count()){Swal.showValidationMessage(t('cNeed'));return false}return {n:$('swn').value.trim()}}});
  if(!v)return;
  S.fire({title:t('uploading'),allowOutsideClick:false,showConfirmButton:false,didOpen:()=>Swal.showLoading()});
  try{
-  await adm(`orders/${o.id}/done`,{slip:await b64of(await compress(v.f)),note:v.n});
+  await adm(`orders/${o.id}/done`,{slips:await PK.data(),note:v.n});
   await refresh();toast('success',t('doneToast'));
  }catch(e){S.fire({icon:'error',title:t('failed'),text:e.message==='badimg'?t('badimg'):why(e)})}
 }
