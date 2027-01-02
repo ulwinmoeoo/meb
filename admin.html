@@ -73,7 +73,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p)}
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v17</small></span></div>
+ <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v18</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button">🔕</button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps" data-i="tabSum"></button><button data-p="pr" data-i="tabRate"></button></nav>
  <main>
@@ -98,7 +98,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p)}
     <div><label data-i="take"></label><input id="r_b" type="number" step="any"></div>
     <div><label data-i="minmmk"></label><input id="r_f" type="number" step="any"></div>
    </div>
-   <label data-i="accTHB"></label><textarea id="r_c" rows="2"></textarea>
+   <label data-i="accTHB"></label><textarea id="r_c" rows="2"></textarea><p class="hint" id="ppn"></p>
    <label data-i="accMMK"></label><textarea id="r_d" rows="2"></textarea>
    <label data-i="rulesLbl"></label><textarea id="r_g" rows="3"></textarea>
    <label data-i="qrThb"></label>
@@ -114,6 +114,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
 <script src="finger.js"></script>
+<script src="promptpay.js"></script>
 <script>
 if(window.top!==window.self){document.documentElement.innerHTML='';throw new Error('framed')}
 const SUPABASE_URL='https://cegxxtfwphzpxeqsufqr.supabase.co';
@@ -134,7 +135,7 @@ pending:['စောင့်ဆိုင်း','Pending','รอดำเนิ
 today:['ယနေ့','Today','วันนี้','今天'],yday:['မနေ့က','Yesterday','เมื่อวาน','昨天'],d7:['၇ ရက်','7 days','7 วัน','7天'],month:['ဒီလ','This month','เดือนนี้','本月'],from:['မှ','From','จาก','从'],to:['အထိ','To','ถึง','到'],
 per:['ကျပ် ၁ သိန်းလျှင် ဘတ်','THB per MMK 100,000','บาทต่อ 100,000 จ๊าต','每 100,000 缅币对应的泰铢'],
 border:['နယ်စပ်ပေါက်ဈေး','Border rate','เรทชายแดน','边境参考价'],give:['ဘတ်ပေးရင်','When customer gives THB','เมื่อลูกค้าให้บาท','客户支付泰铢时'],take:['ဘတ်ပြန်ယူရင်','When customer takes THB','เมื่อลูกค้ารับบาท','客户收取泰铢时'],
-minmmk:['အနည်းဆုံး ကျပ်','Minimum MMK','ขั้นต่ำ (จ๊าต)','最低缅币金额'],accTHB:['THB လက်ခံမယ့် အကောင့်','Account to receive THB','บัญชีรับเงินบาท','收泰铢账户'],accMMK:['MMK လက်ခံမယ့် အကောင့်','Account to receive MMK','บัญชีรับเงินจ๊าต','收缅币账户'],save:['သိမ်းမည်','Save','บันทึก','保存'],
+minmmk:['အနည်းဆုံး ကျပ်','Minimum MMK','ขั้นต่ำ (จ๊าต)','最低缅币金额'],ppOn:['ဘတ်ပို့တဲ့ customer ကို PromptPay {n} အတွက် ပမာဏပါတဲ့ QR ပြပါမယ်။','Customers sending THB see a QR with the amount, paid to PromptPay {n}.','ลูกค้าที่โอนบาทจะเห็น QR พร้อมยอดเงิน เข้าพร้อมเพย์ {n}','付泰铢的客户会看到含金额的二维码，收款 PromptPay {n}。'],ppOff:['တင်ထားတဲ့ QR ပုံကိုပဲ ပြပါမယ်။ ပမာဏပါစေချင်ရင် အပေါ်မှာ “PromptPay: 0812345678” လို့ ရေးပါ။','Only the uploaded QR photo is shown. For a QR with the amount, write “PromptPay: 0812345678” above.','จะแสดงเฉพาะรูป QR ที่อัปโหลด หากต้องการ QR พร้อมยอดเงิน ให้พิมพ์ “PromptPay: 0812345678” ด้านบน','只显示已上传的二维码。如需含金额的二维码，请在上方填写“PromptPay: 0812345678”。'],accTHB:['THB လက်ခံမယ့် အကောင့်','Account to receive THB','บัญชีรับเงินบาท','收泰铢账户'],accMMK:['MMK လက်ခံမယ့် အကောင့်','Account to receive MMK','บัญชีรับเงินจ๊าต','收缅币账户'],save:['သိမ်းမည်','Save','บันทึก','保存'],
 sTotal:['Order စုစုပေါင်း','Total orders','ออเดอร์ทั้งหมด','订单总数'],rxTHB:['လက်ခံရ THB','THB received','รับ THB','收到泰铢'],payMMK:['ပေးချေ MMK','MMK paid out','จ่าย MMK','支付缅币'],rxMMK:['လက်ခံရ MMK','MMK received','รับ MMK','收到缅币'],payTHB:['ပေးချေ THB','THB paid out','จ่าย THB','支付泰铢'],
 shNote:['ပြီးစီးပြီးသား order များ','completed orders','ออเดอร์ที่เสร็จสิ้น','已完成订单'],first1000:['(ပထမ ၁၀၀၀ ခုသာ)','(first 1,000 only)','(แสดง 1,000 รายการแรก)','（仅前1000条）'],
 colDate:['ရက်စွဲ','Date','วันที่','日期'],colOrders:['Order','Orders','ออเดอร์','订单'],thbIn:['THB ဝင်','THB in','THB เข้า','泰铢收入'],mmkOut:['MMK ထွက်','MMK out','MMK ออก','缅币支出'],mmkIn:['MMK ဝင်','MMK in','MMK เข้า','缅币收入'],thbOut:['THB ထွက်','THB out','THB ออก','泰铢支出'],
@@ -246,7 +247,9 @@ async function loadRates(){
  const {data}=await db.from('rates').select('*').eq('id',1).single();if(!data)return;
  RT=data;showQrPrev(data);
  $('r_a').value=data.give_rate;$('r_b').value=data.take_rate;$('r_e').value=data.border_rate;$('r_f').value=data.min_mmk;
- $('r_c').value=data.pay_thb;$('r_d').value=data.pay_mmk;$('r_g').value=data.rules||'';$('r_nw').hidden=!('rate_notify' in data)}
+ $('r_c').value=data.pay_thb;$('r_d').value=data.pay_mmk;$('r_g').value=data.rules||'';$('r_nw').hidden=!('rate_notify' in data);ppNote()}
+function ppNote(){if(!RT)return;const n=PromptPay.idOf({pay_thb:$('r_c').value,qr_thb:RT.qr_thb});$('ppn').textContent=n?t('ppOn',n):t('ppOff')}
+$('r_c').oninput=ppNote;
 async function saveRates(){
  const nv={give_rate:+$('r_a').value,take_rate:+$('r_b').value,border_rate:+$('r_e').value},now=new Date().toISOString();
  const ch=!RT||nv.give_rate!==Number(RT.give_rate)||nv.take_rate!==Number(RT.take_rate)||nv.border_rate!==Number(RT.border_rate);
@@ -349,7 +352,7 @@ async function reject(o){
 const qrUrl=p=>db.storage.from('qr').getPublicUrl(p).data.publicUrl;
 function showQrPrev(d){const ru=d.rate_updated_at||d.updated_at;$('rt_up').textContent=ru?t('rtUp')+': '+new Date(ru).toLocaleString(LG[L].loc,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
  ['thb','mmk'].forEach(k=>{const p=d['qr_'+k],im=$('qi_'+k);im.onerror=()=>{im.hidden=true};
- if(p){im.src=qrUrl(p);im.hidden=false;$('qn_'+k).textContent=''}else{im.hidden=true;$('qn_'+k).textContent=t('qrDefault')}})}
+ if(p){im.src=qrUrl(p);im.hidden=false;$('qn_'+k).textContent=''}else{im.hidden=true;$('qn_'+k).textContent=t('qrDefault')}});ppNote()}
 async function uploadQR(k,f){
  if(!f)return;
  S.fire({title:t('uploading'),allowOutsideClick:false,showConfirmButton:false,didOpen:()=>Swal.showLoading()});
