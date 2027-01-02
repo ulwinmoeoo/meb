@@ -21,7 +21,7 @@ const PromptPay=(()=>{
   const q=qrEncode(text(id,baht)),k=16,m=k*4,w=q.length*k+m*2,c=document.createElement('canvas');c.width=w;c.height=w+70;
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
   q.forEach((r,y)=>r.forEach((on,x)=>{if(on)g.fillRect(m+x*k,m+y*k,k,k)}));
-  g.font='700 42px system-ui,sans-serif';g.textAlign='center';g.fillText(label,w/2,w+18);
+  g.font='700 42px "Questrial Sagar",system-ui,sans-serif';g.textAlign='center';g.fillText(label,w/2,w+18);
   return c.toDataURL('image/png')}
  return {idOf,text,png}})();
 /* ---------- QR code generator: uqr 0.1.3 (MIT License, Copyright (c) Project Nayuki, Copyright (c) 2023 Anthony Fu) ---------- */
