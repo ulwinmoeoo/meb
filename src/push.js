@@ -37,7 +37,7 @@ export async function seal(sub, text) {
 
 export async function vapid(endpoint, keys) {
   const part = (o) => b64(te.encode(JSON.stringify(o)));
-  const text = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://meb.tonybkk.workers.dev/' })}`;
+  const text = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://meb.burmanext.asia/' })}`;
   const key = await crypto.subtle.importKey('jwk', keys.private_jwk, SIG, false, ['sign']);
   return `vapid t=${text}.${b64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, te.encode(text)))}, k=${keys.public_key}`;
 }
