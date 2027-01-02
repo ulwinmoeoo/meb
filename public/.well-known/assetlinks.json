@@ -1,0 +1,4 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": { "namespace": "android_app", "package_name": "asia.burmanext.meb.admin", "sha256_cert_fingerprints": ["D9:02:11:AD:CE:A6:3A:87:4E:17:8D:07:12:3B:B8:52:B9:1F:E9:F7:56:A9:F1:FF:19:4A:77:B1:B1:BB:F4:B5"] }
+}]

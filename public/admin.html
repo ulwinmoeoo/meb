@@ -100,7 +100,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v30</small></span></div>
+ <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v31</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -439,12 +439,16 @@ function bellUi(){const on=nOn();$('bell').classList.toggle('on',on);$('bell').s
    Browser က ထိပြီးမှ အသံဖွင့်ခွင့်ပေးလို့ AC ကို ပထမဆုံး ထိတဲ့အချိန်ကတည်းက အသင့်ဖွင့်ထားတယ် */
 let AC=null,ringT=null;
 const audio=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){}return AC};
+/* Android app (android/) နဲ့ တူတဲ့ "ငွေလဲမယ်ဗျို့" အသံ။ မရသေးခင် ခေါင်းလောင်းသံ သုံးတယ် */
+let voice=null,asked=false,playing=null;
+const loadVoice=()=>{if(asked||!audio())return;asked=true;fetch('order.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>AC.decodeAudioData(b)).then(b=>voice=b).catch(()=>asked=false)};
 function chime(){const c=audio();if(!c)return;
+ if(voice){playing=c.createBufferSource();playing.buffer=voice;playing.connect(c.destination);playing.start();return}
  [0,.18,.36,.54,.9,1.08,1.26,1.44].forEach((at,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+at;o.type='square';o.frequency.value=i%2?1319:988;o.connect(g);g.connect(c.destination);
   g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.8,s+.015);g.gain.setValueAtTime(.8,s+.13);g.gain.exponentialRampToValueAtTime(.0001,s+.17);o.start(s);o.stop(s+.18)})}
-function quiet(){clearInterval(ringT);ringT=null}
-function ring(){if(!nOn())return;quiet();chime();let n=1;ringT=setInterval(()=>{if(++n>24)return quiet();chime();navigator.vibrate?.([400,150,400])},2500)}
-addEventListener('pointerdown',()=>{quiet();if(nOn())audio()},true);
+function quiet(){clearInterval(ringT);ringT=null;try{playing?.stop()}catch(e){}playing=null}
+function ring(){if(!nOn())return;quiet();chime();let n=1;ringT=setInterval(()=>{if(++n>15)return quiet();chime();navigator.vibrate?.([400,150,400])},4000)}
+addEventListener('pointerdown',()=>{quiet();if(nOn())loadVoice()},true);
 async function toggleBell(){
  if(!nSupported())return S.fire({icon:'info',text:t('notifUns')});
  if(nOn()){try{localStorage.setItem(NK,'0')}catch(e){}await pushOff();bellUi();bump();return toast('info',t('notifOff'))}
@@ -460,7 +464,7 @@ async function pollNew(){
  if(!fresh.length)return;
  ring();
  fresh.slice(0,3).forEach(o=>{const [a,b]=o.direction==='THB_MMK'?['THB','MMK']:['MMK','THB'];
-  notify(t('newOrderT'),`${o.order_no} · ${fmt(o.send_amount)} ${a} → ${fmt(o.receive_amount)} ${b}`,o.id)});
+  notify(t('newOrderT'),`${o.order_no} · ${fmt(o.send_amount)} ${a} → ${fmt(o.receive_amount)} ${b}`,'order:'+o.id)});
  if(!document.hidden)toast('info',`${t('newOrderT')}: ${fresh[0].order_no}`);
  refresh()}
 $('bell').onclick=toggleBell;
