@@ -19,6 +19,17 @@ export async function take(c, name, n, minutes, all) {
   if (r.n > n) fail(429, 'many');
   if (Math.random() < .02) await c.env.DB.prepare('DELETE FROM hits WHERE until < ?').bind(now).run();
 }
+/** Asks Cloudflare whether the page's "are you human" box was passed. A token works once, for 5 minutes. Without an answer nobody gets through. */
+export async function human(c, t) {
+  if (typeof t !== 'string' || !t || t.length > 2048) fail(403, 'human');
+  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(10000),
+    body: JSON.stringify({ secret: c.env.TURNSTILE_SECRET, response: t, remoteip: c.req.header('cf-connecting-ip') }),
+  }).then((x) => x.json()).catch((e) => ({ 'error-codes': [String(e).slice(0, 100)] }));
+  if (r.success !== true) { console.warn('human', JSON.stringify(r['error-codes'])); fail(403, 'human'); }
+}
+/** Only text that fits the pattern: a list like ["x"] would pass a bare test(). */
+export const fits = (re, v) => typeof v === 'string' && re.test(v);
 /** A photo the page sends as base64: real JPEG, PNG or WebP only, small enough for one database row. */
 export function photo(s) {
   if (typeof s !== 'string' || s.length > 1_900_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(s)) fail(400, 'photo');
