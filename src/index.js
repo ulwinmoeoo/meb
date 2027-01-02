@@ -3,8 +3,9 @@ import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 import { auth, ownerOnly } from './auth.js';
 import { Hub, pushKeys } from './hub.js';
-import { fail, fits, human, input, lid, photo, take } from './lib.js';
+import { fail, fits, human, input, lid, photo, photos, take } from './lib.js';
 import { allowed } from './push.js';
+import '../public/check.js'; // the page's own check of phone and account numbers, as globalThis.Check
 export { Hub };
 
 const hub = (c) => c.env.HUB.get(c.env.HUB.idFromName('meb'));
@@ -32,8 +33,8 @@ app.use('/api/*', async (c, next) => {
   await next();
   if (c.res.status !== 101) c.header('cache-control', 'no-store');
 });
-// Two photos at most
-app.use('/api/*', bodyLimit({ maxSize: 3_000_000, onError: () => fail(413, 'bad') }));
+// Ten slips and a QR, shrunk by the page
+app.use('/api/*', bodyLimit({ maxSize: 4_000_000, onError: () => fail(413, 'bad') }));
 app.onError((e, c) => {
   if (e instanceof HTTPException) return c.json({ code: e.message }, e.status);
   console.error(e.stack || String(e));
@@ -55,22 +56,25 @@ app.post('/api/orders', async (c) => {
   const atm = !give && v.receive_method === 'ATM';
   // Thai cash machines give whole hundreds (a hair over comes from rounding the kyat up)
   if (atm && (get < 100 || get % 100 > .02)) fail(400, 'hundred');
-  const o = { id: crypto.randomUUID(), order_no: v.order_no, direction: v.direction, send_amount: amount, receive_amount: get, rate, name: text(v.name, 100, 1), phone: text(v.phone, 30, 1),
+  const o = { id: crypto.randomUUID(), order_no: v.order_no, direction: v.direction, send_amount: amount, receive_amount: get, rate, name: text(v.name, 100, 1), phone: Check.phone(text(v.phone, 30, 1)) || fail(400, 'phone'),
     receive_method: text(v.receive_method, 40, 1), receive_account: text(v.receive_account, 100), created_at: new Date().toISOString() };
   const was = await db.prepare('SELECT phone, send_amount FROM orders WHERE order_no = ?').bind(o.order_no).first();
   // The same order again after a lost answer is fine
   if (was) return was.phone === o.phone && was.send_amount === amount ? c.json({}) : fail(409, 'duplicate');
-  const slip = photo(v.slip), qr = v.qr ? photo(v.qr) : null;
+  const slips = photos(v, 1), qr = v.qr ? photo(v.qr) : null;
   if (!qr && !o.receive_account && !atm) fail(400, 'bad');
+  if (!qr && o.receive_account && !Check.account(o.receive_account, o.receive_method)) fail(400, 'account');
   await human(c, v.human);
-  o.slip_path = `${o.order_no}.${slip.ext}`; o.recv_qr_path = qr && `${o.order_no}-qr.${qr.ext}`;
+  const files = slips.map((p, i) => `${o.order_no}${i ? '-' + (i + 1) : ''}.${p.ext}`);
+  // Several names are kept as one text with commas
+  o.slip_path = files.join(); o.recv_qr_path = qr && `${o.order_no}-qr.${qr.ext}`;
   const cols = Object.keys(o);
   // A double tap makes one order: the check and the insert are one statement
   const made = await db.prepare(`INSERT INTO orders (${cols}) SELECT ${cols.map(() => '?')} WHERE NOT EXISTS
     (SELECT 1 FROM orders WHERE phone = ? AND direction = ? AND send_amount = ? AND receive_account = ? AND created_at > ?)`)
     .bind(...Object.values(o), o.phone, o.direction, amount, o.receive_account, new Date(Date.now() - 12e4).toISOString()).run();
   if (!made.meta.changes) fail(409, 'duplicate');
-  try { await db.batch([keep(c, 'slips', o.slip_path, slip), ...(qr ? [keep(c, 'slips', o.recv_qr_path, qr)] : [])]); }
+  try { await db.batch([...slips.map((p, i) => keep(c, 'slips', files[i], p)), ...(qr ? [keep(c, 'slips', o.recv_qr_path, qr)] : [])]); }
   catch (e) { await db.prepare('DELETE FROM orders WHERE id = ?').bind(o.id).run(); throw e; }
   c.executionCtx.waitUntil(hub(c).push({ type: 'admin', now: { id: o.id, order_no: o.order_no, direction: o.direction, send_amount: amount, receive_amount: get } }));
   return c.json({});
@@ -129,11 +133,12 @@ app.post('/api/admin/orders/:id/:what{done|rejected}', async (c) => {
   const atm = what === 'done' && o?.direction === 'MMK_THB' && o.receive_method === 'ATM';
   if (!o || o.status !== 'pending' && !(atm && o.status === 'done')) fail(409, 'settled');
   const pay = atm ? JSON.stringify({ bank: text(v.atm?.bank ?? '', 40), phone: text(v.atm?.phone, 20, 9), code: text(v.atm?.code, 12, 4) }) : null;
-  let path = o.payout_slip_path;
-  if (what === 'done' && !(atm && !v.slip)) { const p = photo(v.slip); path = `${o.order_no}-${rnd()}.${p.ext}`; await keep(c, 'payouts', path, p).run(); }
+  const slips = what === 'done' ? photos(v, atm ? 0 : 1) : [], files = slips.map((p) => `${o.order_no}-${rnd()}.${p.ext}`), path = files.join() || o.payout_slip_path;
+  const drop = (names) => db.prepare("DELETE FROM files WHERE kind = 'payouts' AND name IN (SELECT value FROM json_each(?))").bind(JSON.stringify(names)).run();
+  if (files.length) await db.batch(slips.map((p, i) => keep(c, 'payouts', files[i], p)));
   const r = await db.prepare("UPDATE orders SET status = ?, note = ?, payout_slip_path = ?, atm = ?, done_at = ? WHERE id = ? AND status = ?").bind(what, note, path, pay, new Date().toISOString(), id, o.status).run();
-  if (!r.meta.changes) fail(409, 'settled');
-  if (o.payout_slip_path && o.payout_slip_path !== path) await db.prepare("DELETE FROM files WHERE kind = 'payouts' AND name = ?").bind(o.payout_slip_path).run();
+  if (!r.meta.changes) { await drop(files); fail(409, 'settled'); }
+  if (o.payout_slip_path && o.payout_slip_path !== path) await drop(o.payout_slip_path.split(','));
   c.executionCtx.waitUntil(hub(c).push({ type: 'user', now: { order_no: o.order_no, direction: o.direction, send_amount: o.send_amount, receive_amount: o.receive_amount, status: what } }));
   return c.json({});
 });

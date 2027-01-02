@@ -48,3 +48,8 @@ export function photo(s) {
   const ext = h.startsWith('\xff\xd8\xff') ? 'jpg' : h.startsWith('\x89PNG') ? 'png' : h.startsWith('RIFF') && h.slice(8, 12) === 'WEBP' ? 'webp' : fail(400, 'photo');
   return { ext, type: ext === 'jpg' ? 'image/jpeg' : 'image/' + ext, data: s };
 }
+/** The slips of one payment: a bank's limit can split it over several transfers. Older pages send one as `slip`. */
+export function photos(v, min) {
+  const a = Array.isArray(v.slips) ? v.slips : v.slip ? [v.slip] : [];
+  return a.length >= min && a.length <= 10 ? a.map(photo) : fail(400, 'photo');
+}

@@ -28,12 +28,15 @@ export async function pushKeys(db) {
 const HOUR = 36e5, KEEP_DAYS = 7;
 /** Photos of orders settled more than 7 days ago. The order itself stays; waiting orders and the payment QRs are never touched. */
 export async function clean(db) {
-  const old = 'done_at < ?1 AND (slip_path IS NOT NULL OR recv_qr_path IS NOT NULL OR payout_slip_path IS NOT NULL)', at = new Date(Date.now() - KEEP_DAYS * 24 * HOUR).toISOString();
-  const drop = (kind, col) => db.prepare(`DELETE FROM files WHERE kind = '${kind}' AND name IN (SELECT ${col} FROM orders WHERE ${old})`).bind(at);
+  const { results: old } = await db.prepare(`SELECT id, slip_path, recv_qr_path, payout_slip_path FROM orders WHERE done_at < ?
+    AND (slip_path IS NOT NULL OR recv_qr_path IS NOT NULL OR payout_slip_path IS NOT NULL) LIMIT 500`).bind(new Date(Date.now() - KEEP_DAYS * 24 * HOUR).toISOString()).all();
+  if (!old.length) return;
+  const all = (...cols) => JSON.stringify(old.flatMap((o) => cols.flatMap((k) => (o[k] ? o[k].split(',') : []))));
+  const drop = (kind, list) => db.prepare('DELETE FROM files WHERE kind = ? AND name IN (SELECT value FROM json_each(?))').bind(kind, list);
   // One transaction: a photo and the order's note of it go together
-  const r = await db.batch([drop('slips', 'slip_path'), drop('slips', 'recv_qr_path'), drop('payouts', 'payout_slip_path'),
-    db.prepare(`UPDATE orders SET slip_path = NULL, recv_qr_path = NULL, payout_slip_path = NULL WHERE ${old}`).bind(at)]);
-  if (r[3].meta.changes) console.info('cleaned', r[3].meta.changes);
+  await db.batch([drop('slips', all('slip_path', 'recv_qr_path')), drop('payouts', all('payout_slip_path')),
+    db.prepare('UPDATE orders SET slip_path = NULL, recv_qr_path = NULL, payout_slip_path = NULL WHERE id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(old.map((o) => o.id)))]);
+  console.info('cleaned', old.length);
 }
 
 export class Hub extends DurableObject {
