@@ -80,7 +80,7 @@ public class MainActivity extends LauncherActivity {
     @Override
     protected Uri getLaunchingUrl() {
         Uri u = super.getLaunchingUrl();
-        return LineService.linked(this) ? u : u.buildUpon().fragment("app=" + LineService.key(this)).build();
+        return LineService.linked(this) ? u : u.buildUpon().encodedFragment("app=" + LineService.key(this)).build();
     }
 
     @Override
