@@ -86,7 +86,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 1px 
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v21</small></span></div>
+ <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v22</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -394,7 +394,10 @@ const VAPID_PUBLIC='BMN8Zck4YuMTM2Ds2ObKgmW2MRd4PdYqaYXy6IfOq7UrDACxpcIDQFrj2Omb
 const pushReady=()=>!/^__/.test(VAPID_PUBLIC)&&'PushManager' in window;
 const b64u=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const sameKey=(a,b)=>{a=new Uint8Array(a);return a.length===b.length&&a.every((x,i)=>x===b[i])};
-async function pushSubscribe(){
+/* index နဲ့ admin က browser တစ်ခုမှာ push စာရင်း တစ်ခုတည်းကို မျှသုံးတယ်၊ ပြိုင်တူ မပြင်မိအောင် တန်းစီတယ် */
+const locked=f=>navigator.locks?navigator.locks.request('push',f):f();
+const pushSubscribe=()=>locked(subscribeNow);
+async function subscribeNow(){
  await swReg();const r=await navigator.serviceWorker.ready,key=b64u(VAPID_PUBLIC);
  let sub=await r.pushManager.getSubscription();
  if(sub&&sub.options&&sub.options.applicationServerKey&&!sameKey(sub.options.applicationServerKey,key)){await sub.unsubscribe();sub=null}
@@ -408,7 +411,7 @@ async function pushOn(){
   try{localStorage.setItem(PF,'1')}catch(e){}return true}catch(e){console.warn('push',e&&e.message||e);return false}}
 async function pushOff(){
  try{const r=await navigator.serviceWorker.ready,sub=await r.pushManager.getSubscription();
-  if(sub){await db.from('push_subs').delete().eq('endpoint',sub.endpoint).eq('role','admin');await sub.unsubscribe()}}catch(e){}
+  if(sub){await db.from('push_subs').delete().eq('endpoint',sub.endpoint).eq('role','admin');if(localStorage.getItem('ralert')!=='1'&&localStorage.getItem('unotif')!=='1')await sub.unsubscribe()}}catch(e){}
  try{localStorage.setItem(PF,'0')}catch(e){}}
 const nOn=()=>{try{return nSupported()&&localStorage.getItem(NK)==='1'&&Notification.permission==='granted'}catch(e){return false}};
 const nSupported=()=>'Notification' in window&&'serviceWorker' in navigator;
@@ -417,7 +420,11 @@ async function notify(title,body,tag){
  if(!nOn())return;
  try{if(await swReg()){const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,tag,renotify:true,vibrate:[200,100,200],data:{url:location.href}});return}}catch(e){}
  try{new Notification(title,{body,tag})}catch(e){}}
-async function renew(){try{if(nOn()&&pushOnFlag()&&localStorage.getItem('avk')!==VAPID_PUBLIC&&await pushOn())localStorage.setItem('avk',VAPID_PUBLIC)}catch(e){}}
+async function renew(){try{
+ if(!nOn()||!pushOnFlag()||$('app').classList.contains('hide'))return;
+ const e=(await pushSubscribe()).endpoint,was=JSON.parse(localStorage.getItem('apk')||'{}');
+ if(was.e===e&&Date.now()-was.t<864e5)return;
+ if(await pushOn())localStorage.setItem('apk',JSON.stringify({e,t:Date.now()}))}catch(e){}}
 function bellUi(){const on=nOn();$('bell').classList.toggle('on',on);$('bell').setAttribute('aria-pressed',on)}
 function beep(){if(!nOn())return;try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);o.start();o.stop(c.currentTime+.4)}catch(e){}}
 async function toggleBell(){
@@ -440,7 +447,7 @@ async function pollNew(){
  if(!document.hidden)toast('info',`${t('newOrderT')}: ${fresh[0].order_no}`);
  refresh()}
 $('bell').onclick=toggleBell;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollNew()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pollNew();renew()}});
 $('lb').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};
 $('lo').onclick=doLogout;
 $('rf').onclick=refresh;$('sv').onclick=saveRates;

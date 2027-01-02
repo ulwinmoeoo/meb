@@ -146,7 +146,7 @@ h2{font-size:1rem;margin:20px 4px 8px}h2:first-child{margin-top:0}
  <div class="find"><label class="fld"><input id="ono" placeholder=" " autocomplete="off"><span data-t="ordNo"></span></label><button class="btn" id="chk" type="button" data-t="checkbtn"></button></div>
  <div id="mineb" hidden><h2 data-t="mine"></h2><div class="mine" id="mine"></div></div>
  <div id="status" aria-live="polite"></div>
- <p class="ver">v22</p>
+ <p class="ver">v23</p>
 </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -226,7 +226,7 @@ function setRates(data){const was=R;R=data;
 async function load(){const {data}=await db.from('rates').select('*').eq('id',1).single();if(data)setRates(data)}
 /* Admin က Rate ပြင်တာနဲ့ ဖွင့်ထားတဲ့ page မှာ ချက်ချင်းပြောင်းတယ်။ လိုင်းပြတ်သွားရင် ပြန်ချိတ်မိတဲ့အခါနဲ့ page ကို ပြန်ဖွင့်တဲ့အခါ ထပ်ယူတယ် */
 function live(){db.channel('rates').on('postgres_changes',{event:'UPDATE',schema:'public',table:'rates'},()=>load()).subscribe(s=>{if(s==='SUBSCRIBED')load()});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});addEventListener('online',load)}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();renew()}});addEventListener('online',load)}
 async function compress(f,o={}){
  const m0=o.m||2000,q0=o.q||.8,tg=o.t||250*1024;let bm;
  try{bm=await createImageBitmap(f)}catch(e){
@@ -316,7 +316,10 @@ const VAPID_PUBLIC='BMN8Zck4YuMTM2Ds2ObKgmW2MRd4PdYqaYXy6IfOq7UrDACxpcIDQFrj2Omb
 const pushReady=()=>!/^__/.test(VAPID_PUBLIC)&&'PushManager' in window;
 const b64u=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const sameKey=(a,b)=>{a=new Uint8Array(a);return a.length===b.length&&a.every((x,i)=>x===b[i])};
-async function pushSubscribe(){
+/* index နဲ့ admin က browser တစ်ခုမှာ push စာရင်း တစ်ခုတည်းကို မျှသုံးတယ်၊ ပြိုင်တူ မပြင်မိအောင် တန်းစီတယ် */
+const locked=f=>navigator.locks?navigator.locks.request('push',f):f();
+const pushSubscribe=()=>locked(subscribeNow);
+async function subscribeNow(){
  await swReg();const r=await navigator.serviceWorker.ready,key=b64u(VAPID_PUBLIC);
  let sub=await r.pushManager.getSubscription();
  if(sub&&sub.options&&sub.options.applicationServerKey&&!sameKey(sub.options.applicationServerKey,key)){await sub.unsubscribe();sub=null}
@@ -327,7 +330,7 @@ async function pushWatched(){
   for(const no of list){const {error}=await db.from('push_subs').insert({role:'user',order_no:no,lang:L,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
    if(error&&error.code!=='23505')console.warn('push',error.message)}
   return true}catch(e){console.warn('push',e&&e.message||e);return false}}
-async function pushStop(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}}
+async function pushStop(){try{await locked(async()=>{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s)await s.unsubscribe()});await renew()}catch(e){}}
 const nOn=()=>{try{return nSupported()&&localStorage.getItem(NK)==='1'&&Notification.permission==='granted'}catch(e){return false}};
 const nSupported=()=>'Notification' in window&&'serviceWorker' in navigator;
 async function swReg(){try{return await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js')}catch(e){return null}}
@@ -353,10 +356,13 @@ async function rateToggle(){
  if(p!=='granted')return S.fire({icon:'warning',text:t.nBlocked});
  try{await swReg();await rateSave();try{localStorage.setItem(RK,'1')}catch(e){}rateUi();toast('success',t.rOnMsg)}
  catch(e){S.fire({icon:'error',text:t.rNA})}}
-/* Push သော့ ပြောင်းသွားရင် အရင်က ဖွင့်ထားသူတွေကို အလိုအလျောက် ပြန်စာရင်းသွင်းတယ် */
+/* စာရင်းက ပျက်သွား၊ ပြောင်းသွားရင် page ဖွင့်တိုင်း အလိုအလျောက် ပြန်သွင်းတယ် */
 async function renew(){try{
- if(!pushReady()||!nSupported()||Notification.permission!=='granted'||localStorage.getItem('vk')===VAPID_PUBLIC)return;
- if(rateFlag())await rateSave();if(nOn()&&getW().length&&!await pushWatched())return;localStorage.setItem('vk',VAPID_PUBLIC)}catch(e){console.warn('push',e&&e.message||e)}}
+ if(!pushReady()||!nSupported()||Notification.permission!=='granted'||!(rateFlag()||nOn()&&getW().length))return;
+ const e=(await pushSubscribe()).endpoint,was=JSON.parse(localStorage.getItem('pk')||'{}');
+ if(was.e===e&&Date.now()-was.t<864e5)return;
+ if(rateFlag())await rateSave();if(nOn()&&getW().length&&!await pushWatched())return;
+ localStorage.setItem('pk',JSON.stringify({e,t:Date.now()}))}catch(e){console.warn('push',e&&e.message||e)}}
 function bellUi(){const on=nOn();$('bell').classList.toggle('on',on);$('bell').setAttribute('aria-pressed',on)}
 async function enableNotif(){
  const t=T[L];if(!nSupported())return S.fire({icon:'info',text:t.nUns});
