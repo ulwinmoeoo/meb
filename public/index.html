@@ -157,7 +157,7 @@ h2{font-size:1rem;margin:20px 4px 8px}h2:first-child{margin-top:0}
  <div class="find"><label class="fld"><input id="ono" placeholder=" " autocomplete="off"><span data-t="ordNo"></span></label><button class="btn" id="chk" type="button" data-t="checkbtn"></button></div>
  <div id="mineb" hidden><h2 data-t="mine"></h2><div class="mine" id="mine"></div></div>
  <div id="status" aria-live="polite"></div>
- <p class="ver">v33</p>
+ <p class="ver">v34</p>
 </section>
 </div>
 <script src="api.js"></script>
@@ -256,7 +256,7 @@ function live(){const w=WS=new WebSocket(location.origin.replace(/^http/,'ws')+'
 function watchRates(){live();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();renew()}});addEventListener('online',load)}
 async function compress(f,o={}){
- const m0=o.m||2000,q0=o.q||.8,tg=o.t||250*1024;let bm;
+ const m0=o.m||1600,q0=o.q||.8,tg=o.t||120*1024;let bm;
  try{bm=await createImageBitmap(f)}catch(e){
   try{bm=await new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>no(0);i.src=u})}catch(e2){throw new Error('badimg')}}
  const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight;let best=null;
