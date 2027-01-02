@@ -86,7 +86,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 1px 
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v20</small></span></div>
+ <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v21</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -244,7 +244,7 @@ async function enroll(f){
  const html=`<p class="sw">${t('tfaScan')}</p><img id="qr" width="190" height="190" alt="QR"><p class="sw">${t('tfaKey')}<br><code>${esc(data.totp.secret)}</code></p>`;
  return ask(data.id,html,t('tfaSetup'),()=>{$('qr').src=data.totp.qr_code});
 }
-function start(){$('login').classList.add('hide');$('app').classList.remove('hide');bump();bellUi();loadRates();refresh();known=null;pollNew();clearInterval(pollT);pollT=setInterval(pollNew,POLL_MS)}
+function start(){$('login').classList.add('hide');$('app').classList.remove('hide');bump();bellUi();renew();loadRates();refresh();known=null;pollNew();clearInterval(pollT);pollT=setInterval(pollNew,POLL_MS)}
 async function refresh(){await Promise.all([loadOrders(),loadSummary(),loadCounts()])}
 async function loadCounts(){
  const st=['pending','done','rejected'];
@@ -390,7 +390,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&!$('app').classList.contains('hide'))location.replace(location.pathname)});
 /* ---------- browser notifications (Order အသစ်ဝင်ရင်) ---------- */
 const NK='anotif',PF='apush',POLL_MS=window.__POLL_MS||15000;let known=null,pollT=null;
-const VAPID_PUBLIC='BHctnZc0axDmW-Vc0E3RCFSL3mbrsxWT58PXrznkCcHOo5cZ-CPDsj5wjkzeksgmyqw8S0ovb7cyHSAXG_COE4s';
+const VAPID_PUBLIC='BMN8Zck4YuMTM2Ds2ObKgmW2MRd4PdYqaYXy6IfOq7UrDACxpcIDQFrj2Omby9_XAVyUdfnNcwwDcx6MqysG4EY';
 const pushReady=()=>!/^__/.test(VAPID_PUBLIC)&&'PushManager' in window;
 const b64u=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const sameKey=(a,b)=>{a=new Uint8Array(a);return a.length===b.length&&a.every((x,i)=>x===b[i])};
@@ -417,6 +417,7 @@ async function notify(title,body,tag){
  if(!nOn())return;
  try{if(await swReg()){const r=await navigator.serviceWorker.ready;await r.showNotification(title,{body,tag,renotify:true,vibrate:[200,100,200],data:{url:location.href}});return}}catch(e){}
  try{new Notification(title,{body,tag})}catch(e){}}
+async function renew(){try{if(nOn()&&pushOnFlag()&&localStorage.getItem('avk')!==VAPID_PUBLIC&&await pushOn())localStorage.setItem('avk',VAPID_PUBLIC)}catch(e){}}
 function bellUi(){const on=nOn();$('bell').classList.toggle('on',on);$('bell').setAttribute('aria-pressed',on)}
 function beep(){if(!nOn())return;try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);o.start();o.stop(c.currentTime+.4)}catch(e){}}
 async function toggleBell(){
