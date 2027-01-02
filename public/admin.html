@@ -100,7 +100,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v33</small></span></div>
+ <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v34</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -242,7 +242,7 @@ async function second(r){
 function qrPic(s){const q=qrEncode(s),n=q.length+8;let d='';q.forEach((r,y)=>r.forEach((on,x)=>{if(on)d+=`M${x+4} ${y+4}h1v1h-1z`}));
  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path d="${d}"/></svg>`)}
 /* Android app (android/) က ဖွင့်တဲ့အခါ #app= နဲ့ သူ့ key ပါလာတယ်။ ခွင့်ပြုလိုက်ရင် app က order အသစ်ကို server ကနေ တိုက်ရိုက် သိတယ် */
-function appKey(){const m=/^#app=([\w-]{43})$/.exec(location.hash);if(m){sessionStorage.setItem('appkey',m[1]);history.replaceState(null,'',location.pathname)}return sessionStorage.getItem('appkey')}
+function appKey(){const m=/^#app(?:=|%3D)([\w-]{43})$/.exec(location.hash);if(m){sessionStorage.setItem('appkey',m[1]);history.replaceState(null,'',location.pathname)}return sessionStorage.getItem('appkey')}
 let linking=false;
 async function link(){const key=appKey();if(!key||linking||$('app').classList.contains('hide'))return;linking=true;
  try{const a=await S.fire({icon:'question',title:t('linkT'),text:t('linkB'),confirmButtonText:t('linkOk'),showCancelButton:true,cancelButtonText:t('cancel')});
@@ -254,7 +254,7 @@ async function gate(){
  try{if((await api('auth/me')).in)return start()}catch(e){}
  Human.show('hu',L)
 }
-function start(){$('login').classList.add('hide');$('app').classList.remove('hide');bump();bellUi();renew();loadRates();refresh();known=null;pollNew();clearInterval(pollT);pollT=setInterval(pollNew,POLL_MS);link()}
+function start(){$('login').classList.add('hide');$('app').classList.remove('hide');bump();bellUi();renew();loadRates();refresh();known=null;pollNew();clearInterval(pollT);pollT=setInterval(pollNew,POLL_MS);if(nOn())loadVoice();link()}
 /* ဝင်ထားတာ သက်တမ်းကုန်ရင် login ကို ပြန်ပို့တယ် */
 async function adm(path,body){try{return await api('admin/'+path,body)}catch(e){if(e.status===401)location.replace(location.pathname);throw e}}
 async function refresh(){await Promise.all([loadOrders(),loadSummary(),loadCounts()])}
@@ -454,6 +454,7 @@ let voice=null,asked=false,playing=null;
 const loadVoice=()=>{if(asked||!audio())return;asked=true;fetch('order.mp3?2').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>AC.decodeAudioData(b)).then(b=>voice=b).catch(()=>asked=false)};
 function chime(){const c=audio();if(!c)return;
  if(voice){playing=c.createBufferSource();playing.buffer=voice;playing.connect(c.destination);playing.start();return}
+ loadVoice();
  [0,.18,.36,.54,.9,1.08,1.26,1.44].forEach((at,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+at;o.type='square';o.frequency.value=i%2?1319:988;o.connect(g);g.connect(c.destination);
   g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.8,s+.015);g.gain.setValueAtTime(.8,s+.13);g.gain.exponentialRampToValueAtTime(.0001,s+.17);o.start(s);o.stop(s+.18)})}
 function quiet(){clearInterval(ringT);ringT=null;try{playing?.stop()}catch(e){}playing=null}
