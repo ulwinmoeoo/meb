@@ -90,6 +90,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 1px 
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
+  <div class="card" id="mv"><p style="margin:0 0 12px">ဒီ site ကို Cloudflare ပေါ် ပြောင်းထားပါတယ်။ အောက်ကခလုတ်ကို နှိပ်ပြီး site အသစ်မှာ password အသစ် သတ်မှတ်ပါ။</p><button class="btn full" id="mvb" type="button">Site အသစ်ကို ပြောင်းမယ်</button></div>
   <section id="po">
    <div class="row"><div class="chips" id="flt">
     <button data-f="pending" class="on"><span data-i="pending"></span><i class="cnt hot" id="n_pending">0</i></button>
@@ -447,6 +448,8 @@ async function pollNew(){
  if(!document.hidden)toast('info',`${t('newOrderT')}: ${fresh[0].order_no}`);
  refresh()}
 $('bell').onclick=toggleBell;
+/* Cloudflare ပေါ်က site အသစ်မှာ ပိုင်ရှင်အကောင့် ဖွင့်ဖို့ ဒီက ဝင်ထားတာကို သက်သေပြတယ် */
+$('mvb').onclick=async()=>{const {data}=await db.auth.refreshSession();const s=data.session||(await db.auth.getSession()).data.session;if(s)location.href='https://meb.tonybkk.workers.dev/admin.html#claim='+s.access_token};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pollNew();renew()}});
 $('lb').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};
 $('lo').onclick=doLogout;
