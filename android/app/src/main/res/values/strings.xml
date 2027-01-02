@@ -2,5 +2,14 @@
 <resources>
     <string name="app_name">THB Admin</string>
     <string name="channel">Order အသစ်</string>
+    <string name="order">Order အသစ် ဝင်နေပါတယ်</string>
+    <string name="order_open">ဖွင့်ကြည့်ဖို့ နှိပ်ပါ</string>
+    <string name="line">Order စောင့်နေခြင်း</string>
+    <string name="line_up">Order အသစ်ကို စောင့်နေပါတယ်</string>
+    <string name="line_down">Internet ပြန်ချိတ်နေပါတယ်</string>
+    <string name="line_new">App ကို ဖွင့်ပြီး order အသံ ဖွင့်ပါ</string>
+    <string name="launch_title">App ပိတ်ထားလည်း အသံထွက်ဖို့</string>
+    <string name="launch_text">နောက်စာမျက်နှာမှာ THB Admin ကို ရှာပြီး ဘေးက ခလုတ်ကို ပိတ်ပါ။ ပေါ်လာတဲ့ Auto-launch, Secondary launch, Run in background ကို အကုန်ဖွင့်ပြီး ပြန်ထွက်ပါ။</string>
+    <string name="launch_open">သွားမယ်</string>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://meb.burmanext.asia\"}}]</string>
 </resources>

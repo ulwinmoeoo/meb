@@ -5,6 +5,7 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.media.AudioAttributes;
 import android.net.Uri;
+import android.os.SystemClock;
 
 /** The loud channel for new orders. A channel's sound is fixed once made: a new sound needs a new ID. */
 final class Orders {
@@ -24,6 +25,18 @@ final class Orders {
         NotificationManager m = c.getSystemService(NotificationManager.class);
         m.deleteNotificationChannel("orders_1");
         m.createNotificationChannel(ch);
+    }
+
+    private static String last = "";
+    private static long at;
+
+    /** True when this order has just sounded: Chrome's notification and our own line can both bring it. */
+    static synchronized boolean justRang(String order) {
+        long now = SystemClock.elapsedRealtime();
+        if (order.equals(last) && now - at < 15_000) return true;
+        last = order;
+        at = now;
+        return false;
     }
 
     private Orders() {}

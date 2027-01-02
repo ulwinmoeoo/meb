@@ -13,6 +13,7 @@ public class OrderService extends DelegationService {
     @Override
     public boolean onNotifyNotificationWithChannel(@NonNull String tag, int id, @NonNull Notification n, @NonNull String channel) {
         if (!tag.contains(Orders.TAG)) return super.onNotifyNotificationWithChannel(tag, id, n, channel);
+        if (Orders.justRang(tag.substring(tag.indexOf(Orders.TAG) + Orders.TAG.length()))) return true;
         Orders.channel(this);
         NotificationManager m = getSystemService(NotificationManager.class);
         NotificationChannel ch = m.getNotificationChannel(Orders.ID);

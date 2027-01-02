@@ -51,9 +51,9 @@ export class Hub extends DurableObject {
     // Starts the hourly cleaning the first time, and again if it ever stopped
     ctx.blockConcurrencyWhile(async () => { if (await ctx.storage.getAlarm() === null) await ctx.storage.setAlarm(Date.now() + 1000); });
   }
-  fetch() {
+  fetch(req) {
     const [theirs, ours] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(ours);
+    this.ctx.acceptWebSocket(ours, [req.headers.get('x-line') === 'app' ? 'app' : 'page']);
     return new Response(null, { status: 101, webSocket: theirs });
   }
   webSocketClose(ws) { try { ws.close(); } catch { /* already closed */ } }
@@ -63,7 +63,8 @@ export class Hub extends DurableObject {
     if (job.type === 'admin') this.ctx.storage.sql.exec('INSERT OR IGNORE INTO rings (id, now, at) VALUES (?, ?, ?)', job.now.id, JSON.stringify(job.now), Date.now() + AGAIN);
     await this.ctx.storage.setAlarm(Date.now());
   }
-  rates() { for (const ws of this.ctx.getWebSockets()) try { ws.send('rates'); } catch { /* gone */ } }
+  tell(who, what) { const all = this.ctx.getWebSockets(who); for (const ws of all) try { ws.send(what); } catch { /* gone */ } return all.length; }
+  rates() { this.tell('page', 'rates'); }
   async alarm() {
     const due = await this.ctx.storage.get('clean') ?? 0;
     if (due <= Date.now()) {
@@ -96,6 +97,7 @@ export class Hub extends DurableObject {
     const sql = this.ctx.storage.sql, [row] = sql.exec('SELECT * FROM jobs ORDER BY id LIMIT 1').toArray();
     if (!row) return;
     const job = JSON.parse(row.job), db = this.env.DB;
+    if (job.type === 'admin' && !row.after) console.info('rang', this.tell('app', `order ${job.now.id}`));
     const { results } = await db.prepare('SELECT * FROM push_subs WHERE role = ? AND order_no = ? AND id > ? ORDER BY id LIMIT 40')
       .bind(job.type, job.type === 'user' ? job.now.order_no : '', row.after).all();
     // Moved on before sending: a failure can drop a message, never repeat one.
