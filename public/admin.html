@@ -100,7 +100,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v32</small></span></div>
+ <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v33</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -177,6 +177,7 @@ code6:['ဂဏန်း ၆ လုံး ထည့်ပါ','Enter 6 digits','�
 saved:['သိမ်းပြီးပါပြီ','Saved','บันทึกแล้ว','已保存'],failed:['မအောင်မြင်ပါ','Failed','ไม่สำเร็จ','失败'],noPerm:['ပြင်ခွင့်မရှိပါ (0 rows)','No permission (0 rows)','ไม่มีสิทธิ์แก้ไข (0 rows)','无修改权限（0 行）'],
 atmT:['ATM ကုဒ် ပေးမယ်','Send the ATM code','ส่งรหัส ATM','发送 ATM 取款码'],atmB:['ဘယ်ဘဏ်ရဲ့ ATM','Which bank’s ATM','ตู้ ATM ธนาคารใด','哪家银行的 ATM'],atmP:['Admin ရဲ့ ဖုန်းနံပါတ်','Admin’s phone number','เบอร์โทรของแอดมิน','管理员手机号'],atmC:['ငွေထုတ်ကုဒ်','Withdrawal code','รหัสถอนเงิน','取款码'],atmNeed:['ဖုန်းနံပါတ်နဲ့ ကုဒ်ကို ဂဏန်းနဲ့ ထည့်ပါ','Enter the phone number and the code in digits','กรอกเบอร์โทรและรหัสเป็นตัวเลข','请用数字填写手机号和取款码'],atmOk:['Customer ဆီ ပို့မယ်','Send to the customer','ส่งให้ลูกค้า','发送给客户'],atmNew:['ကုဒ်အသစ် ပေးမယ်','Send a new code','ส่งรหัสใหม่','发送新取款码'],atmS:['Slip ဓာတ်ပုံ (မထည့်လည်းရ)','Slip photo (optional)','รูปสลิป (ไม่บังคับ)','凭证图片（可不填）'],cTitle:['ငွေပြန်လွှဲ slip ပို့မယ်','Send payout slip','ส่งสลิปการโอนคืน','发送转账凭证'],cBody:['လွှဲပြီးကြောင်း slip တင်ပါ','upload the slip after paying out','โอนแล้วอัปโหลดสลิป','转账后请上传凭证'],
 cNote:['Note (customer ကို ပြမယ်၊ မဖြည့်လည်းရ)','Note (shown to customer, optional)','หมายเหตุ (แสดงให้ลูกค้า ไม่บังคับ)','备注（客户可见，可不填）'],cOk:['ပြီးစီးကြောင်း အတည်ပြု','Confirm completed','ยืนยันเสร็จสิ้น','确认完成'],
+linkT:['ဒီဖုန်းမှာ order အသံ ဖွင့်မလား','Turn on order sound on this phone?','เปิดเสียงแจ้งออเดอร์ในเครื่องนี้ไหม','在本手机开启订单提示音？'],linkB:['THB Admin app ကို ပိတ်ထားလည်း order အသစ်ဝင်ရင် အသံမြည်ပါမယ်။ ကိုယ်တိုင်သုံးတဲ့ဖုန်းမှ ဖွင့်ပါ။','The THB Admin app will sound for new orders even when it is closed. Only turn it on for your own phone.','แอป THB Admin จะส่งเสียงเมื่อมีออเดอร์ใหม่แม้ปิดแอปอยู่ เปิดเฉพาะเครื่องของคุณเอง','即使关闭 THB Admin 应用，有新订单时也会响铃。请仅在自己的手机上开启。'],linkOk:['ဖွင့်မည်','Turn on','เปิด','开启'],linkDone:['အသံ ဖွင့်ပြီးပါပြီ','Order sound is on','เปิดเสียงแล้ว','提示音已开启'],
 cancel:['မလုပ်တော့ပါ','Cancel','ยกเลิก','取消'],cNeed:['ငွေပြန်လွှဲ slip ဓာတ်ပုံ ရွေးပါ','Choose the payout slip photo','เลือกรูปสลิปการโอนคืน','请选择转账凭证图片'],
 uploading:['တင်နေသည်...','Uploading...','กำลังอัปโหลด...','上传中...'],doneToast:['ပြီးစီးပါပြီ၊ customer မြင်ရပါပြီ','Done — the customer can see it','เสร็จสิ้น ลูกค้าเห็นได้แล้ว','已完成，客户可查看'],
 rTitle:['{n} ကို ပယ်ချမလား?','Reject {n}?','ปฏิเสธ {n} หรือไม่?','确定拒绝 {n}？'],rReason:['အကြောင်းရင်း (customer ကို ပြမယ်)','Reason (shown to customer)','เหตุผล (แสดงให้ลูกค้า)','原因（客户可见）'],rDone:['ပယ်ချပြီးပါပြီ','Rejected','ปฏิเสธแล้ว','已拒绝']};
@@ -240,11 +241,20 @@ async function second(r){
 }
 function qrPic(s){const q=qrEncode(s),n=q.length+8;let d='';q.forEach((r,y)=>r.forEach((on,x)=>{if(on)d+=`M${x+4} ${y+4}h1v1h-1z`}));
  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path d="${d}"/></svg>`)}
+/* Android app (android/) က ဖွင့်တဲ့အခါ #app= နဲ့ သူ့ key ပါလာတယ်။ ခွင့်ပြုလိုက်ရင် app က order အသစ်ကို server ကနေ တိုက်ရိုက် သိတယ် */
+function appKey(){const m=/^#app=([\w-]{43})$/.exec(location.hash);if(m){sessionStorage.setItem('appkey',m[1]);history.replaceState(null,'',location.pathname)}return sessionStorage.getItem('appkey')}
+let linking=false;
+async function link(){const key=appKey();if(!key||linking||$('app').classList.contains('hide'))return;linking=true;
+ try{const a=await S.fire({icon:'question',title:t('linkT'),text:t('linkB'),confirmButtonText:t('linkOk'),showCancelButton:true,cancelButtonText:t('cancel')});
+  sessionStorage.removeItem('appkey');
+  if(a.isConfirmed){await api('admin/app',{key});await S.fire({icon:'success',title:t('linkDone')})}}
+ catch(e){S.fire({icon:'error',title:t('failed'),text:why(e)})}finally{linking=false}}
+appKey();addEventListener('hashchange',link);
 async function gate(){
  try{if((await api('auth/me')).in)return start()}catch(e){}
  Human.show('hu',L)
 }
-function start(){$('login').classList.add('hide');$('app').classList.remove('hide');bump();bellUi();renew();loadRates();refresh();known=null;pollNew();clearInterval(pollT);pollT=setInterval(pollNew,POLL_MS)}
+function start(){$('login').classList.add('hide');$('app').classList.remove('hide');bump();bellUi();renew();loadRates();refresh();known=null;pollNew();clearInterval(pollT);pollT=setInterval(pollNew,POLL_MS);link()}
 /* ဝင်ထားတာ သက်တမ်းကုန်ရင် login ကို ပြန်ပို့တယ် */
 async function adm(path,body){try{return await api('admin/'+path,body)}catch(e){if(e.status===401)location.replace(location.pathname);throw e}}
 async function refresh(){await Promise.all([loadOrders(),loadSummary(),loadCounts()])}

@@ -11,8 +11,9 @@ android {
         applicationId 'asia.burmanext.meb.admin'
         minSdk 26
         targetSdk 36
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
+        buildConfigField 'String', 'SITE', '"https://meb.burmanext.asia"'
     }
     signingConfigs {
         if (key) release {
@@ -22,13 +23,19 @@ android {
             keyPassword System.getenv('MEB_KEYSTORE_PASS')
         }
     }
-    buildTypes { release { if (key) signingConfig signingConfigs.release } }
+    buildFeatures { buildConfig = true }
+    // -Psite=http://10.0.2.2:8799 points a debug build at a server on the computer
+    buildTypes {
+        release { if (key) signingConfig signingConfigs.release }
+        debug { if (project.hasProperty('site')) buildConfigField 'String', 'SITE', "\"${site}\"" }
+    }
     compileOptions { sourceCompatibility 17; targetCompatibility 17 }
     testOptions { unitTests { includeAndroidResources = true } }
 }
 
 dependencies {
     implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.16'
 }

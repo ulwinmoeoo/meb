@@ -43,7 +43,7 @@ app.onError((e, c) => {
 
 /* ---------- customers ---------- */
 app.get('/api/rates', async (c) => c.json(await rates(c)));
-app.get('/api/live', (c) => (c.req.header('upgrade') === 'websocket' ? hub(c).fetch(c.req.raw) : fail(426, 'bad')));
+app.get('/api/live', (c) => (c.req.header('upgrade') === 'websocket' ? hub(c).fetch('https://hub/live', { headers: { upgrade: 'websocket' } }) : fail(426, 'bad')));
 app.post('/api/orders', async (c) => {
   await take(c, 'order', 20, 10);
   const v = await input(c), db = c.env.DB, r = await rates(c);
@@ -91,6 +91,21 @@ async function file(c) {
   return f ? c.body(Buffer.from(f.data, 'base64'), 200, { 'content-type': f.type, 'x-content-type-options': 'nosniff', 'cache-control': 'private, max-age=31536000, immutable' }) : c.notFound();
 }
 
+/* ---------- the Admin app's own line ---------- */
+// The app (android/) makes a random key and the signed-in owner's page registers it. All the key gives is the word
+// that a new order came, never what is in it. Kept as hashes, for the 5 phones added last
+const APP_KEY = /^[\w-]{43}$/;
+const digest = async (s) => Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))).toString('base64url');
+const appKeys = async (c) => JSON.parse((await c.env.DB.prepare("SELECT v FROM meta WHERE k = 'app_keys'").first())?.v ?? '[]');
+app.get('/api/app', async (c) => {
+  if (c.req.header('upgrade') !== 'websocket') fail(426, 'bad');
+  await lid(c, 'LOOKUPS');
+  const key = (c.req.header('authorization') || '').replace(/^Bearer /, '');
+  if (!fits(APP_KEY, key) || !(await appKeys(c)).includes(await digest(key))) fail(401, 'signin');
+  const r = new Request(c.req.raw); r.headers.set('x-line', 'app');
+  return hub(c).fetch(r);
+});
+
 /* ---------- push ---------- */
 app.get('/api/push/key', async (c) => c.json({ key: (await pushKeys(c.env.DB)).public_key }));
 app.post('/api/push/on', async (c) => {
@@ -115,6 +130,13 @@ app.post('/api/push/off', async (c) => {
 /* ---------- owner ---------- */
 app.route('/api/auth', auth);
 app.use('/api/admin/*', ownerOnly);
+app.post('/api/admin/app', async (c) => {
+  const v = await input(c);
+  if (!fits(APP_KEY, v.key)) fail(400, 'bad');
+  const mine = await digest(v.key), list = (await appKeys(c)).filter((k) => k !== mine);
+  await c.env.DB.prepare("INSERT INTO meta (k, v) VALUES ('app_keys', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(JSON.stringify([...list, mine].slice(-5))).run();
+  return c.json({});
+});
 app.get('/api/admin/orders', async (c) => {
   const { status, from, to } = c.req.query(), when = [], v = [];
   if (status) { when.push('status = ?'); v.push(status); }
