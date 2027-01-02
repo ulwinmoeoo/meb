@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: wss://meb.burmanext.asia wss://meb.tonybkk.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Admin</title>
+<link rel="icon" href="admin-logo.svg" type="image/svg+xml">
 <link rel="manifest" href="admin-manifest.json">
 <link rel="apple-touch-icon" href="admin-icon-full.png">
 <meta name="apple-mobile-web-app-title" content="THB Admin">
@@ -22,7 +23,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
-.mark{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--ong);font:700 .85rem var(--f)}
+.mark{flex:none;display:block;width:36px;height:36px}
 .bar{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px 4px}
 .brand{display:flex;gap:10px;align-items:center;font-weight:700}.brand small{color:var(--mut);font-weight:400}
 main{max-width:1080px;margin:0 auto;padding:0 16px 110px}
@@ -40,8 +41,9 @@ input:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 1px 
 .btn.full{width:100%;margin-top:18px;min-height:54px}.btn.bad{background:none;border:1px solid var(--bad);color:var(--bad);font-weight:400}
 .ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);background:var(--s);color:var(--ink);padding:5px 16px;border-radius:99px;font:inherit;font-size:.92rem;cursor:pointer}
 .bar .ghost{border:0;background:none;color:var(--mut);padding:5px 9px}.bar .row{gap:0}.lgb svg{width:14px;height:14px}
+.af{display:grid;gap:10px;text-align:left}.af label{display:block;font-size:.88rem;color:var(--mut)}.af input{display:block;width:100%;margin-top:4px}
 .gate{position:relative;min-height:100dvh;display:grid;place-items:center;padding:16px}.gate>div:last-child{width:100%;max-width:380px}
-.gate .box{background:var(--s);border-radius:28px;padding:28px 24px}.gate .lgbox{position:absolute;top:12px;right:12px;z-index:30}.gate .mark{width:52px;height:52px;font-size:1.1rem}
+.gate .box{background:var(--s);border-radius:28px;padding:28px 24px}.gate .lgbox{position:absolute;top:12px;right:12px;z-index:30}.gate .mark{width:60px;height:60px}
 .lgbox{position:relative}
 .lgm{position:absolute;right:0;top:100%;background:var(--s);border-radius:16px;padding:6px;min-width:160px;z-index:30;box-shadow:0 16px 40px -12px rgba(5,40,36,.4)}
 .lgm button{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--ink);padding:8px 12px;border-radius:11px;font:inherit;text-align:left}.lgm button:hover{background:var(--bg)}
@@ -88,7 +90,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </head>
 <body>
 <div id="login" class="gate"><div class="lgbox"></div><div><div class="box">
- <span class="mark">฿K</span><h1>Admin</h1><p class="hint" data-i="lh"></p>
+ <img class="mark" src="admin-logo.svg" alt="" width="52" height="52"><h1>Admin</h1><p class="hint" data-i="lh"></p>
  <label>Email</label><input id="em" type="email" autocomplete="username">
  <label>Password</label><input id="pw" type="password" autocomplete="current-password">
  <button class="btn full" id="lb" data-i="loginBtn"></button>
@@ -96,7 +98,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><span class="mark">฿K</span><span>Admin <small>v24</small></span></div>
+ <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v25</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -168,7 +170,7 @@ cRate:['Rate','Rates','เรท','汇率'],cTHB:['ဘတ် လက်ခံမ�
 tfaKey:['Scan မရရင် ဒီ key ကို ကိုယ်တိုင်ထည့်ပါ',"Can't scan? Enter this key manually",'สแกนไม่ได้? กรอกคีย์นี้ด้วยตนเอง','无法扫描？请手动输入此密钥'],tfaFail:['2-step ဖွင့်မရပါ','Could not set up 2-step','ตั้งค่าไม่สำเร็จ','无法设置两步验证'],
 code6:['ဂဏန်း ၆ လုံး ထည့်ပါ','Enter 6 digits','กรอกตัวเลข 6 หลัก','请输入6位数字'],verify:['အတည်ပြု','Verify','ยืนยัน','验证'],
 saved:['သိမ်းပြီးပါပြီ','Saved','บันทึกแล้ว','已保存'],failed:['မအောင်မြင်ပါ','Failed','ไม่สำเร็จ','失败'],noPerm:['ပြင်ခွင့်မရှိပါ (0 rows)','No permission (0 rows)','ไม่มีสิทธิ์แก้ไข (0 rows)','无修改权限（0 行）'],
-cTitle:['ငွေပြန်လွှဲ slip ပို့မယ်','Send payout slip','ส่งสลิปการโอนคืน','发送转账凭证'],cBody:['လွှဲပြီးကြောင်း slip တင်ပါ','upload the slip after paying out','โอนแล้วอัปโหลดสลิป','转账后请上传凭证'],
+atmT:['ATM ကုဒ် ပေးမယ်','Send the ATM code','ส่งรหัส ATM','发送 ATM 取款码'],atmB:['ဘယ်ဘဏ်ရဲ့ ATM','Which bank’s ATM','ตู้ ATM ธนาคารใด','哪家银行的 ATM'],atmP:['Admin ရဲ့ ဖုန်းနံပါတ်','Admin’s phone number','เบอร์โทรของแอดมิน','管理员手机号'],atmC:['ငွေထုတ်ကုဒ်','Withdrawal code','รหัสถอนเงิน','取款码'],atmNeed:['ဖုန်းနံပါတ်နဲ့ ကုဒ်ကို ဂဏန်းနဲ့ ထည့်ပါ','Enter the phone number and the code in digits','กรอกเบอร์โทรและรหัสเป็นตัวเลข','请用数字填写手机号和取款码'],atmOk:['Customer ဆီ ပို့မယ်','Send to the customer','ส่งให้ลูกค้า','发送给客户'],atmNew:['ကုဒ်အသစ် ပေးမယ်','Send a new code','ส่งรหัสใหม่','发送新取款码'],atmS:['Slip ဓာတ်ပုံ (မထည့်လည်းရ)','Slip photo (optional)','รูปสลิป (ไม่บังคับ)','凭证图片（可不填）'],cTitle:['ငွေပြန်လွှဲ slip ပို့မယ်','Send payout slip','ส่งสลิปการโอนคืน','发送转账凭证'],cBody:['လွှဲပြီးကြောင်း slip တင်ပါ','upload the slip after paying out','โอนแล้วอัปโหลดสลิป','转账后请上传凭证'],
 cNote:['Note (customer ကို ပြမယ်၊ မဖြည့်လည်းရ)','Note (shown to customer, optional)','หมายเหตุ (แสดงให้ลูกค้า ไม่บังคับ)','备注（客户可见，可不填）'],cOk:['ပြီးစီးကြောင်း အတည်ပြု','Confirm completed','ยืนยันเสร็จสิ้น','确认完成'],
 cancel:['မလုပ်တော့ပါ','Cancel','ยกเลิก','取消'],cNeed:['ငွေပြန်လွှဲ slip ဓာတ်ပုံ ရွေးပါ','Choose the payout slip photo','เลือกรูปสลิปการโอนคืน','请选择转账凭证图片'],
 uploading:['တင်နေသည်...','Uploading...','กำลังอัปโหลด...','上传中...'],doneToast:['ပြီးစီးပါပြီ၊ customer မြင်ရပါပြီ','Done — the customer can see it','เสร็จสิ้น ลูกค้าเห็นได้แล้ว','已完成，客户可查看'],
@@ -326,20 +328,42 @@ async function loadOrders(){
   const el=document.createElement('details');el.className='oc';el.open=OPEN.has(o.id)||(o.status==='pending'&&!SHUT.has(o.id)&&data.length<4);el.ontoggle=()=>{(el.open?OPEN:SHUT).add(o.id);(el.open?SHUT:OPEN).delete(o.id)};
   const tm=new Date(o.created_at).toLocaleString(LG[L].loc,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   const pu=o.payout_slip_path?fileUrl('payouts',o.payout_slip_path):'';
+  const A=isAtm(o),at=atmOf(o);
   el.innerHTML=`<summary><div class="oh"><b>${esc(o.order_no)}</b><span class="badge ${o.status}">${t(o.status)}</span>${isDup(o)?`<span class="badge dupb">${t('dupB')}</span>`:''}<time>${tm}</time></div>
    <div class="flow"><span>${fmt(o.send_amount)} <i>${a}</i></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></em><span class="rx">${fmt(o.receive_amount)} <i>${b}</i></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div></summary><div class="in">
-   <div class="pill"><span><small>${esc(o.receive_method)}</small><b>${esc(o.receive_account)||'QR'}</b></span>${o.receive_account?`<button class="mini" data-a="cp">${t('copy')}</button>`:o.recv_qr_path?`<button class="mini" data-a="qr">${t('qrBtn')}</button>`:''}</div>
+   <div class="pill"><span><small>${esc(o.receive_method)}</small><b>${esc(o.receive_account)||(A?at?`${esc(at.phone)} · ${esc(at.code)}`:'–':'QR')}</b></span>${o.receive_account?`<button class="mini" data-a="cp">${t('copy')}</button>`:o.recv_qr_path?`<button class="mini" data-a="qr">${t('qrBtn')}</button>`:''}</div>
    <p class="meta"><b>${esc(o.name)}</b> <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></p>
    ${o.note?`<p class="meta">${t('note')}: ${esc(o.note)}</p>`:''}
    ${pu?`<div class="pt"><img src="${pu}" alt="payout slip" data-a="pv" loading="lazy" onerror="this.style.display='none'"></div>`:''}
    <div class="acts"><button class="ghost" data-a="slip">${t('custSlip')}</button>${o.recv_qr_path&&o.receive_account?`<button class="ghost" data-a="qr">${t('qrBtn')}</button>`:''}
-   ${o.status==='pending'?`<hr><button class="btn wide" data-a="ok">${t('complete')}</button><button class="btn bad" data-a="no">${t('rejectBtn')}</button>`:''}</div></div>`;
+   ${o.status==='pending'?`<hr><button class="btn wide" data-a="ok">${t(A?'atmT':'complete')}</button><button class="btn bad" data-a="no">${t('rejectBtn')}</button>`:A&&o.status==='done'?`<button class="ghost" data-a="ok">${t('atmNew')}</button>`:''}</div></div>`;
+  if(at)LASTATM=LASTATM||at;
   const on=(k,fn)=>{const e=el.querySelector(`[data-a=${k}]`);if(e)e.onclick=fn};
   on('cp',()=>copy(o.receive_account));on('slip',()=>viewImg('slips',o.slip_path,o.order_no+'-slip'));on('qr',()=>viewImg('slips',o.recv_qr_path,o.order_no+'-receiver-qr'));on('pv',()=>viewImg('payouts',o.payout_slip_path,o.order_no+'-payout'));
   on('ok',()=>complete(o));on('no',()=>reject(o));
   $('list').appendChild(el)}
 }
+/* ATM order: ကတ်မလိုဘဲ ထုတ်ဖို့ admin ရဲ့ ဖုန်းနံပါတ်နဲ့ ကုဒ်ကို customer ဆီ ပေးတယ်။ ဘဏ်နဲ့ ဖုန်းနံပါတ်ကို နောက်ဆုံးသုံးခဲ့တာ ဖြည့်ပေးထားတယ် */
+let LASTATM=null;
+const isAtm=o=>o.direction==='MMK_THB'&&o.receive_method==='ATM',atmOf=o=>{try{return o.atm?JSON.parse(o.atm):null}catch(e){return null}};
+async function giveAtm(o){
+ let was=LASTATM;try{was=was||JSON.parse(localStorage.getItem('atm')||'null')}catch(e){}
+ const {value:v}=await S.fire({title:t('atmT'),
+  html:`<p class="sw"><b>${fmt(Math.floor(o.receive_amount))} THB</b></p><div class="af"><label>${t('atmB')}<input id="ab" maxlength="40" placeholder="KBank" value="${esc(was?.bank||'')}"></label><label>${t('atmP')}<input id="ap" type="tel" maxlength="20" autocomplete="off" value="${esc(was?.phone||'')}"></label><label>${t('atmC')}<input id="ac" inputmode="numeric" maxlength="12" autocomplete="off"></label><label>${t('atmS')}<input id="as" type="file" accept="image/*"></label></div>`,
+  showCancelButton:true,confirmButtonText:t('atmOk'),cancelButtonText:t('cancel'),
+  preConfirm:()=>{const d=i=>$(i).value.replace(/[ -]/g,''),phone=d('ap'),code=d('ac');
+   if(!/^0\d{8,9}$/.test(phone)||!/^\d{4,12}$/.test(code)){Swal.showValidationMessage(t('atmNeed'));return false}
+   return {f:$('as').files[0],atm:{bank:$('ab').value.trim(),phone,code}}}});
+ if(!v)return;
+ S.fire({title:t('uploading'),allowOutsideClick:false,showConfirmButton:false,didOpen:()=>Swal.showLoading()});
+ try{
+  await adm(`orders/${o.id}/done`,{slip:v.f?await b64of(await compress(v.f)):null,note:o.note||'',atm:v.atm});
+  LASTATM=v.atm;try{localStorage.setItem('atm',JSON.stringify({bank:v.atm.bank,phone:v.atm.phone}))}catch(e){}
+  await refresh();toast('success',t('doneToast'));
+ }catch(e){S.fire({icon:'error',title:t('failed'),text:e.message==='badimg'?t('badimg'):why(e)})}
+}
 async function complete(o){
+ if(isAtm(o))return giveAtm(o);
  const cur=o.direction==='THB_MMK'?'MMK':'THB';
  const {value:v}=await S.fire({title:t('cTitle'),
   html:`<p class="sw">${esc(o.receive_method)} · <b>${esc(o.receive_account)||'QR'}</b><br><b>${fmt(o.receive_amount)} ${cur}</b> — ${t('cBody')}</p><input id="swf" type="file" accept="image/*" class="swal2-file"><textarea id="swn" class="swal2-textarea" placeholder="${esc(t('cNote'))}"></textarea>`,
