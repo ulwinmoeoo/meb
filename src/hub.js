@@ -12,10 +12,11 @@ const WORDS = {
   zh: { rate: '汇率已更新', give: '您付泰铢时', take: '您收泰铢时', done: '汇款已完成', rejected: '订单被拒绝', order: '新订单' },
 };
 const change = (a, b) => (Number(a) === Number(b) ? fmt(b) : `${fmt(a)} → ${fmt(b)}`);
+// The Admin app (android/) knows a new order by its `order:` tag and shows it on its loud channel
 function message({ type, now: n, old: o }, w) {
   if (type === 'rate') return { title: w.rate, body: `${w.give}: ${change(o.give_rate, n.give_rate)}\n${w.take}: ${change(o.take_rate, n.take_rate)}`, tag: 'rate', url: './' };
   const [a, b] = n.direction === 'THB_MMK' ? ['THB', 'MMK'] : ['MMK', 'THB'], body = `${n.order_no} · ${fmt(n.send_amount)} ${a} → ${fmt(n.receive_amount)} ${b}`;
-  return type === 'admin' ? { title: w.order, body, tag: n.id, url: './admin.html', ring: true } : { title: w[n.status], body, tag: n.order_no, url: './' };
+  return type === 'admin' ? { title: w.order, body, tag: `order:${n.id}`, url: './admin.html', ring: true } : { title: w[n.status], body, tag: n.order_no, url: './' };
 }
 
 export async function pushKeys(db) {
