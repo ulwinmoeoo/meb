@@ -39,13 +39,16 @@ app.post('/api/orders', async (c) => {
   // The amount always comes from the rate kept here, never from the page
   const get = give ? Math.round(amount / rate * 1e5) : Math.round(amount / 1e5 * rate * 100) / 100;
   if ((give ? get : amount) < r.min_mmk) fail(400, 'min');
+  const atm = !give && v.receive_method === 'ATM';
+  // Thai cash machines give whole hundreds (a hair over comes from rounding the kyat up)
+  if (atm && (get < 100 || get % 100 > .02)) fail(400, 'hundred');
   const o = { id: crypto.randomUUID(), order_no: v.order_no, direction: v.direction, send_amount: amount, receive_amount: get, rate, name: text(v.name, 100, 1), phone: text(v.phone, 30, 1),
     receive_method: text(v.receive_method, 40, 1), receive_account: text(v.receive_account, 100), created_at: new Date().toISOString() };
   const was = await db.prepare('SELECT phone, send_amount FROM orders WHERE order_no = ?').bind(o.order_no).first();
   // The same order again after a lost answer is fine
   if (was) return was.phone === o.phone && was.send_amount === amount ? c.json({}) : fail(409, 'duplicate');
   const slip = photo(v.slip), qr = v.qr ? photo(v.qr) : null;
-  if (!qr && !o.receive_account) fail(400, 'bad');
+  if (!qr && !o.receive_account && !atm) fail(400, 'bad');
   o.slip_path = `${o.order_no}.${slip.ext}`; o.recv_qr_path = qr && `${o.order_no}-qr.${qr.ext}`;
   const cols = Object.keys(o);
   // A double tap makes one order: the check and the insert are one statement
@@ -58,7 +61,7 @@ app.post('/api/orders', async (c) => {
   c.executionCtx.waitUntil(hub(c).push({ type: 'admin', now: { id: o.id, order_no: o.order_no, direction: o.direction, send_amount: amount, receive_amount: get } }));
   return c.json({});
 });
-app.get('/api/orders/:no', async (c) => c.json(await c.env.DB.prepare('SELECT status, note, direction, send_amount, receive_amount, payout_slip_path FROM orders WHERE order_no = ?').bind(c.req.param('no')).first()));
+app.get('/api/orders/:no', async (c) => c.json(await c.env.DB.prepare('SELECT status, note, direction, send_amount, receive_amount, payout_slip_path, atm FROM orders WHERE order_no = ?').bind(c.req.param('no')).first()));
 app.get('/file/:kind{payouts|qr}/:name', file);
 app.get('/file/:kind{slips}/:name', ownerOnly, file);
 async function file(c) {
@@ -103,10 +106,13 @@ app.get('/api/admin/counts', async (c) => {
 app.post('/api/admin/orders/:id/:what{done|rejected}', async (c) => {
   const v = await input(c), { id, what } = c.req.param(), note = text(v.note ?? '', 300) || null, db = c.env.DB;
   const o = await db.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first();
-  if (!o || o.status !== 'pending') fail(409, 'settled');
-  let path = null;
-  if (what === 'done') { const p = photo(v.slip); path = `${o.order_no}-${rnd()}.${p.ext}`; await keep(c, 'payouts', path, p).run(); }
-  const r = await db.prepare("UPDATE orders SET status = ?, note = ?, payout_slip_path = ? WHERE id = ? AND status = 'pending'").bind(what, note, path, id).run();
+  // Withdrawal codes run out, so an ATM order can be given a new one after it is done
+  const atm = what === 'done' && o?.direction === 'MMK_THB' && o.receive_method === 'ATM';
+  if (!o || o.status !== 'pending' && !(atm && o.status === 'done')) fail(409, 'settled');
+  const pay = atm ? JSON.stringify({ bank: text(v.atm?.bank ?? '', 40), phone: text(v.atm?.phone, 20, 9), code: text(v.atm?.code, 12, 4) }) : null;
+  let path = o.payout_slip_path;
+  if (what === 'done' && !(atm && !v.slip)) { const p = photo(v.slip); path = `${o.order_no}-${rnd()}.${p.ext}`; await keep(c, 'payouts', path, p).run(); }
+  const r = await db.prepare("UPDATE orders SET status = ?, note = ?, payout_slip_path = ?, atm = ? WHERE id = ? AND status = ?").bind(what, note, path, pay, id, o.status).run();
   if (!r.meta.changes) fail(409, 'settled');
   c.executionCtx.waitUntil(hub(c).push({ type: 'user', now: { order_no: o.order_no, direction: o.direction, send_amount: o.send_amount, receive_amount: o.receive_amount, status: what } }));
   return c.json({});
