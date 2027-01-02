@@ -100,7 +100,7 @@ summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}s
 </div></div></div>
 
 <div id="app" class="hide">
- <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v29</small></span></div>
+ <header class="bar"><div class="brand"><img class="mark" src="admin-logo.svg" alt="" width="36" height="36"><span>Admin <small>v30</small></span></div>
   <div class="row"><button class="ghost" id="bell" type="button" data-al="newOrderT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div><button class="ghost" id="lo" data-i="logout"></button></div></header>
  <nav class="tabs" id="tabs"><button data-p="po" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg><span data-i="tabOrders"></span><i id="c_p"></i></button><button data-p="ps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i="tabSum"></span></button><button data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span data-i="tabRate"></span></button></nav>
  <main>
@@ -435,13 +435,22 @@ async function renew(){try{
  if(was.e===e&&Date.now()-was.t<864e5)return;
  if(await pushOn())localStorage.setItem('apk',JSON.stringify({e,t:Date.now()}))}catch(e){}}
 function bellUi(){const on=nOn();$('bell').classList.toggle('on',on);$('bell').setAttribute('aria-pressed',on)}
-function beep(){if(!nOn())return;try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);o.start();o.stop(c.currentTime+.4)}catch(e){}}
+/* Order အသစ်ဝင်ရင် ဖုန်းခေါ်သံလို ကျယ်ကျယ် မြည်တယ်။ Page ကို ထိလိုက်ရင် (သို့) တစ်မိနစ်ပြည့်ရင် ရပ်တယ်။
+   Browser က ထိပြီးမှ အသံဖွင့်ခွင့်ပေးလို့ AC ကို ပထမဆုံး ထိတဲ့အချိန်ကတည်းက အသင့်ဖွင့်ထားတယ် */
+let AC=null,ringT=null;
+const audio=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){}return AC};
+function chime(){const c=audio();if(!c)return;
+ [0,.18,.36,.54,.9,1.08,1.26,1.44].forEach((at,i)=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+at;o.type='square';o.frequency.value=i%2?1319:988;o.connect(g);g.connect(c.destination);
+  g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.8,s+.015);g.gain.setValueAtTime(.8,s+.13);g.gain.exponentialRampToValueAtTime(.0001,s+.17);o.start(s);o.stop(s+.18)})}
+function quiet(){clearInterval(ringT);ringT=null}
+function ring(){if(!nOn())return;quiet();chime();let n=1;ringT=setInterval(()=>{if(++n>24)return quiet();chime();navigator.vibrate?.([400,150,400])},2500)}
+addEventListener('pointerdown',()=>{quiet();if(nOn())audio()},true);
 async function toggleBell(){
  if(!nSupported())return S.fire({icon:'info',text:t('notifUns')});
  if(nOn()){try{localStorage.setItem(NK,'0')}catch(e){}await pushOff();bellUi();bump();return toast('info',t('notifOff'))}
  let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
  if(p!=='granted')return S.fire({icon:'warning',text:t('notifBlocked')});
- try{localStorage.setItem(NK,'1')}catch(e){}await swReg();const pushed=await pushOn();bellUi();bump();beep();
+ try{localStorage.setItem(NK,'1')}catch(e){}await swReg();const pushed=await pushOn();bellUi();bump();chime();
  S.fire({icon:'success',title:t('notifOn'),text:pushed?t('pushOn'):pushReady()?t('pushFail'):t('notifKeep')})}
 async function pollNew(){
  if($('app').classList.contains('hide'))return;
@@ -449,7 +458,7 @@ async function pollNew(){
  if(known===null){known=new Set(data.map(o=>o.id));return}
  const fresh=data.filter(o=>!known.has(o.id));data.forEach(o=>known.add(o.id));
  if(!fresh.length)return;
- beep();
+ ring();
  fresh.slice(0,3).forEach(o=>{const [a,b]=o.direction==='THB_MMK'?['THB','MMK']:['MMK','THB'];
   notify(t('newOrderT'),`${o.order_no} · ${fmt(o.send_amount)} ${a} → ${fmt(o.receive_amount)} ${b}`,o.id)});
  if(!document.hidden)toast('info',`${t('newOrderT')}: ${fresh[0].order_no}`);

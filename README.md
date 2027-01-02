@@ -8,6 +8,7 @@ THB/MMK transfer site on Cloudflare (Free plan): a Worker, a D1 database and one
 - The "are you human" box (Cloudflare Turnstile, widget `meb`) guards new orders and the owner's password sign-in. Its public key is in `public/human.js`, its secret is the Worker secret `TURNSTILE_SECRET`. To run locally, put `TURNSTILE_SECRET=1x0000000000000000000000000000000AA` (Cloudflare's always-pass test key) in `.dev.vars`.
 - `public/sweetalert2.js` is sweetalert2 11.14.5, unchanged, kept here so no outside server can change what the admin page runs.
 - An order can have up to 10 customer slips and 10 payout slips (bank limits split a payment). `slip_path` and `payout_slip_path` hold the names with commas. `public/photos.js` picks and shrinks them for both pages.
+- A new order is pushed to the owner at once and again every 30 seconds (10 times) until it is settled. The sound of a push is the phone's own setting; only an open admin page can ring by itself.
 - Limits: `ratelimits` in `wrangler.jsonc` (per address and minute) for order lookups and everything that writes; stricter ones per action are in `src/`. Use `npm run dev` locally, a bare `wrangler dev` is sent to https.
 - Photos are kept in D1 as base64 text. The pages shrink each to about 120 KB. `src/hub.js` deletes an order's photos 7 days after it is done or rejected; the order itself stays. The Free plan holds 500 MB in one database.
 - `index.html`, `admin.html` and `sw.js` in the root folder only send visitors of the old GitHub Pages address to the new one.

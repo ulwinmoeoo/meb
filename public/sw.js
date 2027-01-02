@@ -8,7 +8,7 @@ self.addEventListener('push',e=>{
   let d={};
   try{d=e.data?e.data.json():{}}catch(_){d={body:e.data?e.data.text():''}}
   e.waitUntil(self.registration.showNotification(d.title||'Notification',{
-    body:d.body||'',tag:d.tag||undefined,renotify:!!d.tag,vibrate:[200,100,200],data:{url:d.url||'./'}}));
+    body:d.body||'',tag:d.tag||undefined,renotify:!!d.tag,requireInteraction:!!d.ring,vibrate:d.ring?[600,200,600,200,600,200,600]:[200,100,200],data:{url:d.url||'./'}}));
 });
 
 self.addEventListener('notificationclick',e=>{
