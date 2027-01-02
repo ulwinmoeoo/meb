@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: wss://meb.burmanext.asia wss://meb.tonybkk.workers.dev; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: wss://meb.burmanext.asia wss://meb.tonybkk.workers.dev; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>ဘတ် ⇄ ကျပ် ငွေလွှဲ</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23f2b705%22/><text x=%2250%22 y=%2268%22 font-size=%2250%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22800%22>฿K</text></svg>">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-full.png">
+<meta name="apple-mobile-web-app-title" content="ဘတ်⇄ကျပ်">
+<meta name="theme-color" content="#edf2f0" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b1413" media="(prefers-color-scheme:dark)">
+<script src="install.js"></script>
 <link rel="preload" href="questrial-sagar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -147,7 +152,7 @@ h2{font-size:1rem;margin:20px 4px 8px}h2:first-child{margin-top:0}
  <div class="find"><label class="fld"><input id="ono" placeholder=" " autocomplete="off"><span data-t="ordNo"></span></label><button class="btn" id="chk" type="button" data-t="checkbtn"></button></div>
  <div id="mineb" hidden><h2 data-t="mine"></h2><div class="mine" id="mine"></div></div>
  <div id="status" aria-live="polite"></div>
- <p class="ver">v26</p>
+ <p class="ver">v27</p>
 </section>
 </div>
 <script src="api.js"></script>
