@@ -5,9 +5,7 @@ import { b64, fail, hash, input, take, token, un64 } from './lib.js';
 
 const COOKIE = '__Host-meb', DAY = 864e5, te = new TextEncoder();
 const A32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-const SUPABASE = 'https://cegxxtfwphzpxeqsufqr.supabase.co';
 
-const secret = () => [...crypto.getRandomValues(new Uint8Array(32))].map((x) => A32[x & 31]).join('');
 function un32(s) {
   const out = []; let v = 0, n = 0;
   for (const c of s) { v = (v << 5) | A32.indexOf(c); n += 5; if (n >= 8) { n -= 8; out.push((v >> n) & 255); v &= (1 << n) - 1; } }
@@ -73,32 +71,6 @@ const publicKey = (alg, spki) => crypto.subtle.importKey('spki', un64(spki), ALG
 export const auth = new Hono()
   .get('/me', async (c) => c.json({ in: await level(c) === 1 }))
   .get('/salt', async (c) => { const o = await owner(c); return c.json(o ? { salt: o.salt } : { empty: true }); })
-  /* Once only: the signed-in owner of the old site (its token says so) makes the account here, and the rates come along. */
-  .post('/claim', async (c) => {
-    await take(c, 'claim', 10, 15);
-    const { token: t, salt, key } = await input(c);
-    if (await owner(c)) fail(409, 'claimed');
-    if (!isKey(key) || !/^[\w-]{20,60}$/.test(salt) || typeof t !== 'string' || t.length > 4000) fail(400, 'bad');
-    const old = c.env.OLD_SITE || SUPABASE, headers = { apikey: c.env.OLD_KEY, authorization: `Bearer ${t}`, 'content-type': 'application/json' };
-    const get = (path, init) => fetch(old + path, { headers, ...init, signal: AbortSignal.timeout(10000) });
-    const [yes, who, rates] = await Promise.all([get('/rest/v1/rpc/is_admin', { method: 'POST', body: '{}' }), get('/auth/v1/user'), get('/rest/v1/rates?id=eq.1')]);
-    if (!yes.ok || await yes.json() !== true || !who.ok) fail(403, 'claim');
-    if (!rates.ok) fail(502, 'claim');
-    const [r] = await rates.json(), email = String((await who.json()).email).toLowerCase(), db = c.env.DB, todo = [];
-    for (const k of ['qr_thb', 'qr_mmk']) {
-      if (!r[k]) continue;
-      const f = await get('/storage/v1/object/public/qr/' + encodeURIComponent(r[k]));
-      if (!f.ok) fail(502, 'claim');
-      todo.push(db.prepare("INSERT OR REPLACE INTO files (kind, name, type, data) VALUES ('qr', ?, ?, ?)").bind(r[k], f.headers.get('content-type') || 'image/jpeg', Buffer.from(await f.arrayBuffer()).toString('base64')));
-    }
-    const cols = ['give_rate', 'take_rate', 'border_rate', 'min_mmk', 'pay_thb', 'pay_mmk', 'qr_thb', 'qr_mmk', 'rules', 'updated_at', 'rate_updated_at'];
-    todo.push(db.prepare(`INSERT OR REPLACE INTO rates (id, ${cols}) VALUES (1, ${cols.map(() => '?')})`).bind(...cols.map((k) => r[k] ?? null)));
-    const totp = secret();
-    todo.push(db.prepare('INSERT INTO owner (id, email, salt, pw_hash, totp) VALUES (1, ?, ?, ?, ?)').bind(email, salt, await hash(key), totp));
-    await db.batch(todo);
-    await open(c, 0);
-    return c.json(second({ totp, email }));
-  })
   .post('/login', async (c) => {
     await take(c, 'login', 10, 15);
     const { email, key } = await input(c), o = await owner(c);

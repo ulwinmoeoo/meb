@@ -10,8 +10,6 @@
   "d1_databases": [{ "binding": "DB", "database_name": "meb", "database_id": "8802fe71-2732-4342-8ef6-bf7bdfe120bc", "migrations_dir": "migrations" }],
   "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
-  // The old database's public key, used once to check the owner when the account moves here
-  "vars": { "OLD_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlZ3h4dGZ3cGh6cHhlcXN1ZnFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MDI4NDcsImV4cCI6MjExMDk3ODg0N30.xi7bK0WbkkE1AX4l6czbnTozTjvUZTwqixMZ-b6Z0q8" },
   "keep_vars": true,
   "observability": { "enabled": true }
 }
