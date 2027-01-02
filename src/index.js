@@ -1,26 +1,39 @@
 import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 import { auth, ownerOnly } from './auth.js';
 import { Hub, pushKeys } from './hub.js';
-import { fail, fits, human, input, photo, take } from './lib.js';
+import { fail, fits, human, input, lid, photo, take } from './lib.js';
 import { allowed } from './push.js';
 export { Hub };
 
 const hub = (c) => c.env.HUB.get(c.env.HUB.idFromName('meb'));
 const text = (v, max, min = 0) => (typeof v === 'string' && v.trim().length >= min && v.trim().length <= max ? v.trim() : fail(400, 'bad'));
 const num = (v, min, max) => (typeof v === 'number' && v >= min && v <= max ? v : fail(400, 'bad'));
-const NO = /^TM-[A-Z2-9]{6,12}$/;
+// The number is the only key to an order, so a short one that could be guessed is refused
+const NO = /^TM-[A-Z2-9]{8,12}$/;
 const rates = (c) => c.env.DB.prepare('SELECT * FROM rates WHERE id = 1').first();
 const keep = (c, kind, name, p) => c.env.DB.prepare('INSERT INTO files (kind, name, type, data) VALUES (?, ?, ?, ?)').bind(kind, name, p.type, p.data);
 const rnd = () => Buffer.from(crypto.getRandomValues(new Uint8Array(12))).toString('hex');
 
 const app = new Hono();
+// Same as public/_headers, which covers only the files Cloudflare serves without this Worker
+const SAFE = { 'strict-transport-security': 'max-age=31536000', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY' };
+app.use(async (c, next) => {
+  const u = new URL(c.req.url);
+  if (u.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(u.hostname)) { u.protocol = 'https:'; return c.redirect(u.href, 301); }
+  await next();
+  if (c.res.status !== 101) for (const [k, v] of Object.entries(SAFE)) c.header(k, v);
+});
 app.use('/api/*', async (c, next) => {
   // Only our own pages may change something
   if (c.req.method !== 'GET' && c.req.header('origin') !== new URL(c.req.url).origin) fail(403, 'origin');
+  if (c.req.method !== 'GET') await lid(c, 'WRITES');
   await next();
   if (c.res.status !== 101) c.header('cache-control', 'no-store');
 });
+// Two photos at most
+app.use('/api/*', bodyLimit({ maxSize: 3_000_000, onError: () => fail(413, 'bad') }));
 app.onError((e, c) => {
   if (e instanceof HTTPException) return c.json({ code: e.message }, e.status);
   console.error(e.stack || String(e));
@@ -62,7 +75,11 @@ app.post('/api/orders', async (c) => {
   c.executionCtx.waitUntil(hub(c).push({ type: 'admin', now: { id: o.id, order_no: o.order_no, direction: o.direction, send_amount: amount, receive_amount: get } }));
   return c.json({});
 });
-app.get('/api/orders/:no', async (c) => c.json(await c.env.DB.prepare('SELECT status, note, direction, send_amount, receive_amount, payout_slip_path, atm FROM orders WHERE order_no = ?').bind(c.req.param('no')).first()));
+app.get('/api/orders/:no', async (c) => {
+  await lid(c, 'LOOKUPS');
+  const no = c.req.param('no');
+  return c.json(fits(NO, no) ? await c.env.DB.prepare('SELECT status, note, direction, send_amount, receive_amount, payout_slip_path, atm FROM orders WHERE order_no = ?').bind(no).first() : null);
+});
 app.get('/file/:kind{payouts|qr}/:name', file);
 app.get('/file/:kind{slips}/:name', ownerOnly, file);
 async function file(c) {
