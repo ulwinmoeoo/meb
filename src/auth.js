@@ -1,7 +1,7 @@
 // Owner sign-in: password (slow hash made in the browser) + 6-digit code, or a passkey.
 import { Hono } from 'hono';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
-import { b64, fail, hash, input, take, token, un64 } from './lib.js';
+import { b64, fail, hash, human, input, take, token, un64 } from './lib.js';
 
 const COOKIE = '__Host-meb', DAY = 864e5, te = new TextEncoder();
 const A32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -73,7 +73,8 @@ export const auth = new Hono()
   .get('/salt', async (c) => { const o = await owner(c); return c.json(o ? { salt: o.salt } : { empty: true }); })
   .post('/login', async (c) => {
     await take(c, 'login', 10, 15);
-    const { email, key } = await input(c), o = await owner(c);
+    const { email, key, human: box } = await input(c), o = await owner(c);
+    await human(c, box);
     if (!o || !isKey(key) || String(email).trim().toLowerCase() !== o.email || await hash(key) !== o.pw_hash) fail(401, 'login');
     await open(c, 0);
     return c.json(second(o));

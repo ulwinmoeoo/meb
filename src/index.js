@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { auth, ownerOnly } from './auth.js';
 import { Hub, pushKeys } from './hub.js';
-import { fail, input, photo, take } from './lib.js';
+import { fail, fits, human, input, photo, take } from './lib.js';
 import { allowed } from './push.js';
 export { Hub };
 
@@ -34,7 +34,7 @@ app.post('/api/orders', async (c) => {
   await take(c, 'order', 20, 10);
   const v = await input(c), db = c.env.DB, r = await rates(c);
   if (!r) fail(503, 'norate');
-  if (!NO.test(v.order_no) || !['THB_MMK', 'MMK_THB'].includes(v.direction)) fail(400, 'bad');
+  if (!fits(NO, v.order_no) || !['THB_MMK', 'MMK_THB'].includes(v.direction)) fail(400, 'bad');
   const give = v.direction === 'THB_MMK', amount = num(v.send_amount, .01, 1e9), rate = give ? r.give_rate : r.take_rate;
   // The amount always comes from the rate kept here, never from the page
   const get = give ? Math.round(amount / rate * 1e5) : Math.round(amount / 1e5 * rate * 100) / 100;
@@ -49,6 +49,7 @@ app.post('/api/orders', async (c) => {
   if (was) return was.phone === o.phone && was.send_amount === amount ? c.json({}) : fail(409, 'duplicate');
   const slip = photo(v.slip), qr = v.qr ? photo(v.qr) : null;
   if (!qr && !o.receive_account && !atm) fail(400, 'bad');
+  await human(c, v.human);
   o.slip_path = `${o.order_no}.${slip.ext}`; o.recv_qr_path = qr && `${o.order_no}-qr.${qr.ext}`;
   const cols = Object.keys(o);
   // A double tap makes one order: the check and the insert are one statement
@@ -77,13 +78,14 @@ app.post('/api/push/on', async (c) => {
   if (!user && v.role !== 'rate' && v.role !== 'admin') fail(400, 'bad');
   if (v.role === 'admin') await ownerOnly(c, async () => {});
   const list = user ? v.order_nos : [''];
-  if (!Array.isArray(list) || !list.length || list.length > 10 || user && !list.every((x) => NO.test(x))) fail(400, 'bad');
-  if (typeof v.endpoint !== 'string' || v.endpoint.length > 1000 || !allowed(v.endpoint) || !/^[\w-]{80,100}$/.test(v.p256dh) || !/^[\w-]{20,30}$/.test(v.auth) || !['my', 'en', 'th', 'zh'].includes(v.lang)) fail(400, 'bad');
+  if (!Array.isArray(list) || !list.length || list.length > 10 || user && !list.every((x) => fits(NO, x))) fail(400, 'bad');
+  if (typeof v.endpoint !== 'string' || v.endpoint.length > 1000 || !allowed(v.endpoint) || !fits(/^[\w-]{80,100}$/, v.p256dh) || !fits(/^[\w-]{20,30}$/, v.auth) || !['my', 'en', 'th', 'zh'].includes(v.lang)) fail(400, 'bad');
   await c.env.DB.batch(list.map((no) => c.env.DB.prepare(`INSERT INTO push_subs (role, order_no, lang, endpoint, p256dh, auth) VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT (endpoint, role, order_no) DO UPDATE SET lang = excluded.lang, p256dh = excluded.p256dh, auth = excluded.auth`).bind(v.role, no, v.lang, v.endpoint, v.p256dh, v.auth)));
   return c.json({});
 });
 app.post('/api/push/off', async (c) => {
+  await take(c, 'push', 60, 10);
   const v = await input(c);
   await c.env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ? AND role = ?').bind(String(v.endpoint), String(v.role)).run();
   return c.json({});
