@@ -5,6 +5,7 @@ import { auth, ownerOnly } from './auth.js';
 import { Hub, pushKeys } from './hub.js';
 import { fail, fits, human, input, lid, photo, photos, take } from './lib.js';
 import { allowed } from './push.js';
+import '../public/check.js'; // the page's own check of phone and account numbers, as globalThis.Check
 export { Hub };
 
 const hub = (c) => c.env.HUB.get(c.env.HUB.idFromName('meb'));
@@ -55,13 +56,14 @@ app.post('/api/orders', async (c) => {
   const atm = !give && v.receive_method === 'ATM';
   // Thai cash machines give whole hundreds (a hair over comes from rounding the kyat up)
   if (atm && (get < 100 || get % 100 > .02)) fail(400, 'hundred');
-  const o = { id: crypto.randomUUID(), order_no: v.order_no, direction: v.direction, send_amount: amount, receive_amount: get, rate, name: text(v.name, 100, 1), phone: text(v.phone, 30, 1),
+  const o = { id: crypto.randomUUID(), order_no: v.order_no, direction: v.direction, send_amount: amount, receive_amount: get, rate, name: text(v.name, 100, 1), phone: Check.phone(text(v.phone, 30, 1)) || fail(400, 'phone'),
     receive_method: text(v.receive_method, 40, 1), receive_account: text(v.receive_account, 100), created_at: new Date().toISOString() };
   const was = await db.prepare('SELECT phone, send_amount FROM orders WHERE order_no = ?').bind(o.order_no).first();
   // The same order again after a lost answer is fine
   if (was) return was.phone === o.phone && was.send_amount === amount ? c.json({}) : fail(409, 'duplicate');
   const slips = photos(v, 1), qr = v.qr ? photo(v.qr) : null;
   if (!qr && !o.receive_account && !atm) fail(400, 'bad');
+  if (!qr && o.receive_account && !Check.account(o.receive_account, o.receive_method)) fail(400, 'account');
   await human(c, v.human);
   const files = slips.map((p, i) => `${o.order_no}${i ? '-' + (i + 1) : ''}.${p.ext}`);
   // Several names are kept as one text with commas

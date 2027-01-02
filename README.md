@@ -11,4 +11,5 @@ THB/MMK transfer site on Cloudflare (Free plan): a Worker, a D1 database and one
 - Limits: `ratelimits` in `wrangler.jsonc` (per address and minute) for order lookups and everything that writes; stricter ones per action are in `src/`. Use `npm run dev` locally, a bare `wrangler dev` is sent to https.
 - Photos are kept in D1 as base64 text. The pages shrink each to about 120 KB. `src/hub.js` deletes an order's photos 7 days after it is done or rejected; the order itself stays. The Free plan holds 500 MB in one database.
 - `index.html`, `admin.html` and `sw.js` in the root folder only send visitors of the old GitHub Pages address to the new one.
-- Addresses: https://meb.burmanext.asia and https://meb.tonybkk.workers.dev. A browser treats them as two sites: the password and code work on both, but sign-in, fingerprint and notifications are set up once on each.
+- Address: https://meb.burmanext.asia only. The workers.dev address is off, because it goes around the request limit set on the Cloudflare zone.
+- `public/check.js` checks phone and account numbers (format and made-up patterns); the page and the Worker use the same file.
