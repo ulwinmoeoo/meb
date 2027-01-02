@@ -11,89 +11,142 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Questrial Sagar";src:url(questrial-sagar.woff2) format("woff2");font-display:swap}
-:root{--f:"Questrial Sagar","Noto Sans Thai",system-ui,sans-serif;--bg:#f6f7f6;--s:#fff;--ink:#14201e;--mut:#6b7c79;--line:#e0e7e5;--p:#0b5d55;--on:#fff;--g:#f2b705;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1716;--s:#15221f;--ink:#e9f3f1;--mut:#8fa8a4;--line:#26393a;--p:#3cd0be;--on:#06201d;color-scheme:dark}}
+:root{--f:"Questrial Sagar","Noto Sans Thai",system-ui,sans-serif;--bg:#edf2f0;--s:#fff;--ink:#10211e;--mut:#5d706c;--line:#d7e0dd;--p:#0b5d55;--on:#fff;--g:#f2b705;--ong:#2a2000;--send:#0b5d55;--sendm:#b9dcd6;--bad:#b3362a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1413;--s:#14211e;--ink:#e9f3f1;--mut:#93aaa5;--line:#263a36;--p:#45cfbe;--on:#06201d;--send:#0d4f48;--bad:#ff8f84;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
-.app{max-width:440px;margin:0 auto;padding:12px 14px 18px}
-header{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700}
-.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--g);color:#2a2000;font:800 .72rem var(--f)}
-.hr{display:flex;gap:8px;align-items:center}#bell.on{border-color:var(--p);color:var(--p)}
-.lgbox{position:relative}.fl{font-size:1.05rem;line-height:1}
-.lgb{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--s);color:var(--mut);padding:4px 10px;border-radius:9px;font:inherit;font-size:.8rem;cursor:pointer}
-.lgm{position:absolute;right:0;top:calc(100% + 6px);background:var(--s);border:1px solid var(--line);border-radius:12px;padding:4px;min-width:140px;z-index:30;box-shadow:0 10px 26px -12px rgba(0,0,0,.35)}
-.lgm button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer;text-align:left}.lgm button:hover{background:var(--bg)}
-.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.rates>div{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:7px 12px}
-.rates small{display:block;color:var(--mut);font-size:.74rem}.rates b{font:800 1.45rem/1.25 var(--f);color:var(--p)}
-.sub{margin:6px 2px 0;color:var(--mut);font-size:.72rem}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:10px 0 12px}
-.tabs button{border:0;background:none;padding:8px;font:600 .92rem var(--f);color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
-.tabs .on{color:var(--p);border-color:var(--p)}
-input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--s);color:var(--ink);font:inherit}
-input:focus,select:focus{outline:0;border-color:var(--p)}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:10px;padding:3px}
-.seg button{border:0;background:none;padding:7px;border-radius:8px;font:700 .88rem var(--f);color:var(--mut);cursor:pointer}
-.seg .on{background:var(--s);color:var(--p)}
-.amt{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--s);padding:0 12px}
-.amt:focus-within{border-color:var(--p)}
-.amt input{border:0;background:none;font:800 1.5rem var(--f);padding:7px 0;min-width:0}.amt span{font-weight:700;color:var(--mut)}
-.get{display:flex;justify-content:space-between;align-items:baseline;min-height:30px;padding:4px 2px;color:var(--mut);font-size:.85rem}
-.get b{font:800 1.3rem var(--f);color:var(--p)}.get i{font-style:normal;font-size:.8rem;color:var(--mut)}
-.pay{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:10px;background:var(--s);border:1px dashed var(--line)}
-.pay small{color:var(--mut);font-size:.72rem}.pay pre{margin:0;white-space:pre-wrap;font:600 .88rem/1.4 var(--f)}
-.lb{display:block;color:var(--mut);font-size:.74rem;margin:10px 2px 4px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two:first-of-type{margin-top:10px}
-.ghost{border:1px solid var(--line);background:var(--s);color:var(--ink);padding:5px 11px;border-radius:9px;font:inherit;font-size:.8rem;cursor:pointer;flex:none}
-.file{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 11px;border:1px dashed var(--line);border-radius:10px;background:var(--s);color:var(--mut);cursor:pointer;font-size:.88rem;overflow:hidden}
-.file img{width:34px;height:34px;object-fit:cover;border-radius:6px}.file span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btn{width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:var(--p);color:var(--on);font:700 1rem var(--f);cursor:pointer}
-.btn:disabled{opacity:.5}.row2{display:flex;gap:8px}.row2 .btn{width:auto;margin:0;padding:0 18px}
-.badge{display:inline-block;padding:2px 11px;border-radius:99px;font-weight:700;font-size:.82rem}
-.pending{background:#fff1cf;color:#7a5200}.done{background:#d3f2e3;color:#0a5c3a}.rejected{background:#fcdcd9;color:#8a1c14}
-.st{margin-top:12px;padding:12px;border-radius:12px;background:var(--s);border:1px solid var(--line)}.st p{margin:6px 0}.st img{max-width:100%;border-radius:10px;margin-top:6px}
-.ver{text-align:center;color:var(--mut);font-size:.7rem;margin:12px 0 0}
-.amt+.amt{margin-top:8px}.rcv input{color:var(--p)}
-.ghost#ralert{margin:8px 2px 0;font-size:.82rem}
-.rules{margin:8px 2px 0;font-size:.8rem;color:var(--mut)}.rules summary{cursor:pointer;color:var(--p);font-weight:600}.rules ul{margin:6px 0 0;padding-left:18px}.rules li{margin:3px 0}.stale{color:#b7791f}
-.qrw{text-align:center;margin-top:10px}.qrw img{width:min(230px,70%);border-radius:12px;border:1px solid var(--line);cursor:zoom-in;background:#fff}.qrw small{display:block;color:var(--mut);font-size:.72rem;margin-top:4px}
-.swal2-popup{font-family:var(--f)}.no{font:800 1.6rem var(--f);letter-spacing:1px;margin:6px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.app{overflow-x:clip;max-width:460px;min-height:100dvh;margin:0 auto;padding:12px 16px 24px;display:flex;flex-direction:column}
+section{flex:1;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mark{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--ong);font-weight:700;font-size:.85rem}
+.hr{display:flex;gap:4px;align-items:center;flex:none}
+.ic{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--mut)}.ic svg{width:22px;height:22px}
+#bell.on{color:var(--p)}#bell:not(.on) .dot{display:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lgbox{position:relative}.lgb{display:flex;align-items:center;gap:6px;height:44px;border:0;background:none;color:var(--mut);padding:0 6px;font-size:.9rem}.lgb svg{width:14px;height:14px}
+.lgm{position:absolute;right:0;top:100%;background:var(--s);border-radius:16px;padding:6px;min-width:160px;z-index:30;box-shadow:0 16px 40px -12px rgba(5,40,36,.4)}
+.lgm button{display:block;width:100%;min-height:44px;border:0;background:none;padding:8px 12px;border-radius:11px;text-align:left}.lgm button:hover{background:var(--bg)}.lgm .on{color:var(--p);font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 18px;padding:4px;border-radius:99px;background:var(--line)}
+.tabs button{border:0;background:none;min-height:42px;border-radius:99px;color:var(--mut);transition:background .2s}
+.tabs .on{background:var(--s);color:var(--ink);font-weight:700}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 16px;padding:0;font-size:.82rem;color:var(--mut)}
+.steps li{border-top:4px solid var(--line);padding-top:6px;transition:border-color .25s}.steps .was{border-color:var(--p)}.steps .now{border-color:var(--g);color:var(--ink);font-weight:700}
+
+.slabs{position:relative}
+.slab{display:block;padding:16px 20px;color:#fff;background:var(--send);border-radius:26px 26px 8px 8px}
+.slab+.slab{margin-top:4px;background:var(--g);color:var(--ong);border-radius:8px 8px 26px 26px}
+.slab>span{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--sendm)}.slab+.slab>span{color:#5c4700}
+#rcvf{margin-right:66px}
+.slab>div{display:flex;align-items:baseline;gap:10px}.slab b{font-size:1.1rem}
+.slab input{flex:1;min-width:0;width:100%;border:0;background:none;padding:2px 0;font-size:2.6rem;line-height:1.25;outline:0;-moz-appearance:textfield}
+.slab input::-webkit-inner-spin-button{display:none}.slab input::placeholder{color:inherit;opacity:.45}
+.slab:focus-within{box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+#swap{position:absolute;right:20px;top:50%;width:52px;height:52px;margin-top:-26px;border:4px solid var(--bg);border-radius:50%;background:var(--s);color:var(--p);display:grid;place-items:center;transition:transform .3s;z-index:2}#swap svg{width:22px;height:22px}#swap.flip{transform:rotate(180deg)}
+.rates{display:grid;margin:16px 0 0}
+.rates>div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 4px;border-bottom:1px solid var(--line);color:var(--mut)}.rates b{font-weight:400;font-size:1.25rem}
+.rates .on{color:var(--ink)}.rates .on b{color:var(--p);font-weight:700}
+.sub{margin:8px 4px 0;color:var(--mut);font-size:.84rem}.stale{color:#a06208}
+@media(prefers-color-scheme:dark){.stale{color:#f0bb5b}}
+.link{align-self:flex-start;display:flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;padding:0 4px;color:var(--p)}.link svg{width:20px;height:20px}
+.rules{margin:0 4px;font-size:.88rem;color:var(--mut)}.rules summary{cursor:pointer;color:var(--p);padding:9px 0}.rules ul{margin:0 0 8px;padding-left:20px}.rules li{margin:5px 0}
+
+.go{position:sticky;bottom:0;display:flex;gap:10px;margin:auto -16px -24px;padding:18px 16px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 16px);z-index:5}
+.btn{flex:1;min-height:54px;padding:10px 20px;border:0;border-radius:99px;background:var(--p);color:var(--on);font-weight:700;transition:transform .12s}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+.back{flex:none;width:54px;height:54px;border:1px solid var(--line);border-radius:50%;background:var(--s);display:grid;place-items:center}.back svg{width:22px;height:22px}
+.ghost{flex:none;min-height:44px;border:1px solid var(--line);background:var(--s);padding:5px 16px;border-radius:99px;font-size:.9rem}
+
+.due{text-align:center}.due small{display:block;color:var(--mut)}.due b{font-size:2.3rem;line-height:1.3;font-weight:400}
+.ticket{background:var(--s);border-radius:26px;padding:18px;margin-top:10px}
+.qrw{text-align:center}.qrw button{border:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;cursor:zoom-in}.qrw img{display:block;width:min(270px,70vw)}.qrw small{display:block;color:var(--mut);font-size:.84rem;margin-top:8px}
+.pay{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:2px dashed var(--line)}
+.pay small{color:var(--mut);font-size:.84rem}.pay pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit}
+
+h2{font-size:1rem;margin:20px 4px 8px}h2:first-child{margin-top:0}
+.recap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;border-radius:18px;background:var(--s)}.recap b{color:var(--p)}.recap svg{width:20px;height:20px;color:var(--mut);flex:none}
+.fld{display:block;position:relative;margin-top:8px}.fld input{width:100%;height:60px;padding:24px 16px 6px;border:1px solid var(--line);border-radius:16px;background:var(--s)}
+.fld span{position:absolute;left:17px;top:17px;color:var(--mut);pointer-events:none;transition:.15s}.fld input:focus+span,.fld input:not(:placeholder-shown)+span{top:5px;font-size:.78rem}
+.fld input:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:99px;background:var(--s)}.pick .on{background:var(--p);border-color:var(--p);color:var(--on);font-weight:700}
+.file{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 16px;border:2px dashed var(--line);border-radius:18px;background:var(--s);color:var(--mut);cursor:pointer;overflow:hidden}.fld+.file{margin-top:8px}
+.file:has(img:not([hidden])){border-style:solid;border-color:var(--p);color:var(--ink)}
+.file svg{flex:none;width:26px;height:26px;color:var(--p)}.file img{flex:none;width:50px;height:50px;object-fit:cover;border-radius:10px}.file img:not([hidden])+svg{display:none}.file span{min-width:0;overflow-wrap:anywhere;font-size:.92rem;line-height:1.45}
+.file:focus-within{outline:3px solid var(--g);outline-offset:2px}.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+
+.find{display:flex;gap:8px}.find .fld{flex:1;margin:0}.find input{text-transform:uppercase}.find .btn{flex:none;min-height:60px;border-radius:16px}
+#mineb h2{margin-top:20px}.mine{display:flex;flex-wrap:wrap;gap:8px}
+.st{margin-top:18px;background:var(--s);border-radius:26px;padding:20px}
+.st .no{margin:0;font-size:.95rem;color:var(--mut);letter-spacing:0}.st .money{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:1.25rem;margin:2px 0 16px}.st .money b{color:var(--p)}.st .money svg{width:20px;height:20px;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 18px 40px;color:var(--mut)}.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:12px;top:26px;bottom:-2px;width:2px;background:var(--line)}.tl li:last-child::before{display:none}
+.tl i{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center}.tl svg{width:15px;height:15px;stroke-width:2.6}
+.tl .ok,.tl .cur,.tl .no2{color:var(--ink)}.tl .ok i{background:var(--p);color:var(--on)}.tl .ok::before{background:var(--p)}.tl .cur{font-weight:700}.tl .cur i{background:var(--g)}.tl .no2{font-weight:700}.tl .no2 i{background:var(--bad);color:var(--s)}
+.st .note{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:var(--bg);overflow-wrap:anywhere}.st .out{margin:18px 0 0;color:var(--mut);font-size:.88rem}.st .out img{display:block;width:100%;border-radius:16px;margin-top:6px}
+.ver{text-align:center;color:var(--mut);font-size:.75rem;margin:20px 0 0}
+
+.swal2-container .swal2-popup{font-family:var(--f);border-radius:26px;padding-bottom:22px}.swal2-popup.swal2-toast{border-radius:99px;padding:10px 18px}.swal2-popup button{font-family:inherit}.swal2-actions .swal2-styled{border-radius:99px;min-height:48px;padding:8px 24px}
+.swal2-popup .no{font-size:1.7rem;letter-spacing:1px;margin:6px 0}
+@media(prefers-reduced-motion:no-preference){section>.step:not([hidden]){animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateX(var(--from,14px))}}}
+@media(min-width:700px){.app{padding-top:28px}}
+.step{flex:1;display:flex;flex-direction:column}
 </style>
 </head>
 <body>
 <div class="app">
 <header><div class="brand"><span class="mark">฿K</span><span data-t="title"></span></div>
- <div class="hr"><button class="lgb" id="bell" type="button">🔕</button><div class="lgbox"></div></div></header>
-<div class="rates"><div><small data-t="r1"></small><b id="r1">–</b></div><div><small data-t="r2"></small><b id="r2">–</b></div></div>
-<p class="sub" id="minnote"></p>
-<p class="sub" id="upd"></p>
-<button class="ghost" id="ralert" hidden></button>
-<details class="rules"><summary data-t="rulesT"></summary><ul id="rl"></ul></details>
+ <div class="hr"><button class="ic" id="bell" type="button" data-al="nBell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg></button><div class="lgbox"></div></div></header>
 <nav class="tabs" id="tabs"><button data-p="p1" class="on" data-t="tab1"></button><button data-p="p2" data-t="tab2"></button></nav>
 
 <section id="p1">
- <div class="seg" id="seg"><button data-d="THB_MMK" class="on">THB → MMK</button><button data-d="MMK_THB">MMK → THB</button></div>
- <div class="amt"><input id="amt" type="number" inputmode="decimal" min="0" data-ph="amt"><span id="cur">THB</span></div>
- <div class="amt rcv"><input id="rcv" type="number" inputmode="decimal" min="0" data-ph="get"><span id="cur2">MMK</span></div>
- <div class="pay"><div><small data-t="payto"></small><pre id="payt"></pre></div><button class="ghost" id="cp" data-t="copy"></button></div>
- <div class="qrw" id="qrw" hidden><img id="qrimg" alt="QR"><small data-t="tapqr"></small></div>
- <div class="two"><input id="name" autocomplete="name" data-ph="name"><input id="phone" type="tel" autocomplete="tel" data-ph="phone"></div>
- <span class="lb" data-t="s1"></span>
- <label class="file" for="slip" style="margin-top:0"><img id="prev" alt="" hidden><span id="fn" data-t="pick"></span></label>
- <input id="slip" type="file" accept="image/*" hidden>
- <span class="lb" data-t="s2"></span>
- <div class="two" style="margin-top:0"><select id="method"></select><input id="acc" data-ph="acc"></div>
- <label class="file" for="qr"><img id="qprev" alt="" hidden><span id="qn" data-t="qrpick"></span></label>
- <input id="qr" type="file" accept="image/*" hidden>
- <button class="btn" id="submit" data-t="submit"></button>
+ <ol class="steps" id="steps"><li data-t="st1"></li><li data-t="st2"></li><li data-t="st3"></li></ol>
+
+ <div class="step" id="s1">
+  <div class="slabs">
+   <label class="slab"><span><span data-t="youSend"></span><span id="amtf"></span></span><div><input id="amt" type="number" inputmode="decimal" min="0" placeholder="0"><b id="cur">THB</b></div></label>
+   <label class="slab"><span><span data-t="get"></span><span id="rcvf"></span></span><div><input id="rcv" type="number" inputmode="decimal" min="0" placeholder="0"><b id="cur2">MMK</b></div></label>
+   <button id="swap" type="button" data-al="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg></button>
+  </div>
+  <div class="rates"><div id="rw1"><span data-t="r1"></span><b id="r1">–</b></div><div id="rw2"><span data-t="r2"></span><b id="r2">–</b></div></div>
+  <p class="sub" id="minnote"></p>
+  <p class="sub" id="upd"></p>
+  <button class="link" id="ralert" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10.500a6 6 0 0 1 12 0V16l1.500 2h-15z"/><path d="M10 21h4"/><circle class="dot" cx="18" cy="6" r="3" fill="var(--g)" stroke="none"/></svg><span></span></button>
+  <details class="rules"><summary data-t="rulesT"></summary><ul id="rl"></ul></details>
+  <div class="go"><button class="btn" id="n1" type="button" data-t="next"></button></div>
+ </div>
+
+ <div class="step" id="s2" hidden>
+  <div class="due"><small data-t="payto"></small><b id="due"></b></div>
+  <div class="ticket">
+   <div class="qrw" id="qrw" hidden><button id="qrb" type="button"><img id="qrimg" alt="QR"></button><small data-t="tapqr"></small></div>
+   <div class="pay"><pre id="payt"></pre><button class="ghost" id="cp" type="button" data-t="copy"></button></div>
+  </div>
+  <div class="go"><button class="back" type="button" data-al="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" id="n2" type="button" data-t="paid"></button></div>
+ </div>
+
+ <div class="step" id="s3" hidden>
+  <div class="recap"><span id="rc1"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><b id="rc2"></b></div>
+  <h2 data-t="s1"></h2>
+  <label class="file"><input id="slip" class="vh" type="file" accept="image/*"><img id="prev" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span id="fn" data-t="pick"></span></label>
+  <h2 data-t="s2"></h2>
+  <div class="pick" id="mpick"></div><select id="method" hidden></select>
+  <label class="fld"><input id="acc" placeholder=" " autocomplete="off"><span data-t="acc"></span></label>
+  <label class="file"><input id="qr" class="vh" type="file" accept="image/*"><img id="qprev" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span id="qn" data-t="qrpick"></span></label>
+  <h2 data-t="s3"></h2>
+  <label class="fld" style="margin-top:0"><input id="name" autocomplete="name" placeholder=" "><span data-t="name"></span></label>
+  <label class="fld" style="margin-bottom:16px"><input id="phone" type="tel" autocomplete="tel" placeholder=" "><span data-t="phone"></span></label>
+  <div class="go"><button class="back" type="button" data-al="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" id="submit" type="button" data-t="submit"></button></div>
+ </div>
 </section>
 
 <section id="p2" hidden>
- <div class="row2"><input id="ono" placeholder="TM-XXXXXX" style="text-transform:uppercase"><button class="btn" id="chk" data-t="checkbtn"></button></div>
- <div id="status"></div>
+ <div class="find"><label class="fld"><input id="ono" placeholder=" " autocomplete="off"><span data-t="ordNo"></span></label><button class="btn" id="chk" type="button" data-t="checkbtn"></button></div>
+ <div id="mineb" hidden><h2 data-t="mine"></h2><div class="mine" id="mine"></div></div>
+ <div id="status" aria-live="polite"></div>
+ <p class="ver">v21</p>
 </section>
-<p class="ver">v20</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
@@ -106,12 +159,13 @@ const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSess
 const dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const S=Swal.mixin({confirmButtonColor:'#0b5d55',heightAuto:false,background:dark?'#15221f':'#fff',color:dark?'#e9f3f1':'#14201e'});
 const T={
-my:{title:'ဘတ် ⇄ ကျပ် ငွေလွှဲ',r1:'ဘတ်ပေးရင်',r2:'ဘတ်ပြန်ယူရင်',per:'ကျပ် ၁ သိန်းလျှင် ဘတ်',border:'နယ်စပ်',minnote:'အနည်းဆုံး',min:'ကျပ်',tab1:'ငွေလွှဲမယ်',tab2:'Order စစ်မယ်',amt:'ပေးပို့မယ့် ပမာဏ',get:'သင်ရမယ့်ငွေ',payto:'ဒီအကောင့်ကို အရင်လွှဲပါ',copy:'ကူးယူ',copied:'ကူးပြီးပါပြီ',name:'အမည်',phone:'ဖုန်းနံပါတ်',recv:'ငွေလက်ခံမယ့်နေရာ',acc:'အကောင့်/နံပါတ်',pick:'ငွေလွှဲ slip ဓာတ်ပုံ ရွေးရန်',submit:'Order တင်မယ်',checkbtn:'စစ်မယ်',fill:'အချက်အလက်အားလုံး ဖြည့်ပြီး slip တင်ပါ',ok:'Order တင်ပြီးပါပြီ',keep:'ဒီနံပါတ်ကို မှတ်ထားပါ',pending:'စောင့်ဆိုင်းနေသည်',done:'ပြီးစီးပါပြီ',rejected:'ပယ်ချခံရသည်',nf:'Order မတွေ့ပါ',fail:'မအောင်မြင်ပါ၊ ပြန်ကြိုးစားပါ',minerr:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်',payout:'ငွေပြန်လွှဲ slip',norate:'Rate မရသေးပါ၊ page ကို refresh လုပ်ပါ',wait:'တင်နေသည်...',s1:'၁။ ငွေလွှဲ slip',s2:'၂။ ငွေလက်ခံမယ့် ဘဏ် QR / အကောင့်',qrpick:'လက်ခံမယ့် ဘဏ် QR ဓာတ်ပုံ ရွေးရန်',needAcc:'လက်ခံမယ့် အကောင့်နံပါတ် (သို့) QR ဓာတ်ပုံ တစ်ခုခု ထည့်ပါ',saveqr:'QR ကို သိမ်းရန်',tapqr:'နှိပ်ရင် ပုံကြီးကြည့်ပြီး သိမ်းလို့ရပါတယ်',upd:'Rate နောက်ဆုံးပြင်ချိန်',old:'၂၄ နာရီကျော်',rulesT:'စည်းမျဉ်းနှင့် ဝန်ဆောင်ခ',rMin:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်။',rLock:'Order တင်တဲ့အချိန်မှာ မြင်ရတဲ့ Rate အတိုင်း တွက်ပေးပါမယ်။',rHow:'ပေးထားတဲ့ အကောင့်ကို အရင်လွှဲပြီး slip ဓာတ်ပုံနဲ့ လက်ခံမယ့် အကောင့်/QR ကို တင်ပါ။',rTrack:'Order နံပါတ်နဲ့ "Order စစ်မယ်" မှာ အခြေအနေကြည့်ပါ။ ပြီးစီးရင် ငွေပြန်လွှဲ slip ပါ မြင်ရပါမယ်။',badimg:'ဒီပုံဖိုင်ကို ဖွင့်မရပါ။ JPG (သို့) PNG ပုံ ရွေးပါ၊ ဒါမှမဟုတ် screenshot ယူပြီး တင်ပါ',dup:'ဒီ order ကို တင်ပြီးသားပါ။ "Order စစ်မယ်" မှာ စစ်ကြည့်ပါ (မိနစ်အနည်းငယ်ကြာမှ အတူတူကို ထပ်တင်လို့ရပါမယ်)',nOn:'Noti ဖွင့်ထားပြီ',nOff:'Noti ပိတ်ထားသည်',nBlocked:'Browser က noti ကို ပိတ်ထားတယ်။ ဆိုက်ဆက်တင်မှာ ခွင့်ပြုပေးပါ',nUns:'ဒီ browser မှာ noti မရပါ',rOn:'🔔 Rate ပြောင်းရင် အသိပေးမယ်',rOff:'🔕 Rate အသိပေးချက် ရပ်မယ်',rOnMsg:'Rate ပြောင်းရင် အသိပေးပါမယ် (browser ပိတ်ထားလည်း ရပါတယ်)',rOffMsg:'Rate အသိပေးချက် ရပ်လိုက်ပါပြီ',rNA:'Rate အသိပေးချက်ကို အခု မသုံးနိုင်သေးပါ',nDone:'Order ပြီးစီးပါပြီ',nRej:'Order ပယ်ချခံရသည်',nAsk:'Order အခြေအနေ ပြောင်းရင် noti ပို့ပေးမလား? (ဒီ page ကို ဖွင့်ထားချိန်မှာသာ အလုပ်လုပ်ပါတယ်)',nYes:'Noti ဖွင့်မယ်'},
-en:{title:'THB ⇄ MMK Transfer',r1:'You give THB',r2:'You take THB',per:'THB per MMK 100,000',border:'Border',minnote:'Min',min:'MMK',tab1:'Transfer',tab2:'Check order',amt:'Amount to send',get:'You receive',payto:'Send your money to this account first',copy:'Copy',copied:'Copied',name:'Name',phone:'Phone',recv:'Receive to',acc:'Account / number',pick:'Choose payment slip photo',submit:'Place order',checkbtn:'Check',fill:'Fill in everything and attach the slip',ok:'Order placed',keep:'Keep this number',pending:'Pending',done:'Completed',rejected:'Rejected',nf:'Order not found',fail:'Failed, please try again',minerr:'Minimum is MMK {n}',payout:'Payout slip',norate:'Rates not loaded, please refresh',wait:'Uploading...',s1:'1. Payment slip',s2:'2. Receiving bank QR / account',qrpick:'Choose receiving bank QR photo',needAcc:'Enter the receiving account number or upload its QR',saveqr:'Save QR',tapqr:'Tap to enlarge and save',upd:'Rates updated',old:'over 24h ago',rulesT:'Rules & fees',rMin:'Minimum transfer: MMK {n}.',rLock:'Your order uses the rate shown when you place it.',rHow:'Send money to the account shown, then upload your slip and the receiving account or QR.',rTrack:'Check status with your order number; the payout slip appears there when completed.',badimg:'This image cannot be read. Choose a JPG or PNG photo, or take a screenshot.',dup:'This order was already placed. Check it under "Check order" (the same order can be placed again after a few minutes).',nOn:'Notifications on',nOff:'Notifications off',nBlocked:'Notifications are blocked. Allow them in your browser site settings.',nUns:'This browser does not support notifications',rOn:'🔔 Alert me when rates change',rOff:'🔕 Stop rate alerts',rOnMsg:'We will alert you when rates change (works even when the browser is closed)',rOffMsg:'Rate alerts turned off',rNA:'Rate alerts are not available yet',nDone:'Order completed',nRej:'Order rejected',nAsk:'Get a notification when your order status changes? (works only while this page stays open)',nYes:'Enable'},
-th:{title:'โอนเงิน บาท ⇄ จ๊าต',r1:'เมื่อคุณให้บาท',r2:'เมื่อคุณรับบาท',per:'บาทต่อ 100,000 จ๊าต',border:'ชายแดน',minnote:'ขั้นต่ำ',min:'จ๊าต',tab1:'โอนเงิน',tab2:'ตรวจสอบออเดอร์',amt:'จำนวนเงินที่ต้องการโอน',get:'คุณจะได้รับ',payto:'โอนเงินมาที่บัญชีนี้ก่อน',copy:'คัดลอก',copied:'คัดลอกแล้ว',name:'ชื่อ',phone:'เบอร์โทร',recv:'รับเงินที่',acc:'บัญชี / เบอร์',pick:'เลือกรูปสลิปการโอนเงิน',submit:'สั่งโอนเงิน',checkbtn:'ตรวจสอบ',fill:'กรอกข้อมูลให้ครบและแนบสลิป',ok:'สร้างออเดอร์แล้ว',keep:'กรุณาจดหมายเลขนี้ไว้',pending:'รอดำเนินการ',done:'เสร็จสิ้น',rejected:'ถูกปฏิเสธ',nf:'ไม่พบออเดอร์',fail:'ไม่สำเร็จ กรุณาลองใหม่',minerr:'ขั้นต่ำ {n} จ๊าต',payout:'สลิปการโอนคืน',norate:'ยังไม่ได้โหลดเรท กรุณารีเฟรชหน้า',wait:'กำลังอัปโหลด...',s1:'1. สลิปการโอนเงิน',s2:'2. QR / บัญชีที่รับเงิน',qrpick:'เลือกรูป QR บัญชีที่รับเงิน',needAcc:'กรอกเลขบัญชีที่รับเงิน หรืออัปโหลด QR',saveqr:'บันทึก QR',tapqr:'แตะเพื่อขยายและบันทึก',upd:'อัปเดตเรทล่าสุด',old:'เกิน 24 ชม.',rulesT:'กฎและค่าธรรมเนียม',rMin:'ขั้นต่ำ {n} จ๊าต',rLock:'ออเดอร์ใช้เรทที่แสดงตอนสั่งโอน',rHow:'โอนเงินเข้าบัญชีที่แสดง แล้วอัปโหลดสลิปและบัญชี/QR ที่รับเงิน',rTrack:'ตรวจสอบสถานะด้วยเลขออเดอร์ เมื่อเสร็จสิ้นจะเห็นสลิปการโอนคืน',badimg:'ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาเลือกภาพ JPG หรือ PNG หรือแคปหน้าจอ',dup:'ออเดอร์นี้ถูกสร้างแล้ว ตรวจสอบได้ที่ "ตรวจสอบออเดอร์" (สั่งซ้ำได้อีกครั้งหลังผ่านไปสักครู่)',nOn:'เปิดการแจ้งเตือนแล้ว',nOff:'ปิดการแจ้งเตือน',nBlocked:'การแจ้งเตือนถูกบล็อก โปรดอนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์',nUns:'เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน',rOn:'🔔 แจ้งเตือนเมื่อเรทเปลี่ยน',rOff:'🔕 หยุดแจ้งเตือนเรท',rOnMsg:'จะแจ้งเตือนเมื่อเรทเปลี่ยน (ใช้ได้แม้ปิดเบราว์เซอร์)',rOffMsg:'ปิดการแจ้งเตือนเรทแล้ว',rNA:'ยังไม่สามารถใช้การแจ้งเตือนเรทได้',nDone:'ออเดอร์เสร็จสิ้น',nRej:'ออเดอร์ถูกปฏิเสธ',nAsk:'ต้องการรับการแจ้งเตือนเมื่อสถานะออเดอร์เปลี่ยนหรือไม่ (ใช้ได้เฉพาะตอนที่เปิดหน้านี้ค้างไว้)',nYes:'เปิดการแจ้งเตือน'},
-zh:{title:'泰铢 ⇄ 缅币 汇款',r1:'您付泰铢时',r2:'您收泰铢时',per:'每 100,000 缅币对应泰铢',border:'边境',minnote:'最低',min:'缅币',tab1:'汇款',tab2:'查询订单',amt:'汇款金额',get:'您将收到',payto:'请先转账到此账户',copy:'复制',copied:'已复制',name:'姓名',phone:'电话',recv:'收款方式',acc:'账号 / 号码',pick:'选择转账凭证图片',submit:'提交订单',checkbtn:'查询',fill:'请填写全部信息并上传凭证',ok:'订单已提交',keep:'请记住此订单号',pending:'待处理',done:'已完成',rejected:'已拒绝',nf:'未找到订单',fail:'失败，请重试',minerr:'最低 {n} 缅币起',payout:'打款凭证',norate:'汇率未加载，请刷新页面',wait:'上传中...',s1:'1. 转账凭证',s2:'2. 收款银行二维码 / 账号',qrpick:'选择收款银行二维码图片',needAcc:'请填写收款账号或上传二维码',saveqr:'保存二维码',tapqr:'点击放大并保存',upd:'汇率更新于',old:'超过24小时',rulesT:'规则与费用',rMin:'最低汇款金额：{n} 缅币。',rLock:'订单按下单时显示的汇率计算。',rHow:'先转账到所示账户，再上传转账凭证和收款账号/二维码。',rTrack:'用订单号查询状态；完成后可在此查看打款凭证。',badimg:'无法读取此图片。请选择 JPG 或 PNG 图片，或截图后上传。',dup:'此订单已提交。请在“查询订单”中查看（几分钟后可再提交相同订单）。',nOn:'通知已开启',nOff:'通知已关闭',nBlocked:'通知已被屏蔽，请在浏览器的网站设置中允许',nUns:'此浏览器不支持通知',rOn:'🔔 汇率变动时提醒我',rOff:'🔕 关闭汇率提醒',rOnMsg:'汇率变动时将提醒您（关闭浏览器也有效）',rOffMsg:'已关闭汇率提醒',rNA:'暂时无法使用汇率提醒',nDone:'订单已完成',nRej:'订单被拒绝',nAsk:'订单状态变化时是否通知您？（仅在此页面保持打开时有效）',nYes:'开启通知'}};
+my:{st1:'ပမာဏ',st2:'ငွေလွှဲ',st3:'အချက်အလက်',youSend:'ပေးပို့မယ့်ငွေ',next:'ဆက်သွားမယ်',paid:'လွှဲပြီးပါပြီ',back:'နောက်ပြန်',swap:'ဘက်ပြောင်း',nBell:'အသိပေးချက်',ordNo:'Order နံပါတ်',mine:'ကိုယ်တင်ထားတဲ့ Order များ',s1:'ငွေလွှဲ slip',s2:'ငွေလက်ခံမယ့်နေရာ',s3:'ဆက်သွယ်ရန်',tl1:'Order တင်ပြီး',tl2:'စစ်ဆေးနေသည်',tl2d:'စစ်ဆေးပြီး',tl3:'ငွေလွှဲပေးပြီး',title:'ဘတ် ⇄ ကျပ် ငွေလွှဲ',r1:'ဘတ်ပေးရင်',r2:'ဘတ်ပြန်ယူရင်',per:'ကျပ် ၁ သိန်းလျှင် ဘတ်',border:'နယ်စပ်',minnote:'အနည်းဆုံး',min:'ကျပ်',tab1:'ငွေလွှဲမယ်',tab2:'Order စစ်မယ်',amt:'ပေးပို့မယ့် ပမာဏ',get:'သင်ရမယ့်ငွေ',payto:'ဒီအကောင့်ကို အရင်လွှဲပါ',copy:'ကူးယူ',copied:'ကူးပြီးပါပြီ',name:'အမည်',phone:'ဖုန်းနံပါတ်',recv:'ငွေလက်ခံမယ့်နေရာ',acc:'အကောင့်/နံပါတ်',pick:'ငွေလွှဲ slip ဓာတ်ပုံ ရွေးရန်',submit:'Order တင်မယ်',checkbtn:'စစ်မယ်',fill:'အချက်အလက်အားလုံး ဖြည့်ပြီး slip တင်ပါ',ok:'Order တင်ပြီးပါပြီ',keep:'ဒီနံပါတ်ကို မှတ်ထားပါ',pending:'စောင့်ဆိုင်းနေသည်',done:'ပြီးစီးပါပြီ',rejected:'ပယ်ချခံရသည်',nf:'Order မတွေ့ပါ',fail:'မအောင်မြင်ပါ၊ ပြန်ကြိုးစားပါ',minerr:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်',payout:'ငွေပြန်လွှဲ slip',norate:'Rate မရသေးပါ၊ page ကို refresh လုပ်ပါ',wait:'တင်နေသည်...',qrpick:'လက်ခံမယ့် ဘဏ် QR ဓာတ်ပုံ ရွေးရန်',needAcc:'လက်ခံမယ့် အကောင့်နံပါတ် (သို့) QR ဓာတ်ပုံ တစ်ခုခု ထည့်ပါ',saveqr:'QR ကို သိမ်းရန်',tapqr:'နှိပ်ရင် ပုံကြီးကြည့်ပြီး သိမ်းလို့ရပါတယ်',upd:'Rate နောက်ဆုံးပြင်ချိန်',old:'၂၄ နာရီကျော်',rulesT:'စည်းမျဉ်းနှင့် ဝန်ဆောင်ခ',rMin:'အနည်းဆုံး ကျပ် {n} ကစပြီး လုပ်ပေးပါမယ်။',rLock:'Order တင်တဲ့အချိန်မှာ မြင်ရတဲ့ Rate အတိုင်း တွက်ပေးပါမယ်။',rHow:'ပေးထားတဲ့ အကောင့်ကို အရင်လွှဲပြီး slip ဓာတ်ပုံနဲ့ လက်ခံမယ့် အကောင့်/QR ကို တင်ပါ။',rTrack:'Order နံပါတ်နဲ့ "Order စစ်မယ်" မှာ အခြေအနေကြည့်ပါ။ ပြီးစီးရင် ငွေပြန်လွှဲ slip ပါ မြင်ရပါမယ်။',badimg:'ဒီပုံဖိုင်ကို ဖွင့်မရပါ။ JPG (သို့) PNG ပုံ ရွေးပါ၊ ဒါမှမဟုတ် screenshot ယူပြီး တင်ပါ',dup:'ဒီ order ကို တင်ပြီးသားပါ။ "Order စစ်မယ်" မှာ စစ်ကြည့်ပါ (မိနစ်အနည်းငယ်ကြာမှ အတူတူကို ထပ်တင်လို့ရပါမယ်)',nOn:'Noti ဖွင့်ထားပြီ',nOff:'Noti ပိတ်ထားသည်',nBlocked:'Browser က noti ကို ပိတ်ထားတယ်။ ဆိုက်ဆက်တင်မှာ ခွင့်ပြုပေးပါ',nUns:'ဒီ browser မှာ noti မရပါ',rOn:'Rate ပြောင်းရင် အသိပေးမယ်',rOff:'Rate အသိပေးချက် ရပ်မယ်',rOnMsg:'Rate ပြောင်းရင် အသိပေးပါမယ် (browser ပိတ်ထားလည်း ရပါတယ်)',rOffMsg:'Rate အသိပေးချက် ရပ်လိုက်ပါပြီ',rNA:'Rate အသိပေးချက်ကို အခု မသုံးနိုင်သေးပါ',nDone:'Order ပြီးစီးပါပြီ',nRej:'Order ပယ်ချခံရသည်',nAsk:'Order အခြေအနေ ပြောင်းရင် noti ပို့ပေးမလား? (ဒီ page ကို ဖွင့်ထားချိန်မှာသာ အလုပ်လုပ်ပါတယ်)',nYes:'Noti ဖွင့်မယ်'},
+en:{st1:'Amount',st2:'Pay',st3:'Details',youSend:'You send',next:'Continue',paid:'I have paid',back:'Back',swap:'Swap direction',nBell:'Notifications',ordNo:'Order number',mine:'Your orders',s1:'Payment slip',s2:'Receive the money at',s3:'Contact',tl1:'Order placed',tl2:'Being checked',tl2d:'Checked',tl3:'Money sent to you',title:'THB ⇄ MMK Transfer',r1:'You give THB',r2:'You take THB',per:'THB per MMK 100,000',border:'Border',minnote:'Min',min:'MMK',tab1:'Transfer',tab2:'Check order',amt:'Amount to send',get:'You receive',payto:'Send your money to this account first',copy:'Copy',copied:'Copied',name:'Name',phone:'Phone',recv:'Receive to',acc:'Account / number',pick:'Choose payment slip photo',submit:'Place order',checkbtn:'Check',fill:'Fill in everything and attach the slip',ok:'Order placed',keep:'Keep this number',pending:'Pending',done:'Completed',rejected:'Rejected',nf:'Order not found',fail:'Failed, please try again',minerr:'Minimum is MMK {n}',payout:'Payout slip',norate:'Rates not loaded, please refresh',wait:'Uploading...',qrpick:'Choose receiving bank QR photo',needAcc:'Enter the receiving account number or upload its QR',saveqr:'Save QR',tapqr:'Tap to enlarge and save',upd:'Rates updated',old:'over 24h ago',rulesT:'Rules & fees',rMin:'Minimum transfer: MMK {n}.',rLock:'Your order uses the rate shown when you place it.',rHow:'Send money to the account shown, then upload your slip and the receiving account or QR.',rTrack:'Check status with your order number; the payout slip appears there when completed.',badimg:'This image cannot be read. Choose a JPG or PNG photo, or take a screenshot.',dup:'This order was already placed. Check it under "Check order" (the same order can be placed again after a few minutes).',nOn:'Notifications on',nOff:'Notifications off',nBlocked:'Notifications are blocked. Allow them in your browser site settings.',nUns:'This browser does not support notifications',rOn:'Alert me when rates change',rOff:'Stop rate alerts',rOnMsg:'We will alert you when rates change (works even when the browser is closed)',rOffMsg:'Rate alerts turned off',rNA:'Rate alerts are not available yet',nDone:'Order completed',nRej:'Order rejected',nAsk:'Get a notification when your order status changes? (works only while this page stays open)',nYes:'Enable'},
+th:{st1:'จำนวนเงิน',st2:'ชำระเงิน',st3:'รายละเอียด',youSend:'คุณส่ง',next:'ถัดไป',paid:'โอนแล้ว',back:'ย้อนกลับ',swap:'สลับทิศทาง',nBell:'การแจ้งเตือน',ordNo:'หมายเลขออเดอร์',mine:'ออเดอร์ของคุณ',s1:'สลิปการโอนเงิน',s2:'รับเงินที่',s3:'ข้อมูลติดต่อ',tl1:'สร้างออเดอร์แล้ว',tl2:'กำลังตรวจสอบ',tl2d:'ตรวจสอบแล้ว',tl3:'โอนเงินให้แล้ว',title:'โอนเงิน บาท ⇄ จ๊าต',r1:'เมื่อคุณให้บาท',r2:'เมื่อคุณรับบาท',per:'บาทต่อ 100,000 จ๊าต',border:'ชายแดน',minnote:'ขั้นต่ำ',min:'จ๊าต',tab1:'โอนเงิน',tab2:'ตรวจสอบออเดอร์',amt:'จำนวนเงินที่ต้องการโอน',get:'คุณจะได้รับ',payto:'โอนเงินมาที่บัญชีนี้ก่อน',copy:'คัดลอก',copied:'คัดลอกแล้ว',name:'ชื่อ',phone:'เบอร์โทร',recv:'รับเงินที่',acc:'บัญชี / เบอร์',pick:'เลือกรูปสลิปการโอนเงิน',submit:'สั่งโอนเงิน',checkbtn:'ตรวจสอบ',fill:'กรอกข้อมูลให้ครบและแนบสลิป',ok:'สร้างออเดอร์แล้ว',keep:'กรุณาจดหมายเลขนี้ไว้',pending:'รอดำเนินการ',done:'เสร็จสิ้น',rejected:'ถูกปฏิเสธ',nf:'ไม่พบออเดอร์',fail:'ไม่สำเร็จ กรุณาลองใหม่',minerr:'ขั้นต่ำ {n} จ๊าต',payout:'สลิปการโอนคืน',norate:'ยังไม่ได้โหลดเรท กรุณารีเฟรชหน้า',wait:'กำลังอัปโหลด...',qrpick:'เลือกรูป QR บัญชีที่รับเงิน',needAcc:'กรอกเลขบัญชีที่รับเงิน หรืออัปโหลด QR',saveqr:'บันทึก QR',tapqr:'แตะเพื่อขยายและบันทึก',upd:'อัปเดตเรทล่าสุด',old:'เกิน 24 ชม.',rulesT:'กฎและค่าธรรมเนียม',rMin:'ขั้นต่ำ {n} จ๊าต',rLock:'ออเดอร์ใช้เรทที่แสดงตอนสั่งโอน',rHow:'โอนเงินเข้าบัญชีที่แสดง แล้วอัปโหลดสลิปและบัญชี/QR ที่รับเงิน',rTrack:'ตรวจสอบสถานะด้วยเลขออเดอร์ เมื่อเสร็จสิ้นจะเห็นสลิปการโอนคืน',badimg:'ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาเลือกภาพ JPG หรือ PNG หรือแคปหน้าจอ',dup:'ออเดอร์นี้ถูกสร้างแล้ว ตรวจสอบได้ที่ "ตรวจสอบออเดอร์" (สั่งซ้ำได้อีกครั้งหลังผ่านไปสักครู่)',nOn:'เปิดการแจ้งเตือนแล้ว',nOff:'ปิดการแจ้งเตือน',nBlocked:'การแจ้งเตือนถูกบล็อก โปรดอนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์',nUns:'เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน',rOn:'แจ้งเตือนเมื่อเรทเปลี่ยน',rOff:'หยุดแจ้งเตือนเรท',rOnMsg:'จะแจ้งเตือนเมื่อเรทเปลี่ยน (ใช้ได้แม้ปิดเบราว์เซอร์)',rOffMsg:'ปิดการแจ้งเตือนเรทแล้ว',rNA:'ยังไม่สามารถใช้การแจ้งเตือนเรทได้',nDone:'ออเดอร์เสร็จสิ้น',nRej:'ออเดอร์ถูกปฏิเสธ',nAsk:'ต้องการรับการแจ้งเตือนเมื่อสถานะออเดอร์เปลี่ยนหรือไม่ (ใช้ได้เฉพาะตอนที่เปิดหน้านี้ค้างไว้)',nYes:'เปิดการแจ้งเตือน'},
+zh:{st1:'金额',st2:'付款',st3:'资料',youSend:'您汇出',next:'继续',paid:'我已付款',back:'返回',swap:'切换方向',nBell:'通知',ordNo:'订单号',mine:'您的订单',s1:'转账凭证',s2:'收款方式',s3:'联系方式',tl1:'订单已提交',tl2:'审核中',tl2d:'已审核',tl3:'已打款',title:'泰铢 ⇄ 缅币 汇款',r1:'您付泰铢时',r2:'您收泰铢时',per:'每 100,000 缅币对应泰铢',border:'边境',minnote:'最低',min:'缅币',tab1:'汇款',tab2:'查询订单',amt:'汇款金额',get:'您将收到',payto:'请先转账到此账户',copy:'复制',copied:'已复制',name:'姓名',phone:'电话',recv:'收款方式',acc:'账号 / 号码',pick:'选择转账凭证图片',submit:'提交订单',checkbtn:'查询',fill:'请填写全部信息并上传凭证',ok:'订单已提交',keep:'请记住此订单号',pending:'待处理',done:'已完成',rejected:'已拒绝',nf:'未找到订单',fail:'失败，请重试',minerr:'最低 {n} 缅币起',payout:'打款凭证',norate:'汇率未加载，请刷新页面',wait:'上传中...',qrpick:'选择收款银行二维码图片',needAcc:'请填写收款账号或上传二维码',saveqr:'保存二维码',tapqr:'点击放大并保存',upd:'汇率更新于',old:'超过24小时',rulesT:'规则与费用',rMin:'最低汇款金额：{n} 缅币。',rLock:'订单按下单时显示的汇率计算。',rHow:'先转账到所示账户，再上传转账凭证和收款账号/二维码。',rTrack:'用订单号查询状态；完成后可在此查看打款凭证。',badimg:'无法读取此图片。请选择 JPG 或 PNG 图片，或截图后上传。',dup:'此订单已提交。请在“查询订单”中查看（几分钟后可再提交相同订单）。',nOn:'通知已开启',nOff:'通知已关闭',nBlocked:'通知已被屏蔽，请在浏览器的网站设置中允许',nUns:'此浏览器不支持通知',rOn:'汇率变动时提醒我',rOff:'关闭汇率提醒',rOnMsg:'汇率变动时将提醒您（关闭浏览器也有效）',rOffMsg:'已关闭汇率提醒',rNA:'暂时无法使用汇率提醒',nDone:'订单已完成',nRej:'订单被拒绝',nAsk:'订单状态变化时是否通知您？（仅在此页面保持打开时有效）',nYes:'开启通知'}};
 const M={THB_MMK:['KPay','Wave Pay','AYA Pay','Bank'],MMK_THB:['PromptPay','Thai bank account']};
-const LG={my:{f:'🇲🇲',n:'မြန်မာ'},en:{f:'🇬🇧',n:'English'},th:{f:'🇹🇭',n:'ไทย'},zh:{f:'🇨🇳',n:'中文'}};
+const LG={my:{n:'မြန်မာ'},en:{n:'English'},th:{n:'ไทย'},zh:{n:'中文'}};
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,ARROW='M4 12h16M14 6l6 6-6 6',TICK='M5 12.5l4.5 4.5L19 7.5',CROSS='M6 6l12 12M18 6L6 18';
 let L='my',R=null,D='THB_MMK',SRC='s';try{const s=localStorage.getItem('lang');if(LG[s])L=s}catch(e){}
 const $=id=>document.getElementById(id),qa=s=>document.querySelectorAll(s);
 const fmt=n=>Number(n).toLocaleString('en',{maximumFractionDigits:2});
@@ -120,7 +174,7 @@ const toast=(icon,title)=>S.fire({toast:true,position:'top',icon,title,timer:180
 
 function mountLang(){
  qa('.lgbox').forEach(b=>{
-  b.innerHTML=`<button class="lgb" type="button"><span class="fl"></span><span>▾</span></button><div class="lgm" hidden>${Object.entries(LG).map(([k,v])=>`<button type="button" data-l="${k}"><span class="fl">${v.f}</span>${v.n}</button>`).join('')}</div>`;
+  b.innerHTML=`<button class="lgb" type="button"><span class="fl"></span>${svg('M5 9l7 7 7-7')}</button><div class="lgm" hidden>${Object.entries(LG).map(([k,v])=>`<button type="button" data-l="${k}">${v.n}</button>`).join('')}</div>`;
   const m=b.querySelector('.lgm');
   b.firstElementChild.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};
   m.onclick=e=>{const x=e.target.closest('[data-l]');if(x){setLang(x.dataset.l);if(rateFlag()&&nSupported()&&Notification.permission==='granted')rateSave().catch(()=>{})}};
@@ -130,7 +184,8 @@ function mountLang(){
 function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}
  document.documentElement.lang=l;qa('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);
  qa('[data-ph]').forEach(e=>e.placeholder=T[l][e.dataset.ph]);
- qa('.lgbox>button .fl').forEach(e=>e.textContent=LG[l].f);qa('.lgm').forEach(m=>m.hidden=true);
+ qa('[data-al]').forEach(e=>{e.title=T[l][e.dataset.al];e.setAttribute('aria-label',T[l][e.dataset.al])});
+ qa('.lgbox>button .fl').forEach(e=>e.textContent=LG[l].n);qa('[data-l]').forEach(e=>e.classList.toggle('on',e.dataset.l===l));qa('.lgm').forEach(m=>m.hidden=true);
  lbl('slip','fn');lbl('qr','qn');if(typeof rateUi==='function')rateUi();note();calc();if($('status').innerHTML&&$('ono').value)checkOrder()}
 const LOC={my:'en-GB',en:'en-GB',th:'th-TH',zh:'zh-CN'};
 function note(){if(!R)return;$('minnote').textContent=`${T[L].per} · ${T[L].border} ${fmt(R.border_rate)} · ${T[L].minnote} ${fmt(R.min_mmk)} ${T[L].min}`;info()}
@@ -138,7 +193,10 @@ function info(){const t=T[L],d=R.rate_updated_at||R.updated_at,u=$('upd');
  if(d){const dt=new Date(d),old=Date.now()-dt>864e5;u.textContent=`${t.upd}: ${dt.toLocaleString(LOC[L],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}${old?' · '+t.old:''}`;u.classList.toggle('stale',old)}
  const li=[t.rMin.replace('{n}',fmt(R.min_mmk)),t.rLock,t.rHow,t.rTrack,...String(R.rules||'').split('\n').map(x=>x.trim()).filter(Boolean)];
  $('rl').innerHTML='';li.forEach(x=>{const e=document.createElement('li');e.textContent=x;$('rl').appendChild(e)})}
-function fillMethods(){$('method').innerHTML=M[D].map(m=>`<option>${m}</option>`).join('')}
+function fillMethods(){$('method').innerHTML=M[D].map(m=>`<option>${m}</option>`).join('');
+ $('mpick').innerHTML=M[D].map(m=>`<button type="button">${m}</button>`).join('');
+ const on=()=>qa('#mpick button').forEach(b=>{const y=b.textContent===$('method').value;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+ qa('#mpick button').forEach(b=>b.onclick=()=>{$('method').value=b.textContent;on()});on()}
 function showQR(){const t=D==='THB_MMK',im=$('qrimg'),p=R&&(t?R.qr_thb:R.qr_mmk),def=t?QR.thb:QR.mmk,
   a=t&&R?parseFloat($('amt').value)||0:0,id=a>=.01&&a<1e7?PromptPay.idOf(R):null,amt=id&&`${a.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})} THB`,
   s=id?PromptPay.png(id,a,'PromptPay · '+amt):p?db.storage.from('qr').getPublicUrl(p).data.publicUrl:def;
@@ -146,11 +204,14 @@ function showQR(){const t=D==='THB_MMK',im=$('qrimg'),p=R&&(t?R.qr_thb:R.qr_mmk)
 const fwd=a=>D==='THB_MMK'?Math.round(a/R.give_rate*1e5):Math.round(a/1e5*R.take_rate*100)/100;
 const back=g=>D==='THB_MMK'?Math.ceil(+(g*R.give_rate/1e5*100).toFixed(6))/100:Math.ceil(+(g/R.take_rate*1e5).toFixed(6));
 function calc(){if(!R){showQR();return 0}const t=D==='THB_MMK';
+ $('rw1').classList.toggle('on',t);$('rw2').classList.toggle('on',!t);
  $('cur').textContent=t?'THB':'MMK';$('cur2').textContent=t?'MMK':'THB';
- $('payt').textContent=t?R.pay_thb:R.pay_mmk;
+ $('payt').textContent=String((t?R.pay_thb:R.pay_mmk)||'').split('\n').filter(x=>x.trim()&&!/:\s*$/.test(x)).join('\n');
  if(SRC==='r'){const g=parseFloat($('rcv').value)||0;$('amt').value=g>0?back(g):''}
  else{const a=parseFloat($('amt').value)||0;$('rcv').value=a>0?fwd(a):''}
- showQR();return fwd(parseFloat($('amt').value)||0)}
+ showQR();const a=parseFloat($('amt').value)||0,g=fwd(a),[x,y]=t?['THB','MMK']:['MMK','THB'];
+ $('amtf').textContent=a>=1000?fmt(a):'';$('rcvf').textContent=g>=1000?fmt(g):'';$('due').textContent=$('rc1').textContent=`${fmt(a)} ${x}`;$('rc2').textContent=`${fmt(g)} ${y}`;
+ return g}
 async function load(){const {data}=await db.from('rates').select('*').eq('id',1).single();
  if(data){R=data;$('r1').textContent=fmt(R.give_rate);$('r2').textContent=fmt(R.take_rate);note();calc()}}
 async function compress(f,o={}){
@@ -180,7 +241,20 @@ let BUSY=false,DRAFT=null;
 const newNo=()=>'TM-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
 function resetForm(){['amt','rcv','acc'].forEach(i=>{$(i).value=''});SRC='s';
  ['slip','qr'].forEach(i=>{$(i).value=''});['prev','qprev'].forEach(i=>{$(i).hidden=true});
- $('fn').textContent=T[L].pick;$('qn').textContent=T[L].qrpick;calc()}
+ $('fn').textContent=T[L].pick;$('qn').textContent=T[L].qrpick;calc();show(1)}
+/* ---------- အဆင့် ၃ ဆင့် (ပမာဏ → ငွေလွှဲ → အချက်အလက်) ---------- */
+let STEP=1;
+function show(n){$('p1').style.setProperty('--from',n<STEP?'-14px':'14px');STEP=n;
+ [1,2,3].forEach(i=>{$('s'+i).hidden=i!==n});
+ qa('#steps li').forEach((e,i)=>{e.className=i+1<n?'was':i+1===n?'now':'';if(i+1===n)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});scrollTo(0,0)}
+/* ဖုန်းရဲ့ back ခလုတ်နှိပ်ရင် page ကနေ ထွက်မသွားဘဲ အရင်အဆင့်ကို ပြန်သွားတယ် */
+function next(n){
+ const t=T[L],a=parseFloat($('amt').value);
+ if(!R)return S.fire({icon:'info',text:t.norate});
+ if(!(a>0)){$('amt').focus();return toast('warning',t.amt)}
+ if((D==='THB_MMK'?calc():a)<R.min_mmk)return S.fire({icon:'warning',text:t.minerr.replace('{n}',fmt(R.min_mmk))});
+ history.pushState({step:n},'');show(n)}
+addEventListener('popstate',e=>{const n=e.state&&e.state.step||1;show(n>1&&!(parseFloat($('amt').value)>0)?1:n)});
 async function submitOrder(){
  if(BUSY)return;
  const t=T[L],a=parseFloat($('amt').value),f=$('slip').files[0],q=$('qr').files[0],v=['name','phone','acc'].map(i=>$(i).value.trim());
@@ -205,10 +279,10 @@ async function submitOrder(){
    name:v[0],phone:v[1],receive_method:$('method').value,receive_account:v[2],slip_path:path,recv_qr_path:qp});
   if(error&&/duplicate order/i.test(error.message)){S.fire({icon:'info',text:t.dup});return}
   if(error&&error.code!=='23505'&&!/duplicate key/i.test(error.message))throw new Error('order: '+error.message);
-  try{localStorage.setItem('lo',no)}catch(e){}
+  try{localStorage.setItem('lo',no)}catch(e){}addMine(no);
   $('ono').value=no;resetForm();
   addWatch(no);const offer=nSupported()&&!nOn();
-  S.fire({icon:'success',title:t.ok,html:`<div class="no">${no}</div><div>${t.keep}</div>${offer?`<div style="font-size:.8rem;opacity:.7;margin-top:8px">${t.nAsk}</div>`:''}`,showDenyButton:true,denyButtonText:t.copy,denyButtonColor:'#6b7c79',showCancelButton:offer,cancelButtonText:'🔔 '+t.nYes})
+  S.fire({icon:'success',title:t.ok,html:`<div class="no">${no}</div><div>${t.keep}</div>${offer?`<div style="font-size:.8rem;opacity:.7;margin-top:8px">${t.nAsk}</div>`:''}`,showDenyButton:true,denyButtonText:t.copy,denyButtonColor:'#6b7c79',showCancelButton:offer,cancelButtonText:t.nYes})
    .then(r=>{if(r.isDenied){navigator.clipboard?.writeText(no);toast('success',t.copied)}else if(r.dismiss==='cancel')enableNotif()});
  }catch(e){S.fire({icon:'error',title:t.fail,text:e.message==='badimg'?t.badimg:e.message})}
  finally{BUSY=false;$('submit').disabled=false}
@@ -252,7 +326,7 @@ async function notify(title,body,tag){
 const RK='ralert';
 const rateFlag=()=>{try{return localStorage.getItem(RK)==='1'}catch(e){return false}};
 function rateUi(){const b=$('ralert');b.hidden=!(pushReady()&&nSupported());if(b.hidden)return;
- b.textContent=T[L][rateFlag()&&Notification.permission==='granted'?'rOff':'rOn']}
+ b.lastElementChild.textContent=T[L][rateFlag()&&Notification.permission==='granted'?'rOff':'rOn']}
 async function rateSave(){const j=(await pushSubscribe()).toJSON();
  await db.rpc('unsubscribe_rate',{p_endpoint:j.endpoint});
  const {error}=await db.from('push_subs').insert({role:'rate',lang:L,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
@@ -266,7 +340,7 @@ async function rateToggle(){
  if(p!=='granted')return S.fire({icon:'warning',text:t.nBlocked});
  try{await swReg();await rateSave();try{localStorage.setItem(RK,'1')}catch(e){}rateUi();toast('success',t.rOnMsg)}
  catch(e){S.fire({icon:'error',text:t.rNA})}}
-function bellUi(){const on=nOn();$('bell').textContent=on?'🔔':'🔕';$('bell').classList.toggle('on',on)}
+function bellUi(){const on=nOn();$('bell').classList.toggle('on',on);$('bell').setAttribute('aria-pressed',on)}
 async function enableNotif(){
  const t=T[L];if(!nSupported())return S.fire({icon:'info',text:t.nUns});
  let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
@@ -290,16 +364,27 @@ async function checkOrder(){
  if(!o){$('status').innerHTML='';return S.fire({icon:'info',text:t.nf})}
  const [a,b]=o.direction==='THB_MMK'?['THB','MMK']:['MMK','THB'];
  const url=o.payout_slip_path?db.storage.from('payouts').getPublicUrl(o.payout_slip_path).data.publicUrl:'';
- $('status').innerHTML=`<div class="st"><span class="badge ${o.status}">${t[o.status]}</span>
-  <p>${fmt(o.send_amount)} ${a} → <b>${fmt(o.receive_amount)} ${b}</b></p>
-  ${o.note?`<p>${esc(o.note)}</p>`:''}
-  ${url?`<small>${t.payout}</small><br><a href="${encodeURI(url)}" target="_blank" rel="noopener"><img src="${encodeURI(url)}" alt="" loading="lazy" onerror="this.style.display='none'"></a>`:''}</div>`}
+ const li=(c,x,d)=>`<li class="${c}"><i>${d?svg(d):''}</i>${x}</li>`,st=o.status;
+ addMine(no);
+ $('status').innerHTML=`<div class="st"><p class="no">${esc(no)}</p>
+  <div class="money"><span>${fmt(o.send_amount)} ${a}</span>${svg(ARROW)}<b>${fmt(o.receive_amount)} ${b}</b></div>
+  <ol class="tl">${li('ok',t.tl1,TICK)}${st==='rejected'?li('no2',t.rejected,CROSS):st==='done'?li('ok',t.tl2d,TICK)+li('ok',t.tl3,TICK):li('cur',t.tl2)+li('',t.tl3)}</ol>
+  ${o.note?`<p class="note">${esc(o.note)}</p>`:''}
+  ${url?`<p class="out">${t.payout}<a href="${encodeURI(url)}" target="_blank" rel="noopener"><img src="${encodeURI(url)}" alt="${t.payout}" loading="lazy" onerror="this.style.display='none'"></a></p>`:''}</div>`}
+/* ဒီဖုန်းကနေ တင်ထား/စစ်ထားတဲ့ order နံပါတ် ၅ ခု */
+const getM=()=>{try{return JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){return[]}};
+function addMine(no){try{localStorage.setItem('mine',JSON.stringify([no,...getM().filter(x=>x!==no)].slice(0,5)))}catch(e){}mineUi()}
+function mineUi(){const a=getM();$('mineb').hidden=!a.length;$('mine').innerHTML='';
+ a.forEach(no=>{const b=document.createElement('button');b.className='ghost';b.type='button';b.textContent=no;b.onclick=()=>{$('ono').value=no;checkOrder()};$('mine').appendChild(b)})}
 function tab(p){qa('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('p1').hidden=p!=='p1';$('p2').hidden=p!=='p2';
  if(p==='p2'&&$('ono').value&&!$('status').innerHTML)checkOrder()}
 
 qa('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.p));
-qa('#seg button').forEach(b=>b.onclick=()=>{D=b.dataset.d;qa('#seg button').forEach(x=>x.classList.toggle('on',x===b));fillMethods();calc()});
-$('qrimg').onclick=async()=>{const u=$('qrimg').src,r=await S.fire({imageUrl:u,imageAlt:'QR',showCloseButton:true,confirmButtonText:'💾 '+T[L].saveqr});if(r.isConfirmed)saveImg(u,'qr')};
+/* ဘက်ပြောင်းရင် လက်ခံမယ့်ပမာဏက ပေးပို့မယ့်ပမာဏ ဖြစ်သွားတယ် */
+$('swap').onclick=()=>{const g=$('rcv').value;D=D==='THB_MMK'?'MMK_THB':'THB_MMK';$('amt').value=g;SRC='s';$('swap').classList.toggle('flip',D!=='THB_MMK');fillMethods();calc()};
+$('n1').onclick=()=>next(2);$('n2').onclick=()=>next(3);qa('.back').forEach(b=>b.onclick=()=>history.back());
+$('amt').onkeydown=$('rcv').onkeydown=e=>{if(e.key==='Enter')next(2)};$('ono').onkeydown=e=>{if(e.key==='Enter')checkOrder()};
+$('qrb').onclick=async()=>{const u=$('qrimg').src,r=await S.fire({imageUrl:u,imageAlt:'QR',showCloseButton:true,confirmButtonText:T[L].saveqr});if(r.isConfirmed)saveImg(u,'qr')};
 $('bell').onclick=()=>nOn()?(()=>{try{localStorage.setItem(NK,'0')}catch(e){}pushStop();bellUi();toast('info',T[L].nOff)})():enableNotif();
 const pos=e=>{if(parseFloat(e.target.value)<0)e.target.value=''};
 $('amt').oninput=e=>{pos(e);SRC='s';calc()};$('rcv').oninput=e=>{pos(e);SRC='r';calc()};$('submit').onclick=submitOrder;$('chk').onclick=checkOrder;
@@ -307,7 +392,7 @@ $('cp').onclick=()=>{navigator.clipboard?.writeText($('payt').textContent);toast
 $('qr').onchange=()=>pick('qr','qprev','qn');
 $('slip').onchange=()=>pick('slip','prev','fn');
 $('ralert').onclick=rateToggle;
-mountLang();fillMethods();setLang(L);load();bellUi();rateUi();pollWatch();
+mountLang();fillMethods();setLang(L);history.replaceState({step:1},'');show(1);mineUi();load();bellUi();rateUi();pollWatch();
 try{const s=localStorage.getItem('lo');if(s)$('ono').value=s}catch(e){}
 </script>
 </body>
