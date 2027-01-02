@@ -2,7 +2,7 @@
   "name": "meb",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "scripts": { "dev": "wrangler dev --local-upstream localhost", "deploy": "wrangler deploy" },
   "dependencies": { "hono": "^4.0.0" },
   "devDependencies": { "wrangler": "^4.0.0" }
 }
