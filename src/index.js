@@ -131,8 +131,9 @@ app.post('/api/admin/orders/:id/:what{done|rejected}', async (c) => {
   const pay = atm ? JSON.stringify({ bank: text(v.atm?.bank ?? '', 40), phone: text(v.atm?.phone, 20, 9), code: text(v.atm?.code, 12, 4) }) : null;
   let path = o.payout_slip_path;
   if (what === 'done' && !(atm && !v.slip)) { const p = photo(v.slip); path = `${o.order_no}-${rnd()}.${p.ext}`; await keep(c, 'payouts', path, p).run(); }
-  const r = await db.prepare("UPDATE orders SET status = ?, note = ?, payout_slip_path = ?, atm = ? WHERE id = ? AND status = ?").bind(what, note, path, pay, id, o.status).run();
+  const r = await db.prepare("UPDATE orders SET status = ?, note = ?, payout_slip_path = ?, atm = ?, done_at = ? WHERE id = ? AND status = ?").bind(what, note, path, pay, new Date().toISOString(), id, o.status).run();
   if (!r.meta.changes) fail(409, 'settled');
+  if (o.payout_slip_path && o.payout_slip_path !== path) await db.prepare("DELETE FROM files WHERE kind = 'payouts' AND name = ?").bind(o.payout_slip_path).run();
   c.executionCtx.waitUntil(hub(c).push({ type: 'user', now: { order_no: o.order_no, direction: o.direction, send_amount: o.send_amount, receive_amount: o.receive_amount, status: what } }));
   return c.json({});
 });

@@ -41,7 +41,7 @@ export async function human(c, t) {
 }
 /** Only text that fits the pattern: a list like ["x"] would pass a bare test(). */
 export const fits = (re, v) => typeof v === 'string' && re.test(v);
-/** A photo the page sends as base64: real JPEG, PNG or WebP only. The pages shrink photos to about 250 KB, so bigger ones are not from them. */
+/** A photo the page sends as base64: real JPEG, PNG or WebP only. The pages shrink photos to about 120 KB (400 KB for the owner's payment QR), so bigger ones are not from them. */
 export function photo(s) {
   if (typeof s !== 'string' || s.length > 1_200_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(s)) fail(400, 'photo');
   const h = Buffer.from(s.slice(0, 16), 'base64').toString('latin1');

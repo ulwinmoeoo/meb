@@ -1,4 +1,5 @@
 // One object for the whole site: tells open pages about new rates at once, and sends the push messages.
+// It also deletes old photos every hour; the account has no cron trigger left for that (Free plan: 5).
 // Free plan: at most 50 outside requests per run, so messages go in groups of 40, one alarm each.
 import { DurableObject } from 'cloudflare:workers';
 import { newKeys, send } from './push.js';
@@ -24,11 +25,24 @@ export async function pushKeys(db) {
   return JSON.parse(v);
 }
 
+const HOUR = 36e5, KEEP_DAYS = 7;
+/** Photos of orders settled more than 7 days ago. The order itself stays; waiting orders and the payment QRs are never touched. */
+export async function clean(db) {
+  const old = 'done_at < ?1 AND (slip_path IS NOT NULL OR recv_qr_path IS NOT NULL OR payout_slip_path IS NOT NULL)', at = new Date(Date.now() - KEEP_DAYS * 24 * HOUR).toISOString();
+  const drop = (kind, col) => db.prepare(`DELETE FROM files WHERE kind = '${kind}' AND name IN (SELECT ${col} FROM orders WHERE ${old})`).bind(at);
+  // One transaction: a photo and the order's note of it go together
+  const r = await db.batch([drop('slips', 'slip_path'), drop('slips', 'recv_qr_path'), drop('payouts', 'payout_slip_path'),
+    db.prepare(`UPDATE orders SET slip_path = NULL, recv_qr_path = NULL, payout_slip_path = NULL WHERE ${old}`).bind(at)]);
+  if (r[3].meta.changes) console.info('cleaned', r[3].meta.changes);
+}
+
 export class Hub extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS jobs (id INTEGER PRIMARY KEY, job TEXT NOT NULL, after INTEGER NOT NULL DEFAULT 0)');
+    // Starts the hourly cleaning the first time, and again if it ever stopped
+    ctx.blockConcurrencyWhile(async () => { if (await ctx.storage.getAlarm() === null) await ctx.storage.setAlarm(Date.now() + 1000); });
   }
   fetch() {
     const [theirs, ours] = Object.values(new WebSocketPair());
@@ -43,6 +57,16 @@ export class Hub extends DurableObject {
   }
   rates() { for (const ws of this.ctx.getWebSockets()) try { ws.send('rates'); } catch { /* gone */ } }
   async alarm() {
+    const due = await this.ctx.storage.get('clean') ?? 0;
+    if (due <= Date.now()) {
+      await this.ctx.storage.put('clean', Date.now() + HOUR);
+      await clean(this.env.DB).catch((e) => console.error('clean', String(e)));
+    }
+    // Set before the messages go out, so a failure there can't stop the cleaning
+    await this.ctx.storage.setAlarm(Math.max(Date.now(), await this.ctx.storage.get('clean')));
+    await this.messages();
+  }
+  async messages() {
     const sql = this.ctx.storage.sql, [row] = sql.exec('SELECT * FROM jobs ORDER BY id LIMIT 1').toArray();
     if (!row) return;
     const job = JSON.parse(row.job), db = this.env.DB;

@@ -8,6 +8,6 @@ THB/MMK transfer site on Cloudflare (Free plan): a Worker, a D1 database and one
 - The "are you human" box (Cloudflare Turnstile, widget `meb`) guards new orders and the owner's password sign-in. Its public key is in `public/human.js`, its secret is the Worker secret `TURNSTILE_SECRET`. To run locally, put `TURNSTILE_SECRET=1x0000000000000000000000000000000AA` (Cloudflare's always-pass test key) in `.dev.vars`.
 - `public/sweetalert2.js` is sweetalert2 11.14.5, unchanged, kept here so no outside server can change what the admin page runs.
 - Limits: `ratelimits` in `wrangler.jsonc` (per address and minute) for order lookups and everything that writes; stricter ones per action are in `src/`. Use `npm run dev` locally, a bare `wrangler dev` is sent to https.
-- Photos are kept in D1 as base64 text, about 0.5 MB an order. The Free plan holds 500 MB in one database.
+- Photos are kept in D1 as base64 text. The pages shrink each to about 120 KB. `src/hub.js` deletes an order's photos 7 days after it is done or rejected; the order itself stays. The Free plan holds 500 MB in one database.
 - `index.html`, `admin.html` and `sw.js` in the root folder only send visitors of the old GitHub Pages address to the new one.
 - Addresses: https://meb.burmanext.asia and https://meb.tonybkk.workers.dev. A browser treats them as two sites: the password and code work on both, but sign-in, fingerprint and notifications are set up once on each.
